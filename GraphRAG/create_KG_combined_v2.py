@@ -70,7 +70,7 @@ def process_bai_thuoc(row):
         ma_benh = row['ma_benh']
         ten_benh = row['ten_benh']
         ten_bai_thuoc = row['ten_bai_thuoc']
-        chua_tri = row['chua_tri']
+        mo_ta_benh = row['mo_ta_benh']
         lieu_luong_cach_dung = row['lieu_luong_cach_dung']
         cong_hieu = row['cong_hieu']
         chu_y = row['chu_y']
@@ -83,7 +83,8 @@ def process_bai_thuoc(row):
         if ten_benh and isinstance(ten_benh, str) and ten_benh.strip():
             disease_node = get_or_create_node(
                 "BỆNH", "tên_bệnh", ten_benh,
-                mã_bệnh=str(ma_benh) if ma_benh else ""
+                mã_bệnh=str(ma_benh) if ma_benh else "",
+                mô_tả=mo_ta_benh if isinstance(mo_ta_benh, str) else ""
             )
 
         # 2. Tạo node BÀI THUỐC
@@ -102,8 +103,8 @@ def process_bai_thuoc(row):
             if ten_benh:
                 graph.create(Relationship(remedy_node, "ĐIỀU_TRỊ", disease_node))
 
-        # 3. Tạo node TRIỆU_CHỨNG từ chua_tri
-        symptoms = extract_symptoms(chua_tri)
+        # 3. Tạo node TRIỆU_CHỨNG từ mo_ta_benh
+        symptoms = extract_symptoms(mo_ta_benh)
         for symptom in symptoms:
             if symptom:
                 symptom_node = get_or_create_node(
@@ -213,7 +214,7 @@ if __name__ == "__main__":
     NEO4J_USERNAME = "neo4j"
     NEO4J_PASSWORD = "huy1552004"
     
-    graph = Graph(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD), name="dongyi")
+    graph = Graph(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD), name="")
     
     print("=" * 60)
     print("🚀 TẠO KNOWLEDGE GRAPH V2 - CẤU TRÚC MỚI")
