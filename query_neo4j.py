@@ -14,7 +14,7 @@ from typing import List, Dict, Optional
 NEO4J_URI = "neo4j://localhost:7687"
 NEO4J_USERNAME = "neo4j"
 NEO4J_PASSWORD = "huy1552004"
-NEO4J_DATABASE = "dongyi"
+NEO4J_DATABASE = "yhct"
 
 OLLAMA_BASE_URL = "http://localhost:11434"
 OLLAMA_MODEL = "llama3.2:latest"
