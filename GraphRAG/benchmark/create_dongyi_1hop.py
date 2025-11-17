@@ -210,20 +210,20 @@ QUERY_TEMPLATES = {
 # ============= SAMPLING STRATEGY =============
 SAMPLING_CONFIG = {
     "CÂY_THUỐC": {
-        "max_entities": 80,      # Lấy nhiều cây thuốc
-        "questions_per_entity": 5  # Mỗi cây 5 câu hỏi
+        "max_entities": 500,      # Tăng số cây thuốc
+        "questions_per_entity": 10  # Tăng số câu hỏi mỗi cây
     },
     "BÀI_THUỐC": {
-        "max_entities": 30,      # Ít bài thuốc hơn
-        "questions_per_entity": 2  # Mỗi bài 2 câu hỏi
+        "max_entities": 300,      # Tăng số bài thuốc
+        "questions_per_entity": 5
     },
     "HỌ_THỰC_VẬT": {
-        "max_entities": 20,
-        "questions_per_entity": 1
+        "max_entities": 100,
+        "questions_per_entity": 2
     },
     "NGUYÊN_LIỆU": {
-        "max_entities": 30,
-        "questions_per_entity": 1
+        "max_entities": 200,
+        "questions_per_entity": 2
     }
 }
 
@@ -232,7 +232,8 @@ def get_entities_by_label(label, property_name, max_entities=100):
     """Lấy danh sách entities theo label"""
     query = f"""
         MATCH (n:{label})
-        WHERE size((n)--()) >= 1
+        WITH n, COUNT {{ (n)--() }} AS rel_count
+        WHERE rel_count >= 1
         RETURN n.{property_name} as entity
         LIMIT {max_entities}
     """
@@ -318,11 +319,8 @@ def create_1hop_dataset():
                         dataset.append({
                             "question": question,
                             "answers": answers if isinstance(answers, list) else [answers],
-                            "entity": entity,
                             "entity_type": entity_type,
-                            "relation": template["relation"],
-                            "hop": 1,
-                            "num_answers": len(answers) if isinstance(answers, list) else 1
+                            "relation": template["relation"]
                         })
                         
                         questions_created += 1
@@ -381,31 +379,10 @@ def print_statistics(dataset):
 
 # ============= MAIN =============
 if __name__ == "__main__":
-    # Tạo dataset
+    # Tạo dataset 1-hop
     dataset = create_1hop_dataset()
-    
-    # Lưu file
     output_file = '../../data/benchmark/dongyi_1hop_dataset.json'
     save_json(dataset, output_file)
     print(f"\n💾 Đã lưu dataset vào: {output_file}")
-    
-    # In thống kê
     print_statistics(dataset)
-    
-    # Preview
-    print("\n" + "=" * 60)
-    print("👀 PREVIEW MẪU QUESTIONS VỀ CÂY THUỐC")
-    print("=" * 60)
-    
-    herb_questions = [q for q in dataset['train'] if q['entity_type'] == 'CÂY_THUỐC'][:5]
-    
-    for i, q in enumerate(herb_questions, 1):
-        print(f"\n{i}. Question: {q['question']}")
-        print(f"   Entity: {q['entity']}")
-        print(f"   Relation: {q['relation']}")
-        answers_preview = q['answers'][:2] if len(q['answers']) > 2 else q['answers']
-        print(f"   Answers: {', '.join(answers_preview)}")
-        if len(q['answers']) > 2:
-            print(f"   ... và {len(q['answers']) - 2} answers khác")
-    
-    print("\n✅ HOÀN THÀNH!")
+    # Không gọi create_qa_dataset() nữa!

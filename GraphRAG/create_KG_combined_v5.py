@@ -245,6 +245,14 @@ def process_cay_thuoc(row):
                 part_node = get_or_create_node("BỘ_PHẬN_DÙNG", "tên_bộ_phận", bo_phan)
                 graph.create(Relationship(herb_node, "SỬ_DỤNG_BỘ_PHẬN", part_node))
 
+        # BỆNH (mới thêm)
+        benh_list = parse_list_field(row.get('Bệnh', ''))
+        for ten_benh in benh_list:
+            # Loại bỏ tên bệnh quá ngắn hoặc không hợp lệ
+            if ten_benh and len(ten_benh) > 3 and ten_benh.lower() not in ['ít', 'nhiều', 'và', 'hoặc']:
+                benh_node = get_or_create_node("BỆNH", "tên_bệnh", ten_benh)
+                graph.create(Relationship(herb_node, "ĐIỀU_TRỊ", benh_node))
+
         print(f"✓ Processed herb: {ten_chinh}")
 
     except Exception as e:
