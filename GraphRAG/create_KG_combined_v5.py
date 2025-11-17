@@ -267,25 +267,25 @@ if __name__ == "__main__":
     graph = Graph(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD), name="dongyi")
     
     print("=" * 60)
-    print("🚀 TẠO KNOWLEDGE GRAPH V5 - CẤU TRÚC MỚI")
-    print("   ✅ Đọc NGUYÊN LIỆU từ cột riêng")
-    print("   ✅ Xử lý khoảng trắng thừa")
+    print("TẠO KNOWLEDGE GRAPH V5 - CẤU TRÚC MỚI")
+    print("   Đọc NGUYÊN LIỆU từ cột riêng")
+    print("   Xử lý khoảng trắng thừa")
     print("=" * 60)
     
-    print("\n🗑️  Clearing existing graph...")
+    print("\nClearing existing graph...")
     clear_graph()
     
     # ============= LOAD CÂY THUỐC =============
-    print("\n📚 PHẦN 1: LOADING CÂY THUỐC...")
+    print("\nPHẦN 1: LOADING CÂY THUỐC...")
     df_cay_thuoc = pd.read_csv(
         r'.\data\cay_thuoc.csv',
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'
     )
-    print(f"✓ Loaded {len(df_cay_thuoc)} cây thuốc")
+    print(f"Loaded {len(df_cay_thuoc)} cây thuốc")
     
-    print("\n⚙️  Processing cây thuốc...")
+    print("\nProcessing cây thuốc...")
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = [executor.submit(process_cay_thuoc, row) for _, row in df_cay_thuoc.iterrows()]
         for future in as_completed(futures):
@@ -295,23 +295,23 @@ if __name__ == "__main__":
                 print(f"Error in thread: {e}")
     
     # ============= LOAD BÀI THUỐC =============
-    print("\n📚 PHẦN 2: LOADING BÀI THUỐC...")
+    print("\nPHẦN 2: LOADING BÀI THUỐC...")
     df_bai_thuoc = pd.read_csv(
         r'.\data\data_translated.csv',
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'
     )
-    print(f"✓ Loaded {len(df_bai_thuoc)} bài thuốc")
+    print(f"Loaded {len(df_bai_thuoc)} bài thuốc")
     
     # Kiểm tra cột nguyen_lieu có tồn tại không
     if 'nguyen_lieu' not in df_bai_thuoc.columns:
-        print("\n⚠️  WARNING: Không tìm thấy cột 'nguyen_lieu' trong CSV!")
+        print("\nWARNING: Không tìm thấy cột 'nguyen_lieu' trong CSV!")
         print(f"   Các cột hiện có: {list(df_bai_thuoc.columns)}")
         print("   Vui lòng kiểm tra lại file CSV!")
         exit(1)
     
-    print("\n⚙️  Processing bài thuốc...")
+    print("\nProcessing bài thuốc...")
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = [executor.submit(process_bai_thuoc, row) for _, row in df_bai_thuoc.iterrows()]
         for future in as_completed(futures):
@@ -321,9 +321,9 @@ if __name__ == "__main__":
                 print(f"Error in thread: {e}")
     
     print("\n" + "=" * 60)
-    print("✅ HOÀN THÀNH TẠO KNOWLEDGE GRAPH!")
+    print("HOÀN THÀNH TẠO KNOWLEDGE GRAPH!")
     print("=" * 60)
-    print(f"\n📊 Thống kê:")
+    print(f"\nThống kê:")
     print(f"   - Cây thuốc: {len(df_cay_thuoc)}")
     print(f"   - Bài thuốc: {len(df_bai_thuoc)}")
-    print(f"\n🌐 Xem trong Neo4j Browser: http://localhost:7474")
+    print(f"\nXem trong Neo4j Browser: http://localhost:7474")

@@ -19,7 +19,7 @@ OLLAMA_BASE_URL = "http://localhost:11434"
 OLLAMA_MODEL = "llama3.2:latest"
 
 print("=" * 70)
-print("🔥 HỆ THỐNG RAG - KNOWLEDGE GRAPH V5 (dongyi)")
+print("HỆ THỐNG RAG - KNOWLEDGE GRAPH V5 (dongyi)")
 print("=" * 70)
 print(f"✓ Neo4j Database: {NEO4J_DATABASE}")
 print(f"✓ Ollama Model: {OLLAMA_MODEL}")
@@ -50,25 +50,25 @@ class OllamaService:
                     }
                 }
                 
-                # ✅ GIẢM TIMEOUT: 30s thay vì 90s
+                # GIẢM TIMEOUT: 30s thay vì 90s
                 response = requests.post(self.api_url, json=payload, timeout=30)
                 
                 if response.status_code == 200:
                     result = response.json()
                     return result.get('response', '').strip()
                 else:
-                    print(f"❌ Lỗi Ollama (attempt {attempt+1}): {response.status_code}")
+                    print(f"Lỗi Ollama (attempt {attempt+1}): {response.status_code}")
                     if attempt < max_retries - 1:
                         continue
                     return ""
                         
             except requests.Timeout:
-                print(f"⏱️  Timeout (attempt {attempt+1})")
+                print(f"Timeout (attempt {attempt+1})")
                 if attempt < max_retries - 1:
                     continue
                 return ""
             except Exception as e:
-                print(f"❌ Lỗi gọi LLM (attempt {attempt+1}): {e}")
+                print(f"Lỗi gọi LLM (attempt {attempt+1}): {e}")
                 if attempt < max_retries - 1:
                     continue
                 return ""
@@ -84,7 +84,7 @@ class Neo4jRAG:
         self.database = NEO4J_DATABASE
         self.llm = OllamaService()
         
-        # ✅ SCHEMA NGẮN GỌN HƠN
+        # SCHEMA NGẮN GỌN HƠN
         self.kg_schema = """
 NODES:
 - CÂY_THUỐC {tên_chính, tên_khoa_học, mô_tả, tính_vị_tác_dụng, công_dụng, liều_dùng}
@@ -95,6 +95,7 @@ NODES:
 - CÔNG_HIỆU {tên_công_hiệu}
 
 RELATIONSHIPS:
+- (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
 - (CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(TÊN_KHÁC {tên})
 - (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
 - (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU {liều_lượng}]->(NGUYÊN_LIỆU)
@@ -103,7 +104,6 @@ RELATIONSHIPS:
 - (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
 """
         
-        # ✅ FEW-SHOT EXAMPLES
         self.cypher_examples = """
 VÍ DỤ 1:
 Q: "Cây tre là gì?"
@@ -143,6 +143,14 @@ MATCH (c:CÂY_THUỐC)
 WHERE toLower(c.tên_chính) CONTAINS 'tre'
 RETURN c.tên_chính, c.tính_vị_tác_dụng, c.công_dụng
 LIMIT 3
+
+VÍ DỤ 5:
+Q: "Cây actisô điều trị bệnh gì?"
+Cypher:
+MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(c.tên_chính) CONTAINS 'actisô'
+RETURN c.tên_chính, collect(b.tên_bệnh) AS bệnh_điều_trị
+LIMIT 5
 """
 
     def close(self):
@@ -151,9 +159,9 @@ LIMIT 3
     def analyze_question(self, question: str) -> Dict:
         """Phân tích câu hỏi bằng LLM - WITH TIMEOUT"""
         
-        # ✅ QUICK CHECK: Nếu câu hỏi quá ngắn → skip LLM
+        # QUICK CHECK: Nếu câu hỏi quá ngắn → skip LLM
         if len(question.strip()) <= 10 and 'bài thuốc' not in question.lower():
-            print("🤖 STEP 1: Câu hỏi ngắn → Dùng rule-based...")
+            print("STEP 1: Câu hỏi ngắn → Dùng rule-based...")
             return self._fallback_analysis(question)
         
         prompt = f"""Bạn là chuyên gia phân tích câu hỏi về Y học Đông y.
@@ -198,42 +206,42 @@ Câu hỏi: "{question}"
 
 CHỈ TRẢ VỀ JSON, KHÔNG GIẢI THÍCH:"""
 
-        print("🤖 STEP 1: Phân tích câu hỏi...")
+        print("STEP 1: Phân tích câu hỏi...")
         
         try:
-            # ✅ GIẢM TIMEOUT: 30s thay vì 90s
+            # GIẢM TIMEOUT: 30s thay vì 90s
             response = self.llm.call_llm(prompt, temperature=0.05, max_tokens=200)
             
-            # ✅ FALLBACK NHANH nếu response rỗng
+            # FALLBACK NHANH nếu response rỗng
             if not response or len(response) < 10:
-                print("   ⚠️  LLM trả về rỗng → Fallback")
+                print("   LLM trả về rỗng → Fallback")
                 return self._fallback_analysis(question)
             
             json_match = re.search(r'\{.*\}', response, re.DOTALL)
             if json_match:
                 analysis = json.loads(json_match.group())
                 
-                # ✅ VALIDATE: Nếu intent = "Không xác định" → fallback
+                # VALIDATE: Nếu intent = "Không xác định" → fallback
                 if analysis.get('intent') in ['Không xác định', 'unknown', None]:
-                    print("   ⚠️  LLM không xác định intent → Fallback")
+                    print("   LLM không xác định intent → Fallback")
                     return self._fallback_analysis(question)
                 
-                print(f"   ✓ Intent: {analysis.get('intent')}")
-                print(f"   ✓ Entity: {analysis.get('main_entity')} ({analysis.get('entity_type')})")
+                print(f"   Intent: {analysis.get('intent')}")
+                print(f"   Entity: {analysis.get('main_entity')} ({analysis.get('entity_type')})")
                 return analysis
             else:
-                print("   ⚠️  Không parse được JSON → Fallback")
+                print("   Không parse được JSON → Fallback")
                 return self._fallback_analysis(question)
                 
         except Exception as e:
-            print(f"   ⚠️  Lỗi LLM: {e} → Fallback")
+            print(f"   Lỗi LLM: {e} → Fallback")
             return self._fallback_analysis(question)
     
     def _fallback_analysis(self, question: str) -> Dict:
         """Fallback nếu LLM thất bại - ALWAYS PREFER herb_info"""
         q_lower = question.lower().strip()
         
-        # ✅ RULE 1: Nếu có "bài thuốc" + từ khóa → remedy_list
+        # RULE 1: Nếu có "bài thuốc" + từ khóa → remedy_list
         if 'bài thuốc' in q_lower or 'đơn thuốc' in q_lower:
             # Extract entity sau "từ", "cây", "có"...
             for prefix in ['từ cây ', 'từ ', 'cây ', 'có ', 'dùng ']:
@@ -249,7 +257,7 @@ CHỈ TRẢ VỀ JSON, KHÔNG GIẢI THÍCH:"""
                             "search_target": f"bài thuốc từ {entity}"
                         }
     
-        # ✅ RULE 2: Nếu có "chữa", "trị", "điều trị" → disease_remedy
+        # RULE 2: Nếu có "chữa", "trị", "điều trị" → disease_remedy
         if any(kw in q_lower for kw in ['chữa', 'trị', 'điều trị', 'chữa bệnh']):
             # Loại bỏ các từ không cần
             entity = q_lower
@@ -264,7 +272,7 @@ CHỈ TRẢ VỀ JSON, KHÔNG GIẢI THÍCH:"""
                 "search_target": f"bài thuốc chữa {entity}"
             }
         
-        # ✅ RULE 3: Nếu có "tác dụng", "công dụng" → effect_info
+        # RULE 3: Nếu có "tác dụng", "công dụng" → effect_info
         if any(kw in q_lower for kw in ['tác dụng', 'công dụng', 'công hiệu']):
             entity = q_lower.replace('có tác dụng gì', '').replace('có công dụng gì', '')
             entity = entity.replace('cây ', '').replace('?', '').strip()
@@ -277,7 +285,7 @@ CHỈ TRẢ VỀ JSON, KHÔNG GIẢI THÍCH:"""
                 "search_target": f"công dụng của {entity}"
             }
         
-        # ✅ RULE 4 (DEFAULT): CÂU HỎI ĐƠN GIẢN → herb_info
+        # RULE 4 (DEFAULT): CÂU HỎI ĐƠN GIẢN → herb_info
         # Loại bỏ "cây", "là gì", "?"
         entity = q_lower.replace('cây ', '').replace('là gì', '').replace('?', '').strip()
         
@@ -295,12 +303,12 @@ CHỈ TRẢ VỀ JSON, KHÔNG GIẢI THÍCH:"""
     
     # ========== STEP 2: TẠO CYPHER QUERY BẰNG LLM ==========
     def generate_cypher(self, analysis: Dict) -> str:
-        """✅ SINH CYPHER TỰ ĐỘNG BẰNG LLM"""
+        """SINH CYPHER TỰ ĐỘNG BẰNG LLM"""
         
         question = analysis.get('search_target', '')
         keywords = analysis.get('keywords', [])
         
-        print(f"\n🔍 STEP 2: Sinh Cypher query từ câu hỏi...")
+        print(f"\nSTEP 2: Sinh Cypher query từ câu hỏi...")
         
         prompt = f"""Bạn là chuyên gia Neo4j Cypher. Tạo query CHÍNH XÁC cho cơ sở dữ liệu Đông y.
 
@@ -335,20 +343,20 @@ SINH CYPHER (CHỈ MỘT QUERY, KHÔNG GIẢI THÍCH):"""
                         break
             # Validate cơ bản
             if 'MATCH' not in cypher.upper() or 'RETURN' not in cypher.upper():
-                print("   ⚠️  LLM không sinh Cypher hợp lệ → Fallback")
+                print("   LLM không sinh Cypher hợp lệ → Fallback")
                 return self._fallback_cypher(analysis)
-            print(f"   ✓ Cypher generated:")
+            print(f"   Cypher generated:")
             print(f"   {cypher[:100]}...")
             return cypher
         except Exception as e:
-            print(f"   ⚠️  Lỗi sinh Cypher: {e} → Fallback")
+            print(f"   Lỗi sinh Cypher: {e} → Fallback")
             return self._fallback_cypher(analysis)
     
     def _fallback_cypher(self, analysis: Dict) -> str:
         """Fallback về template cũ nếu LLM thất bại"""
         intent = analysis.get('intent')
         
-        print(f"   🔄 Sử dụng template fallback cho intent: {intent}")
+        print(f"   Sử dụng template fallback cho intent: {intent}")
         
         if intent == 'herb_info':
             return """
@@ -383,6 +391,14 @@ SINH CYPHER (CHỈ MỘT QUERY, KHÔNG GIẢI THÍCH):"""
             LIMIT 10
             """
         
+        elif intent == 'herb_treats_disease':
+            return """
+            MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+            WHERE ANY(kw IN $keywords WHERE toLower(c.tên_chính) CONTAINS toLower(kw))
+            RETURN c.tên_chính, collect(b.tên_bệnh) AS bệnh_điều_trị
+            LIMIT 5
+            """
+        
         else:
             return """
             MATCH (c:CÂY_THUỐC)
@@ -396,7 +412,7 @@ SINH CYPHER (CHỈ MỘT QUERY, KHÔNG GIẢI THÍCH):"""
         if not data or all(not any(row.values()) for row in data):
             return "Không có dữ liệu liên quan trong cơ sở dữ liệu."
 
-        print("💬 STEP 3: Tổng hợp câu trả lời...\n")
+        print("STEP 3: Tổng hợp câu trả lời...\n")
         context = json.dumps(data, ensure_ascii=False, indent=2)
         intent = analysis.get('intent')
 
@@ -487,20 +503,20 @@ TRẢ LỜI:"""
             else:
                 normalized = keywords
         
-        print(f"   🔧 Normalized keywords: {keywords} → {normalized}")
+        print(f"   Normalized keywords: {keywords} → {normalized}")
         return normalized
     
     # ========== MAIN FLOW ==========
     def query(self, question: str) -> str:
         """Pipeline RAG chính"""
         print("\n" + "=" * 70)
-        print(f"❓ {question}")
+        print(f"{question}")
         print("=" * 70 + "\n")
         
         # Step 1
         analysis = self.analyze_question(question)
         
-        # ✅ CHUẨN HÓA KEYWORDS
+        # CHUẨN HÓA KEYWORDS
         original_keywords = analysis.get('keywords', [question])
         normalized_keywords = self.normalize_keywords(original_keywords)
         analysis['keywords'] = normalized_keywords
@@ -509,11 +525,15 @@ TRẢ LỜI:"""
         cypher = self.generate_cypher(analysis)
         data = self.execute_query(cypher, normalized_keywords)
         
+        # In dữ liệu thô từ Neo4j để kiểm tra
+        print("Kết quả truy vấn Neo4j (raw data):")
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        
         # Step 3
         answer = self.generate_answer(question, analysis, data)
         
         print("=" * 70)
-        print("📝 TRẢ LỜI:")
+        print("TRẢ LỜI:")
         print("=" * 70)
         print(answer)
         print("=" * 70 + "\n")
@@ -523,12 +543,12 @@ TRẢ LỜI:"""
     def execute_query(self, cypher: str, keywords: List[str]) -> List[Dict]:
         """Thực thi Cypher query trên Neo4j"""
         
-        print(f"\n🔍 STEP 2.5: Thực thi query trên Neo4j...")
+        print(f"\nSTEP 2.5: Thực thi query trên Neo4j...")
         print(f"   Keywords: {keywords}")
         
         try:
             with self.driver.session(database=self.database) as session:
-                # ✅ KIỂM TRA: Nếu query có $keywords thì truyền vào
+                # KIỂM TRA: Nếu query có $keywords thì truyền vào
                 if '$keywords' in cypher:
                     result = session.run(cypher, {"keywords": keywords})
                 else:
@@ -537,15 +557,15 @@ TRẢ LỜI:"""
                 
                 data = [dict(record) for record in result]
                 
-                print(f"   ✓ Tìm thấy {len(data)} kết quả")
+                print(f"   Tìm thấy {len(data)} kết quả")
                 
                 return data
                 
         except Exception as e:
-            print(f"   ❌ Lỗi Neo4j: {e}")
+            print(f"   Lỗi Neo4j: {e}")
             
-            # ✅ FALLBACK: Thử query đơn giản
-            print("   🔄 Thử fallback query...")
+            # FALLBACK: Thử query đơn giản
+            print("   Thử fallback query...")
             return self._execute_fallback_query(keywords)
     
     def _execute_fallback_query(self, keywords: List[str]) -> List[Dict]:
@@ -562,36 +582,36 @@ TRẢ LỜI:"""
                 result = session.run(query, {"keywords": keywords})
                 data = [dict(record) for record in result]
                 
-                print(f"   ✓ Fallback: {len(data)} kết quả")
+                print(f"   Fallback: {len(data)} kết quả")
                 return data
                 
         except Exception as e:
-            print(f"   ❌ Fallback cũng lỗi: {e}")
+            print(f"   Fallback cũng lỗi: {e}")
             return []
 
 
 # ========== MAIN ==========
 def main():
-    print("\n🚀 KHỞI ĐỘNG RAG SYSTEM - KG V5\n")
+    print("\nKHỞI ĐỘNG RAG SYSTEM - KG V5\n")
     
     rag = Neo4jRAG()
     
-    print("💡 Gõ 'exit' để thoát, 'help' xem ví dụ\n")
+    print("Gõ 'exit' để thoát, 'help' xem ví dụ\n")
     
     try:
         while True:
-            question = input("💬 Câu hỏi: ").strip()
+            question = input("Câu hỏi: ").strip()
             
             if not question:
                 continue
             
             if question.lower() == 'exit':
-                print("\n👋 Tạm biệt!\n")
+                print("\nTạm biệt!\n")
                 break
             
             if question.lower() == 'help':
                 print("""
-📖 VÍ DỤ:
+VÍ DỤ:
   - Cây tre là gì?
   - Bài thuốc từ cây cam thảo
   - Thuốc chữa sốt cao?
@@ -603,7 +623,7 @@ def main():
             rag.query(question)
             
     except KeyboardInterrupt:
-        print("\n\n👋 Tạm biệt!\n")
+        print("\n\nTạm biệt!\n")
     finally:
         rag.close()
 

@@ -190,7 +190,7 @@ QUERY_TEMPLATES = {
             "Họ {entity} có những cây thuốc nào?",
             "Cây thuốc nào thuộc họ {entity}?"
         ],
-        "relation": "THUỘC_HỌ_REVERSE"
+        "relation": "THUỘC_HỌ"
     },
     
     # 13. NGUYÊN LIỆU → CÂY THUỐC
@@ -210,19 +210,19 @@ QUERY_TEMPLATES = {
 # ============= SAMPLING STRATEGY =============
 SAMPLING_CONFIG = {
     "CÂY_THUỐC": {
-        "max_entities": 500,      # Tăng số cây thuốc
-        "questions_per_entity": 10  # Tăng số câu hỏi mỗi cây
+        "max_entities": 1500,      
+        "questions_per_entity": 10 
     },
     "BÀI_THUỐC": {
-        "max_entities": 300,      # Tăng số bài thuốc
+        "max_entities": 300,     
         "questions_per_entity": 5
     },
     "HỌ_THỰC_VẬT": {
-        "max_entities": 100,
+        "max_entities": 500,
         "questions_per_entity": 2
     },
     "NGUYÊN_LIỆU": {
-        "max_entities": 200,
+        "max_entities": 500,
         "questions_per_entity": 2
     }
 }
@@ -246,7 +246,7 @@ def create_1hop_dataset():
     dataset = []
     
     print("=" * 60)
-    print("🚀 TẠO DATASET 1-HOP - FOCUS CÂY THUỐC")
+    print("TẠO DATASET 1-HOP - FOCUS CÂY THUỐC")
     print("=" * 60)
     
     # Mapping entity type với query templates
@@ -281,12 +281,12 @@ def create_1hop_dataset():
             config["max_entities"]
         )
     
-    print("\n📊 Số lượng entities:")
+    print("\nSố lượng entities:")
     for label, entities in entities_map.items():
         print(f"   - {label}: {len(entities)}")
     
     # Tạo questions với sampling
-    print("\n⚙️  Đang tạo questions...")
+    print("\nĐang tạo questions...")
     
     for entity_type, template_names in entity_to_templates.items():
         entities = entities_map.get(entity_type, [])
@@ -358,22 +358,22 @@ def create_1hop_dataset():
 def print_statistics(dataset):
     """In thống kê dataset"""
     print("\n" + "=" * 60)
-    print("📊 THỐNG KÊ DATASET")
+    print("THỐNG KÊ DATASET")
     print("=" * 60)
     
     metadata = dataset['metadata']
-    print(f"\n📈 Tổng quan:")
+    print(f"\nTổng quan:")
     print(f"   - Tổng số questions: {metadata['total_questions']}")
     print(f"   - Train set: {metadata['train_size']}")
     print(f"   - Test set: {metadata['test_size']}")
     print(f"   - Focus: {metadata['focus']}")
     
-    print(f"\n📊 Phân bố theo entity type:")
+    print(f"\nPhân bố theo entity type:")
     for entity_type, count in metadata['distribution'].items():
         percentage = (count / metadata['train_size']) * 100
         print(f"   - {entity_type}: {count} ({percentage:.1f}%)")
     
-    print(f"\n🔗 Relations ({len(metadata['relations'])}):")
+    print(f"\nRelations ({len(metadata['relations'])}):")
     for rel in sorted(metadata['relations']):
         print(f"   - {rel}")
 
@@ -381,8 +381,7 @@ def print_statistics(dataset):
 if __name__ == "__main__":
     # Tạo dataset 1-hop
     dataset = create_1hop_dataset()
-    output_file = '../../data/benchmark/dongyi_1hop_dataset.json'
+    output_file = '../../data/benchmark/1hop.json'
     save_json(dataset, output_file)
-    print(f"\n💾 Đã lưu dataset vào: {output_file}")
+    print(f"\nĐã lưu dataset vào: {output_file}")
     print_statistics(dataset)
-    # Không gọi create_qa_dataset() nữa!
