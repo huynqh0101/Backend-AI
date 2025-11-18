@@ -137,6 +137,19 @@ QUERY_TEMPLATES = {
         ],
         "relation": "THÀNH_PHẦN_HÓA_HỌC"
     },
+
+    "herb_to_disease": {
+        "query": """
+            MATCH (c:CÂY_THUỐC {tên_chính: $entity})-[:ĐIỀU_TRỊ]->(b:BỆNH)
+            RETURN b.tên_bệnh as answer
+        """,
+        "question_templates": [
+            "Cây {entity} dùng để điều trị bệnh gì?",
+            "{entity} chữa được bệnh gì?",
+            "Cây thuốc {entity} điều trị bệnh nào?"
+        ],
+        "relation": "ĐIỀU_TRỊ"
+    },
     
     # ========== BÀI THUỐC (Ít câu hỏi hơn) ==========
     
@@ -254,7 +267,8 @@ def create_1hop_dataset():
         "CÂY_THUỐC": [
             "herb_to_family", "herb_to_parts", "herb_to_aliases",
             "herb_properties", "herb_uses", "herb_dosage",
-            "herb_habitat", "herb_chemistry"
+            "herb_habitat", "herb_chemistry",
+            "herb_to_disease"
         ],
         "BÀI_THUỐC": [
             "remedy_to_disease", "remedy_to_ingredients", "remedy_to_effects"
@@ -280,7 +294,6 @@ def create_1hop_dataset():
             property_map[entity_type],
             config["max_entities"]
         )
-    
     print("\nSố lượng entities:")
     for label, entities in entities_map.items():
         print(f"   - {label}: {len(entities)}")
@@ -385,3 +398,21 @@ if __name__ == "__main__":
     save_json(dataset, output_file)
     print(f"\nĐã lưu dataset vào: {output_file}")
     print_statistics(dataset)
+
+    # Tạo file chỉ gồm question, answers, entity_type
+    simple_questions = []
+    for q in dataset['train'] + dataset['test']:
+        answer = q['answers']
+        # Nếu chỉ có 1 đáp án, lấy ra string
+        if isinstance(answer, list) and len(answer) == 1:
+            answer = answer[0]
+        simple_questions.append({
+            "question": q['question'],
+            "answer": answer,
+            "question_type": q['relation']  # Lấy từ trường relation
+        })
+
+    # Lưu ra file mới
+    with open('../../data/benchmark/1hop.json', 'w', encoding='utf-8') as f:
+        json.dump(simple_questions, f, ensure_ascii=False, indent=2)
+    print("\nĐã lưu file: 1hop_questions_only.json (chỉ gồm câu hỏi, đáp án, question_type)")
