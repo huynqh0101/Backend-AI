@@ -199,6 +199,7 @@ def process_cay_thuoc(row):
         cong_dung = row['Công dụng, chỉ định và phối hợp']
         lieu_dung = row['Liều dùng']
         don_thuoc = row['Đơn thuốc']
+        mo_ta_benh = row.get('Mô tả bệnh', '')
 
         if not ten_chinh or not isinstance(ten_chinh, str):
             return
@@ -238,14 +239,17 @@ def process_cay_thuoc(row):
         benh_list = parse_list_field(row.get('Bệnh', ''))
         for ten_benh in benh_list:
             # Loại bỏ tên bệnh quá ngắn hoặc không hợp lệ
-            if ten_benh and len(ten_benh) > 3 and ten_benh.lower() not in ['ít', 'nhiều', 'và', 'hoặc']:
-                benh_node = get_or_create_node("BỆNH", "tên_bệnh", ten_benh)
+            if ten_benh and len(ten_benh) > 1 and ten_benh.lower() not in ['ít', 'nhiều', 'và', 'hoặc']:
+                benh_node = get_or_create_node(
+                    "BỆNH", "tên_bệnh", ten_benh,
+                    mô_tả=mo_ta_benh if isinstance(mo_ta_benh, str) else ""
+                )
                 graph.create(Relationship(herb_node, "ĐIỀU_TRỊ", benh_node))
 
         print(f"✓ Processed herb: {ten_chinh}")
 
     except Exception as e:
-        print(f"❌ Error processing cây thuốc '{row.get('Tên chính', 'Unknown')}': {e}")
+        print(f"Error processing cây thuốc '{row.get('Tên chính', 'Unknown')}': {e}")
 
 # ============= MAIN =============
 if __name__ == "__main__":
