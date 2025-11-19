@@ -29,12 +29,67 @@ driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 
 def gemini_generate_cypher(question, schema):
     prompt = f"""
-Bạn là chuyên gia Neo4j Cypher. Dựa trên schema sau, hãy sinh một Cypher query để trả lời câu hỏi.
-Schema:
-{schema}
+Bạn là chuyên gia Neo4j Cypher cho cơ sở dữ liệu Y học cổ truyền. 
+Dựa trên schema dưới đây, hãy sinh một Cypher query CHUẨN để trả lời câu hỏi.
 
-YÊU CẦU:
-- Luôn dùng toLower() khi so sánh chuỗi để tránh lỗi phân biệt hoa thường.
+YÊU CẦU BẮT BUỘC:
+- LUÔN dùng toLower() khi so sánh chuỗi (cả bên trái và phải).
+- LUÔN dùng CONTAINS hoặc = với toLower() để tìm kiếm linh hoạt.
+- KHÔNG sinh các hàm hoặc thuộc tính không có trong schema.
+- LUÔN có RETURN, LIMIT nếu cần.
+- KHÔNG giải thích, chỉ trả về Cypher query.
+
+VÍ DỤ:
+Câu hỏi: "Cây actisô chữa bệnh gì?"
+Cypher:
+MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(c.tên_chính) = toLower('actisô')
+RETURN b.tên_bệnh
+
+Câu hỏi: "Thông tin về cây actisô"
+Cypher:
+MATCH (c:CÂY_THUỐC)
+WHERE toLower(c.tên_chính) = toLower('actisô')
+RETURN c.tên_chính, c.tên_khoa_học, c.mô_tả, c.tính_vị_tác_dụng, c.công_dụng, c.liều_dùng
+
+Câu hỏi: "Bài thuốc nào chữa đau gan?"
+Cypher:
+MATCH (bt:BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(b.tên_bệnh) CONTAINS toLower('đau gan')
+RETURN bt.tên_bài_thuốc
+
+Câu hỏi: "Nguyên liệu của bài thuốc Thanh nhiệt giải độc"
+Cypher:
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('Thanh nhiệt giải độc')
+RETURN nl.tên_nguyên_liệu
+
+Câu hỏi: "Triệu chứng của bệnh đái tháo đường"
+Cypher:
+MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(tc:TRIỆU_CHỨNG)
+WHERE toLower(b.tên_bệnh) = toLower('đái tháo đường')
+RETURN tc.mô_tả
+
+Câu hỏi: "Công hiệu của bài thuốc Thanh nhiệt giải độc"
+Cypher:
+MATCH (bt:BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(ch:CÔNG_HIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('Thanh nhiệt giải độc')
+RETURN ch.tên_công_hiệu
+
+Câu hỏi: "Danh sách cây thuốc thuộc họ Cúc"
+Cypher:
+MATCH (c:CÂY_THUỐC)
+WHERE toLower(c.họ) = toLower('Cúc - Asteraceae')
+RETURN c.tên_chính
+
+Câu hỏi: "Bài thuốc có nguyên liệu là actisô"
+Cypher:
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(nl.tên_nguyên_liệu) = toLower('actisô')
+RETURN bt.tên_bài_thuốc
+
+SCHEMA:
+{schema}
 
 Câu hỏi: {question}
 
