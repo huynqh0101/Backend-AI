@@ -14,10 +14,11 @@ def clear_graph():
     print("✓ Graph cleared")
 
 def parse_list_field(text):
-    """Parse comma-separated or semicolon-separated list"""
+    """Parse comma-separated or semicolon-separated list (dấu phẩy, dấu chấm phẩy, hoặc ', ')"""
     if not isinstance(text, str) or not text.strip():
         return []
-    items = re.split(r'[,;]', text)
+    # Tách theo ', ' trước, sau đó tách tiếp theo ',' hoặc ';'
+    items = re.split(r',\s*|;', text)
     return [uppercase_first_letter(item.strip()) for item in items if item.strip()]
 
 def get_or_create_node(label, key, value, **properties):
@@ -90,15 +91,6 @@ def parse_nguyen_lieu(nguyen_lieu_text):
     
     return ingredients
 
-def extract_symptoms(mo_ta_benh):
-    """Extract symptoms/conditions from description"""
-    if not isinstance(mo_ta_benh, str) or not mo_ta_benh.strip():
-        return []
-    
-    # Tách theo dấu phẩy, chấm phẩy hoặc "và"
-    symptoms = re.split(r'[,;]|\s+và\s+', mo_ta_benh)
-    return [uppercase_first_letter(s.strip()) for s in symptoms if s.strip() and len(s.strip()) > 3]
-
 def extract_effects(cong_hieu):
     """Extract individual effects"""
     if not isinstance(cong_hieu, str) or not cong_hieu.strip():
@@ -123,16 +115,18 @@ def process_bai_thuoc(row):
         luu_y = row['luu_y']
         cong_dung_khac = row['cong_dung_khac']
 
-        disease_node = None
         remedy_node = None
+        disease_nodes = []
 
-        # 1. Tạo node BỆNH
-        if ten_benh and isinstance(ten_benh, str) and ten_benh.strip():
-            disease_node = get_or_create_node(
-                "BỆNH", "tên_bệnh", ten_benh,
-                mã_bệnh=str(ma_benh) if ma_benh else "",
-                mô_tả=mo_ta_benh if isinstance(mo_ta_benh, str) else ""
-            )
+        # 1. Tạo node BỆNH (nhiều bệnh cách nhau bằng ', ')
+        for ten_benh_item in parse_list_field(ten_benh):
+            if ten_benh_item and isinstance(ten_benh_item, str) and ten_benh_item.strip():
+                disease_node = get_or_create_node(
+                    "BỆNH", "tên_bệnh", ten_benh_item,
+                    mã_bệnh=str(ma_benh) if ma_benh else "",
+                    mô_tả=mo_ta_benh if isinstance(mo_ta_benh, str) else ""
+                )
+                disease_nodes.append(disease_node)
 
         # 2. Tạo node BÀI THUỐC
         if ten_bai_thuoc and isinstance(ten_bai_thuoc, str) and ten_bai_thuoc.strip():
@@ -145,42 +139,37 @@ def process_bai_thuoc(row):
                 lưu_ý=luu_y if isinstance(luu_y, str) else "",
                 công_dụng_khác=cong_dung_khac if isinstance(cong_dung_khac, str) else ""
             )
-            
-            # Liên kết BÀI THUỐC -> BỆNH
-            if disease_node:
+            # Liên kết BÀI THUỐC -> từng BỆNH
+            for disease_node in disease_nodes:
                 graph.create(Relationship(remedy_node, "ĐIỀU_TRỊ", disease_node))
 
-        # 3. Tạo node TRIỆU_CHỨNG từ mo_ta_benh
-        symptoms = extract_symptoms(mo_ta_benh)
+        # 3. Tạo node TRIỆU_CHỨNG từ cột triệu_chứng
+        trieu_chung_text = row.get('trieu_chung', '')
+        symptoms = parse_list_field(trieu_chung_text)
         for symptom in symptoms:
             if symptom:
                 symptom_node = get_or_create_node("TRIỆU_CHỨNG", "mô_tả", symptom)
-                
-                if disease_node:
+                for disease_node in disease_nodes:
                     graph.create(Relationship(disease_node, "CÓ_TRIỆU_CHỨNG", symptom_node))
                 if remedy_node:
                     graph.create(Relationship(remedy_node, "TRỊ_TRIỆU_CHỨNG", symptom_node))
 
-  
+        # 4. NGUYÊN LIỆU
         ingredients = parse_nguyen_lieu(nguyen_lieu)
         for ingredient_info in ingredients:
             ingredient_node = get_or_create_node(
                 "NGUYÊN_LIỆU", "tên_nguyên_liệu", ingredient_info['name']
             )
-            
-            # Liên kết với CÂY THUỐC nếu tồn tại
             herb_node = graph.nodes.match("CÂY_THUỐC", tên_chính=ingredient_info['name']).first()
             if herb_node:
                 graph.create(Relationship(ingredient_node, "LÀ_DƯỢC_LIỆU_TỪ", herb_node))
-            
-            # Liên kết BÀI THUỐC -> NGUYÊN LIỆU
             if remedy_node:
                 rel = Relationship(remedy_node, "CHỨA_NGUYÊN_LIỆU", ingredient_node)
                 if ingredient_info['quantity']:
                     rel['liều_lượng'] = ingredient_info['quantity']
                 graph.create(rel)
 
-        # 5. Tạo node CÔNG HIỆU
+        # 5. CÔNG HIỆU
         effects = extract_effects(cong_hieu)
         for effect_name in effects:
             if effect_name:
@@ -275,7 +264,6 @@ if __name__ == "__main__":
     print("\nClearing existing graph...")
     clear_graph()
     
-    # ============= LOAD CÂY THUỐC =============
     print("\nPHẦN 1: LOADING CÂY THUỐC...")
     df_cay_thuoc = pd.read_csv(
         r'.\data\cay_thuoc.csv',
@@ -294,7 +282,6 @@ if __name__ == "__main__":
             except Exception as e:
                 print(f"Error in thread: {e}")
     
-    # ============= LOAD BÀI THUỐC =============
     print("\nPHẦN 2: LOADING BÀI THUỐC...")
     df_bai_thuoc = pd.read_csv(
         r'.\data\data_translated.csv',
@@ -304,7 +291,6 @@ if __name__ == "__main__":
     )
     print(f"Loaded {len(df_bai_thuoc)} bài thuốc")
     
-    # Kiểm tra cột nguyen_lieu có tồn tại không
     if 'nguyen_lieu' not in df_bai_thuoc.columns:
         print("\nWARNING: Không tìm thấy cột 'nguyen_lieu' trong CSV!")
         print(f"   Các cột hiện có: {list(df_bai_thuoc.columns)}")

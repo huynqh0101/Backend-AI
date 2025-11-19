@@ -87,6 +87,13 @@ MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 WHERE toLower(nl.tên_nguyên_liệu) = toLower('actisô')
 RETURN bt.tên_bài_thuốc
 
+Câu hỏi: "Bài thuốc chữa sốt cao, sợ gió"
+Cypher:
+MATCH (bt:BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(tc:TRIỆU_CHỨNG)
+WHERE toLower(tc.mô_tả) CONTAINS toLower('sốt cao')
+  OR toLower(tc.mô_tả) CONTAINS toLower('sợ gió')
+RETURN bt.tên_bài_thuốc
+
 SCHEMA:
 {schema}
 """
@@ -107,22 +114,43 @@ SCHEMA:
     # Nếu có markdown, lấy phần Cypher
     if "```" in cypher:
         cypher = cypher.split("```")[1].replace("cypher", "").strip()
-    # Lọc phần Cypher bắt đầu từ MATCH đến RETURN, bỏ dòng trống và dư
+    # Lọc truy vấn đầu tiên từ MATCH đến RETURN
     lines = cypher.splitlines()
-    cypher_clean = []
+    cypher_block = []
     started = False
     for line in lines:
         line_strip = line.strip()
         if line_strip.startswith("MATCH"):
             started = True
-        if started and line_strip:
-            # Chỉ lấy dòng MATCH, WHERE, RETURN, WITH, OPTIONAL, UNWIND, không lấy dòng trống
-            if line_strip.startswith(("MATCH", "WHERE", "RETURN", "WITH", "OPTIONAL", "UNWIND")):
-                cypher_clean.append(line_strip)
-    cypher_clean = "\n".join(cypher_clean)
-    if not cypher_clean:
-        cypher_clean = cypher
-    return cypher_clean.strip()
+        if started:
+            cypher_block.append(line_strip)
+            if line_strip.startswith("RETURN"):
+                break  # Dừng ngay khi gặp RETURN đầu tiên
+    cypher_clean = "\n".join(cypher_block)
+    # Chỉ trả về nếu có cả MATCH và RETURN
+    if "MATCH" in cypher_clean and "RETURN" in cypher_clean:
+        return cypher_clean.strip()
+    else:
+        print("⚠️ Cypher chưa hoàn chỉnh, không thực thi.")
+        return ""
+
+def clean_cypher_entity_name(cypher):
+    import re
+    # Tìm tên trong toLower('...')
+    pattern = r"toLower\('([^']+)'\)"
+    def repl(match):
+        name = match.group(1)
+        for prefix in ["cây ", "bài thuốc ", "lá ", "rễ "]:
+            if name.lower().startswith(prefix):
+                name = name[len(prefix):]
+        return f"toLower('{name}')"
+    return re.sub(pattern, repl, cypher)
+
+def preprocess_entity_name(name):
+    for prefix in ["cây ", "bài thuốc ", "lá ", "rễ "]:
+        if name.lower().startswith(prefix):
+            return name[len(prefix):]
+    return name
 
 def run_query(cypher, database="dongyi"):
     with driver.session(database=database) as session:
@@ -136,6 +164,7 @@ def main():
             break
         cypher = fpt_generate_cypher(question, KG_SCHEMA)
         print(f"\nCypher sinh ra:\n{cypher}\n")
+        cypher = clean_cypher_entity_name(cypher)
         try:
             result = run_query(cypher, database="dongyi")
             print("Kết quả truy vấn Neo4j:")
