@@ -246,6 +246,11 @@ def process_cay_thuoc(row):
                 )
                 graph.create(Relationship(herb_node, "ĐIỀU_TRỊ", benh_node))
 
+        # CÔNG DỤNG (mới thêm)
+        if cong_dung and len(cong_dung) > 1:
+            cong_dung_node = get_or_create_node("CÔNG_DỤNG", "mô_tả", cong_dung.strip())
+            graph.create(Relationship(herb_node, "CÓ_CÔNG_DỤNG", cong_dung_node))   
+
         print(f"✓ Processed herb: {ten_chinh}")
 
     except Exception as e:
