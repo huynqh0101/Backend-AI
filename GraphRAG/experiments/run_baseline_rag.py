@@ -7,7 +7,6 @@ from tqdm import tqdm
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.documents import Document
-# ✅ THÊM THƯ VIỆN CẮT VĂN BẢN
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # --- CẤU HÌNH ĐƯỜNG DẪN ---

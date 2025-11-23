@@ -56,8 +56,8 @@ def main():
     with open(DATA_BENCHMARK, 'r', encoding='utf-8') as f:
         dataset = json.load(f)
     results = []
-    sample_data = dataset[:15]
-    print(f"\n🚀 BẮT ĐẦU THỰC NGHIỆM GRAPH RAG (Mẫu thử: {len(sample_data)} câu)...")
+    sample_data = dataset
+    print(f"\nBẮT ĐẦU THỰC NGHIỆM GRAPH RAG (Mẫu thử: {len(sample_data)} câu)...")
     print("-" * 60)
     for i, item in enumerate(tqdm(sample_data)):
         question = item['question']
@@ -97,12 +97,12 @@ def main():
         g_hits = sum(1 for r in results if any(x[1] == 1 for x in r['rank']))  # hit nếu có chunk nào đúng
         g_mrr = sum(r['mrr_score'] for r in results) / total
         print("\n" + "="*50)
-        print("📊 KẾT QUẢ ĐÁNH GIÁ GRAPH RAG")
+        print("KẾT QUẢ ĐÁNH GIÁ GRAPH RAG")
         print("="*50)
         print(f"1. Hit Rate (Tỷ lệ tìm thấy trong Top 4): {g_hits}/{total} ({(g_hits/total)*100:.1f}%)")
         print(f"2. MRR (Mean Reciprocal Rank): {g_mrr:.3f}")
         print("="*50)
-        print(f"📄 File chi tiết đã lưu tại: {OUTPUT_FILE}")
+        print(f"File chi tiết đã lưu tại: {OUTPUT_FILE}")
 
 if __name__ == "__main__":
     main()
