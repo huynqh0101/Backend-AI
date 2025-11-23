@@ -1,0 +1,641 @@
+[
+  {
+    "id": 0,
+    "question": "Cây Mạnh trâu thuộc họ thực vật nào?",
+    "reference_answer": "Dâu tằm - moraceae",
+    "retrieved_chunks": [
+      {
+        "content": "Dâu tằm - moraceae"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 12
+  },
+  {
+    "id": 1,
+    "question": "Liều dùng của cây Cỏ thạch sùng là bao nhiêu?",
+    "reference_answer": "Liều dùng 12-16g, dạng thuốc sắc.",
+    "retrieved_chunks": [
+      {
+        "content": "Liều dùng 12-16g, dạng thuốc sắc."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 16
+  },
+  {
+    "id": 2,
+    "question": "Cây thuốc Cúc áo rau điều trị bệnh nào?",
+    "reference_answer": [
+      "Liệt lưỡi",
+      "Đau lợi",
+      "Nói lắp",
+      "Đau đầu",
+      "Đau họng",
+      "Đau răng"
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Đau đầu | Đau họng"
+      },
+      {
+        "content": "Đau răng | Liệt lưỡi"
+      },
+      {
+        "content": "Đau lợi | Nói lắp"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ],
+      [
+        3,
+        1,
+        1.0,
+        0.3333333333333333
+      ]
+    ],
+    "mrr_score": 0.611111111111111,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ],
+      [
+        3,
+        1.0
+      ]
+    ],
+    "token_usage": 24
+  },
+  {
+    "id": 3,
+    "question": "Phần nào của cây Cỏ tóc tiên được dùng làm thuốc?",
+    "reference_answer": [
+      "Rễ củ - radix liriopis",
+      "Thường gọi là thổ mạch môn."
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Rễ củ - radix liriopis"
+      },
+      {
+        "content": "Thường gọi là thổ mạch môn."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ]
+    ],
+    "mrr_score": 0.75,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ]
+    ],
+    "token_usage": 22
+  },
+  {
+    "id": 4,
+    "question": "Dừa cạn chữa được bệnh gì?",
+    "reference_answer": [
+      "Thông tiểu tiện",
+      "Bệnh hodgkin",
+      "Bệnh bạch cầu lymphô cấp",
+      "Một số ung thư",
+      "Bệnh đái đường",
+      "Chữa tiêu hoá kém",
+      "Chữa lỵ",
+      "Chữa bệnh đi tiểu đỏ và ít",
+      "Ung thư máu",
+      "Ung thư phổi",
+      "Cao huyết áp",
+      "Điều kinh"
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Cao huyết áp | Điều kinh | Thông tiểu tiện"
+      },
+      {
+        "content": "Bệnh hodgkin | Bệnh bạch cầu lymphô cấp | Một số ung thư"
+      },
+      {
+        "content": "Bệnh đái đường | Chữa tiêu hoá kém | Chữa lỵ"
+      },
+      {
+        "content": "Chữa bệnh đi tiểu đỏ và ít | Ung thư máu | Ung thư phổi"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ],
+      [
+        3,
+        1,
+        1.0,
+        0.3333333333333333
+      ],
+      [
+        4,
+        1,
+        1.0,
+        0.25
+      ]
+    ],
+    "mrr_score": 0.5208333333333333,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ],
+      [
+        3,
+        1.0
+      ],
+      [
+        4,
+        1.0
+      ]
+    ],
+    "token_usage": 55
+  },
+  {
+    "id": 5,
+    "question": "Thành phần hóa học của Nấm đỏ là gì?",
+    "reference_answer": "Nấm chứa cholin, muscarin và muscaridin. Muscarin gây tác hại cho hệ thần kinh giao cảm. Cholin không độc lắm nhưng khi bị ô xy hoá thì thành chất rất độc.",
+    "retrieved_chunks": [
+      {
+        "content": "Nấm chứa cholin, muscarin và muscaridin. Muscarin gây tác hại cho hệ thần kinh giao cảm. Cholin không độc lắm nhưng khi bị ô xy hoá thì thành chất rất độc."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 40
+  },
+  {
+    "id": 6,
+    "question": "Đại chữa được bệnh gì?",
+    "reference_answer": [
+      "Sai khớp",
+      "Chai chân",
+      "Tiểu tiện ít",
+      "Say nóng",
+      "Kém hấp thu",
+      "Kém dinh dưỡng ở trẻ em",
+      "Nhiễm khuẩn viêm gan",
+      "Viêm phế khí quản",
+      "Bệnh ưa chảy máu",
+      "Táo bón lâu ngày",
+      "Viêm chân răng",
+      "Loét đường sinh dục",
+      "Ỉa chảy",
+      "Mụn nhọt",
+      "Khó tiêu",
+      "Thấp khớp",
+      "Viêm ruột",
+      "Sưng tấy",
+      "Bong gân",
+      "Bệnh lậu",
+      "Thuỷ thũng"
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Lỵ | Ỉa chảy | Ho | Mụn nhọt | Khó tiêu | Thấp khớp | Viêm ruột | Sưng tấy | Bong gân | Bệnh lậu | Thuỷ thũng | Sai khớp | Chai chân | Tiểu tiện ít | Say nóng | Kém hấp thu | Kém dinh dưỡng ở trẻ em | Nhiễm khuẩn viêm gan | Viêm phế khí quản | Bệnh ưa chảy máu | Táo bón lâu ngày | Viêm chân răng | Loét đường sinh dục | Ỉa chảy | Ho | Nhức đầu | Ghẻ | Ngứa da | Cảm mạo"
+      },
+      {
+        "content": "Đau bụng kinh | Chảy máu cam | Đinh nhọt | Viêm mủ da | Lòi dom | Thấp khớp tạng khớp | Sốt nóng | Dòn ngã tổn thương | Sản hậu đau lưng | Đau bụng sau khi sinh | Đau dạ dày do lạnh | Vết thương chấn thương | Trạng thái tâm thần bị kích thích | Chứng mất ngủ | Bệnh huyết áp cao | Ngất | Hôn mê | Bệnh chân răng thối loét | Cảm cúm | Mày đay | Mẩn ngứa | Phong thấp đau xương | Bị thương sưng đau | Ho | Đau răng | Sâu răng | Đau bụng | Nôn mửa | Viêm gan"
+      },
+      {
+        "content": "Hắc lào | Sưng tấy | Bí đại tiện | Bị thương ứ máu | Tắc mật | Thổ huyết | Viêm thận | Viêm vú | Viêm gan | Huyết áp cao | Ghẻ lở | Nục huyết | Niệu huyết | Tiện huyết | Băng lậu hạ huyết | Tổn thương xuất huyết | Ung thũng sang độc (đụng giập | Mụn nhọt) | Gẫy xương chân | Tay | Ỉa chảy | Ho | Tê thấp | Lợi tiểu | Bụng trướng | Loét | Bệnh lậu | Loét giang mai | Bệnh ghẻ"
+      },
+      {
+        "content": "Cepet | Ecpet (herpes) | Giun sán | Ho | Thiếu máu | Ho gà | Vàng da | Lở ngứa | Viêm da | Bệnh ngoài da | Ho ra máu | Chàm | Đinh nhọt | Băng huyết | Ho lao | Mệt mỏi | Hoa mắt | An thần | Vẩy nến | Viêm họng cấp và mạn | Tổ đỉa | Chóng vàng nhức đầu | Thương tích lưu huyết | Tê bại do thiếu dinh dưỡng | Chốc đầu trẻ em | Xanh xao | Gây ngủ"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ],
+      [
+        3,
+        1,
+        1.0,
+        0.3333333333333333
+      ],
+      [
+        4,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.4583333333333333,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ],
+      [
+        3,
+        1.0
+      ],
+      [
+        4,
+        0.0
+      ]
+    ],
+    "token_usage": 409
+  },
+  {
+    "id": 7,
+    "question": "Cúc trừ trùng là cây thuộc họ gì?",
+    "reference_answer": "Cúc -asteraceae",
+    "retrieved_chunks": [
+      {
+        "content": "Cúc -asteraceae"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 10
+  },
+  {
+    "id": 8,
+    "question": "Cây Dây lá bạc có tác dụng gì?",
+    "reference_answer": "Cả cây bỏ rễ có tính hạ nhiệt, cầm máu, tiêu viêm.",
+    "retrieved_chunks": [
+      {
+        "content": "Cả cây bỏ rễ có tính hạ nhiệt, cầm máu, tiêu viêm."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 20
+  },
+  {
+    "id": 9,
+    "question": "Mướp hỗ là cây thuộc họ gì?",
+    "reference_answer": "Bầu bí - cucurbitaceae",
+    "retrieved_chunks": [
+      {
+        "content": "Bầu bí - cucurbitaceae"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 11
+  },
+  {
+    "id": 10,
+    "question": "Cây Móc mèo có chứa chất gì?",
+    "reference_answer": "Hạt cây chứa 23,92% dầu, 1,888% nhựa đắng, 5,452% đường, 4,521% muối vô cơ, 3,412% chất albumin hoà tan, 18,200% chất không hoà tan, 37,795% tinh bột và 5% muối. Dầu hạt có màu vàng nhạt, mùi khó chịu, vị đắng nhẹ, trong đó có chất nhựa là bonducin (mà có tác giả cho là hoạt chất của hạt). Ngày nay, từ 1988, người ta đã xác định được nhiều hoạt chất đắng có tên là - caesalpin.",
+    "retrieved_chunks": [
+      {
+        "content": "Hạt cây chứa 23,92% dầu, 1,888% nhựa đắng, 5,452% đường, 4,521% muối vô cơ, 3,412% chất albumin hoà tan, 18,200% chất không hoà tan, 37,795% tinh bột và 5% muối. Dầu hạt có màu vàng nhạt, mùi khó chịu, vị đắng nhẹ, trong đó có chất nhựa là bonducin (mà có tác giả cho là hoạt chất của hạt). Ngày nay, từ 1988, người ta đã xác định được nhiều hoạt chất đắng có tên là - caesalpin."
+      },
+      {
+        "content": "Vỏ quả khô chứa tới 52% tanin có phẩm chất tốt. Cây chứa chất đắng bouducin, saponin."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ]
+    ],
+    "mrr_score": 0.75,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ]
+    ],
+    "token_usage": 102
+  },
+  {
+    "id": 11,
+    "question": "Cây Cỏ gấu sử dụng bộ phận nào?",
+    "reference_answer": [
+      "Thân rễ - rhizoma cyperi",
+      "Thường gọi là hương phụ."
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Thân rễ - rhizoma cyperi | Thường gọi là hương phụ. | Củ hình trứng"
+      },
+      {
+        "content": "To bằng hạt dẻ | Màu vàng | Nâu nhạt."
+      },
+      {
+        "content": "Thân rễ (củ) to hơn củ gấu. | Thân rễ có những chỗ phình dài | Màu nâu đen đen"
+      },
+      {
+        "content": "Đo đỏ ở trong. | Thân rễ - rhizoma cyperi pilosi."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        0,
+        0.0,
+        0.0
+      ],
+      [
+        3,
+        0,
+        0.0,
+        0.0
+      ],
+      [
+        4,
+        1,
+        1.0,
+        0.25
+      ]
+    ],
+    "mrr_score": 0.3125,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        0.0
+      ],
+      [
+        3,
+        0.0
+      ],
+      [
+        4,
+        1.0
+      ]
+    ],
+    "token_usage": 64
+  },
+  {
+    "id": 12,
+    "question": "Cây Ngải mọi dùng để điều trị bệnh gì?",
+    "reference_answer": [
+      "Giải độc rượu",
+      "Đau bụng",
+      "Thấp khớp",
+      "Rắn cắn",
+      "Đau mình mẩy"
+    ],
+    "retrieved_chunks": [
+      {
+        "content": "Giải độc rượu | Ho"
+      },
+      {
+        "content": "Đau bụng | Thấp khớp"
+      },
+      {
+        "content": "Rắn cắn | Đau mình mẩy"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        1,
+        1.0,
+        0.5
+      ],
+      [
+        3,
+        1,
+        1.0,
+        0.3333333333333333
+      ]
+    ],
+    "mrr_score": 0.611111111111111,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ],
+      [
+        2,
+        1.0
+      ],
+      [
+        3,
+        1.0
+      ]
+    ],
+    "token_usage": 25
+  },
+  {
+    "id": 13,
+    "question": "Cây Cói dùi có đốt thuộc họ thực vật nào?",
+    "reference_answer": "Cói - cyperaceae",
+    "retrieved_chunks": [
+      {
+        "content": "Cói - cyperaceae"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 13
+  },
+  {
+    "id": 14,
+    "question": "Cây Côi dùng để điều trị bệnh gì?",
+    "reference_answer": "Đau dạ dày",
+    "retrieved_chunks": [
+      {
+        "content": "Đau dạ dày"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        1,
+        1.0,
+        1.0
+      ]
+    ],
+    "mrr_score": 1.0,
+    "evaluated_chunks": [
+      [
+        1,
+        1.0
+      ]
+    ],
+    "token_usage": 11
+  }
+]

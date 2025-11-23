@@ -1,25 +1,16 @@
 import json
 
-def check_match(ground_truth, chunk):
-    if isinstance(ground_truth, str):
-        gt_items = [x.strip().lower() for x in ground_truth.replace(' và ', ',').split(',') if x.strip()]
-    else:
-        gt_items = [str(x).strip().lower() for x in ground_truth]
-    chunk_lower = chunk.lower()
-    return any(gt in chunk_lower for gt in gt_items)
-
-def calc_metrics(data, key):
+def calc_metrics(data):
     hit_top4 = 0
     rr_sum = 0
     total = len(data)
     for item in data:
-        ground_truth = item.get("ground_truth", [])
-        result = item.get(key, {})
-        chunks = result.get("chunks", [])
+        # Hit nếu có chunk nào trong top 4 có hit=1 ở trường rank
+        rank_list = item.get("rank", [])
         found = False
         rank = 0
-        for idx, chunk in enumerate(chunks[:4]):  # Top 4
-            if check_match(ground_truth, chunk):
+        for idx, rank_info in enumerate(rank_list[:4]):  # Top 4
+            if rank_info[1] == 1:  # hit
                 found = True
                 rank = idx + 1
                 break
@@ -36,13 +27,12 @@ def evaluate_experiment(result_file):
     total = len(data)
     print(f"Tổng số câu: {total}")
     print("--------------------------------------------------")
-    key = "graphrag"
-    hit_top4, hit_rate, mrr = calc_metrics(data, key)
-    print(f"{key.capitalize()}:")
+    hit_top4, hit_rate, mrr = calc_metrics(data)
+    print("GraphRAG:")
     print(f"  - Hit Rate (Top 4): {hit_top4}/{total} ({hit_rate:.1%})")
     print(f"  - MRR: {mrr:.3f}")
     print("--------------------------------------------------")
 
 if __name__ == "__main__":
-    result_file = "ket_qua_thuc_nghiem_rank.json"  # Đổi đường dẫn nếu cần
+    result_file = "ket_qua_thuc_nghiem_rank2.json"
     evaluate_experiment(result_file)
