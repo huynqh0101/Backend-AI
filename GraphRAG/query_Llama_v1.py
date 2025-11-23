@@ -27,7 +27,7 @@ NODES:
 - BỘ_PHẬN_DÙNG {tên_bộ_phận}
 - BÀI_THUỐC {tên_bài_thuốc, liều_lượng_cách_dùng, chú_ý, ghi_chú, đối_tượng_phù_hợp, lưu_ý, công_dụng_khác}
 - NGUYÊN_LIỆU {tên_nguyên_liệu}
-- BỆNH {tên_bệnh, mô_tả}
+- BỆNH {tên_bệnh, mô_tả, mã_bệnh}
 - TRIỆU_CHỨNG {mô_tả}
 - CÔNG_HIỆU {tên_công_hiệu}
 
@@ -36,11 +36,10 @@ RELATIONSHIPS:
 - (CÂY_THUỐC)-[:THUỘC_HỌ]->(HỌ_THỰC_VẬT)
 - (CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(BỘ_PHẬN_DÙNG)
 - (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-- (CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG) 
 - (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
 - (BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 - (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
-- (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU {liều_lượng}]->(NGUYÊN_LIỆU)
+- (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)
 - (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 - (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
 """
@@ -72,17 +71,45 @@ A: MATCH (c:CÂY_THUỐC)-[:THUỘC_HỌ]->(h:HỌ_THỰC_VẬT) WHERE toLower(c
 Q: "Bộ phận dùng của cây actisô là gì?"
 A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHERE toLower(c.tên_chính) CONTAINS toLower('actisô') RETURN bp.tên_bộ_phận
 
-Q: "Bài thuốc chữa đau dạ dày gồm những gì?"
-A: MATCH (bt:BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH) 
-   WHERE toLower(b.tên_bệnh) CONTAINS toLower('đau dạ dày')
-   OPTIONAL MATCH (bt)-[r:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
-   RETURN bt.tên_bài_thuốc, nl.tên_nguyên_liệu, r.liều_lượng
+Q: "Bài thuốc mướp hầm thịt nạc gồm những gì?"
+A: MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+   WHERE toLower(bt.tên_bài_thuốc) CONTAINS toLower('mướp hầm thịt nạc')
+   RETURN nl.tên_nguyên_liệu
+
+Q: "Bài thuốc mướp hầm thịt nạc có nguyên liệu là gì?"
+A: MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+   WHERE toLower(bt.tên_bài_thuốc) CONTAINS toLower('mướp hầm thịt nạc')
+   RETURN nl.tên_nguyên_liệu
 
 Q: "Cây actisô có chứa chất gì?"
 A: MATCH (c:CÂY_THUỐC) WHERE toLower(c.tên_chính) CONTAINS toLower('actisô') RETURN c.thành_phần_hóa_học
 
 Q: "Cây Dây lá bạc có tác dụng gì?"
 A: MATCH (c:CÂY_THUỐC) WHERE toLower(c.tên_chính) CONTAINS toLower('dây lá bạc') RETURN c.tính_vị_tác_dụng, c.công_dụng
+
+Q: "Cây đại thuộc họ thực vật nào?"
+A: MATCH (c:CÂY_THUỐC)-[:THUỘC_HỌ]->(h:HỌ_THỰC_VẬT) WHERE toLower(c.tên_chính) = toLower('đại') RETURN h.tên_họ
+
+Q: "Cây đại sử dụng bộ phận nào?"
+A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(b:BỘ_PHẬN_DÙNG) WHERE toLower(c.tên_chính) = toLower('đại') RETURN b.tên_bộ_phận
+
+Q: "Cây đại còn gọi là gì?"
+A: MATCH (c:CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(t:TÊN_KHÁC) WHERE toLower(c.tên_chính) = toLower('đại') RETURN t.tên
+
+Q: "Cây đại có công dụng gì?"
+A: MATCH (c:CÂY_THUỐC) WHERE toLower(c.tên_chính) = toLower('đại') RETURN c.công_dụng
+
+Q: "Bài thuốc Thanh nhiệt giải độc gồm những nguyên liệu nào?"
+A: MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU) WHERE toLower(bt.tên_bài_thuốc) = toLower('Thanh nhiệt giải độc') RETURN nl.tên_nguyên_liệu
+
+Q: "Nguyên liệu củ cải lấy từ cây gì?"
+A: MATCH (n:NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(c:CÂY_THUỐC) WHERE toLower(n.tên_nguyên_liệu) = toLower('củ cải') RETURN c.tên_chính
+
+Q: "Cây đại dùng để điều trị bệnh gì?"
+A: MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH) WHERE toLower(c.tên_chính) = toLower('đại') RETURN b.tên_bệnh
+
+Q: "Bài thuốc Thanh nhiệt giải độc điều trị bệnh gì?"
+A: MATCH (bt:BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH) WHERE toLower(bt.tên_bài_thuốc) = toLower('Thanh nhiệt giải độc') RETURN b.tên_bệnh
 """
     user_prompt = f"Câu hỏi: {question}"
     
@@ -178,16 +205,16 @@ def main():
                 
                 results = run_query(cypher)
                 
-                # if results:
-                #     print(f"✅ Tìm thấy {len(results)} kết quả:")
-                #     for idx, res in enumerate(results):
-                #         print(f" {idx+1}. {res}")
-                #     # Sinh câu trả lời tự nhiên từ LLM
-                #     answer = llm_generate_answer(question, results)
-                #     print("\n📝 Trả lời:")
-                #     print(answer)
-                # else:
-                #     print("⚠️  Query chạy thành công nhưng không tìm thấy dữ liệu nào phù hợp.")
+                if results:
+                    print(f"✅ Tìm thấy {len(results)} kết quả:")
+                    for idx, res in enumerate(results):
+                        print(f" {idx+1}. {res}")
+                    # Sinh câu trả lời tự nhiên từ LLM
+                    # answer = llm_generate_answer(question, results)
+                    # print("\n📝 Trả lời:")
+                    # print(answer)
+                else:
+                    print("⚠️  Query chạy thành công nhưng không tìm thấy dữ liệu nào phù hợp.")
             else:
                 print("⚠️  Không thể sinh câu lệnh truy vấn.")
                 
