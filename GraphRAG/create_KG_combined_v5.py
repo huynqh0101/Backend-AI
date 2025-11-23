@@ -239,7 +239,7 @@ def process_cay_thuoc(row):
         benh_list = parse_list_field(row.get('Bệnh', ''))
         for ten_benh in benh_list:
             # Loại bỏ tên bệnh quá ngắn hoặc không hợp lệ
-            if ten_benh and len(ten_benh) > 1 and ten_benh.lower() not in ['ít', 'nhiều', 'và', 'hoặc']:
+            if ten_benh and isinstance(ten_benh, str) and len(ten_benh) > 1 and ten_benh.lower() not in ['ít', 'nhiều', 'và', 'hoặc']:
                 benh_node = get_or_create_node(
                     "BỆNH", "tên_bệnh", ten_benh,
                     mô_tả=mo_ta_benh if isinstance(mo_ta_benh, str) else ""
@@ -279,7 +279,7 @@ if __name__ == "__main__":
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'
-    )
+    ).fillna('')
     print(f"Loaded {len(df_cay_thuoc)} cây thuốc")
     
     print("\nProcessing cây thuốc...")
@@ -297,7 +297,7 @@ if __name__ == "__main__":
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'
-    )
+    ).fillna('')
     print(f"Loaded {len(df_bai_thuoc)} bài thuốc")
     
     if 'nguyen_lieu' not in df_bai_thuoc.columns:
