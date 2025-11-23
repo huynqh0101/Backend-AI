@@ -36,13 +36,12 @@ def evaluate_experiment(result_file):
     total = len(data)
     print(f"Tổng số câu: {total}")
     print("--------------------------------------------------")
-    for key in ["baseline", "graphrag"]:
-        if any(key in item for item in data):
-            hit_top4, hit_rate, mrr = calc_metrics(data, key)
-            print(f"{key.capitalize()}:")
-            print(f"  - Hit Rate (Top 4): {hit_top4}/{total} ({hit_rate:.1%})")
-            print(f"  - MRR: {mrr:.3f}")
-            print("--------------------------------------------------")
+    key = "graphrag"
+    hit_top4, hit_rate, mrr = calc_metrics(data, key)
+    print(f"{key.capitalize()}:")
+    print(f"  - Hit Rate (Top 4): {hit_top4}/{total} ({hit_rate:.1%})")
+    print(f"  - MRR: {mrr:.3f}")
+    print("--------------------------------------------------")
 
 if __name__ == "__main__":
     result_file = "ket_qua_thuc_nghiem_rank.json"  # Đổi đường dẫn nếu cần
