@@ -121,6 +121,7 @@ def build_search_engine():
     embeddings._client.max_seq_length = 256
 
     vector_store = FAISS.from_documents(docs, embeddings)
+    vector_store.save_local("faiss_index")
     vector_retriever = vector_store.as_retriever(search_kwargs={"k": 10})
 
     # --- Keyword Index ---
@@ -186,29 +187,50 @@ def main():
             # 2. Hybrid Fusion
             final_docs = rrf_fusion([vec_docs, kw_docs])
             
-            # 3. Top 5
-            top_docs = final_docs[:5]
+            # 3. Top 4
+            top_docs = final_docs[:4]
             chunks = [d.page_content for d in top_docs]
-            rank = get_rank(ground_truth, chunks)
+            rank_list = []
+            evaluated_chunks = []
+            for idx, chunk in enumerate(chunks):
+                hit = check_match(ground_truth, chunk)
+                score = 1.0 if hit else 0.0
+                reciprocal = 1/(idx+1) if hit else 0.0
+                rank_list.append([idx+1, int(hit), score, reciprocal])
+                evaluated_chunks.append([idx+1, score])
+            mrr_score = sum(r[3] for r in rank_list) / len(chunks) if chunks else 0.0
+            token_usage = len(question.split()) + sum(len(c.split()) for c in chunks)
+
+            # Nếu chưa đủ 4 chunk thì bổ sung chunk rỗng
+            while len(chunks) < 4:
+                chunks.append("")
+                rank_list.append([len(chunks), 0, 0.0, 0.0])
+                evaluated_chunks.append([len(chunks), 0.0])
+
+            results.append({
+                "id": i,
+                "question": question,
+                "ground_truth": ground_truth,
+                "retrieved_chunks": [{"content": c} for c in chunks],
+                "rank": rank_list,
+                "mrr_score": mrr_score,
+                "evaluated_chunks": evaluated_chunks,
+                "token_usage": token_usage
+            })
             
         except Exception:
             pass
             
-        results.append({
-            "id": i,
-            "question": question,
-            "ground_truth": ground_truth,
-            "baseline": {"rank": rank, "hit": rank > 0}
-        })
-
     # Lưu kết quả
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
     # In báo cáo
     if len(results) > 0:
-        hits = sum(1 for r in results if r['baseline']['hit'])
-        mrr = sum((1/r['baseline']['rank']) for r in results if r['baseline']['rank'] > 0) / len(results)
+        # Hit: có ít nhất một chunk đúng trong top 4
+        hits = sum(1 for r in results if any(x[1] == 1 for x in r['rank']))
+        # MRR: trung bình mrr_score
+        mrr = sum(r['mrr_score'] for r in results) / len(results)
         print("\n" + "="*50)
         print(f"✅ Hit Rate: {hits}/{len(results)} ({hits/len(results):.2%})")
         print(f"✅ MRR:      {mrr:.4f}")
