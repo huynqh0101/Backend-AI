@@ -145,7 +145,7 @@ QUERY_TEMPLATES = {
         """,
         "question_templates": [
             "Cây {entity} dùng để điều trị bệnh gì?",
-            "{entity} chữa được bệnh gì?",
+            "Cây thuốc {entity} chữa được bệnh gì?",
             "Cây thuốc {entity} điều trị bệnh nào?"
         ],
         "relation": "ĐIỀU_TRỊ"
@@ -161,7 +161,7 @@ QUERY_TEMPLATES = {
         """,
         "question_templates": [
             "Bài thuốc {entity} điều trị bệnh gì?",
-            "{entity} chữa bệnh gì?"
+            "Bài thuốc {entity} chữa bệnh gì?"
         ],
         "relation": "ĐIỀU_TRỊ"
     },

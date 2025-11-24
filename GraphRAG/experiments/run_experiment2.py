@@ -77,7 +77,7 @@ def main():
             rank_list.append([idx+1, int(hit), score, reciprocal])
             evaluated_chunks.append([idx+1, score])
         mrr_score = sum(r[3] for r in rank_list) / len(g_chunks) if g_chunks else 0.0
-        token_usage = len(question.split()) + sum(len(c.split()) for c in g_chunks)  # hoặc đo token thực tế nếu dùng LLM
+        token_usage = len(question.split()) + sum(len(c.split()) for c in g_chunks)
 
         results.append({
             "id": i,
@@ -94,7 +94,7 @@ def main():
         json.dump(results, f, ensure_ascii=False, indent=2)
     total = len(results)
     if total > 0:
-        g_hits = sum(1 for r in results if any(x[1] == 1 for x in r['rank']))  # hit nếu có chunk nào đúng
+        g_hits = sum(1 for r in results if any(x[1] == 1 for x in r['rank']))
         g_mrr = sum(r['mrr_score'] for r in results) / total
         print("\n" + "="*50)
         print("KẾT QUẢ ĐÁNH GIÁ GRAPH RAG")

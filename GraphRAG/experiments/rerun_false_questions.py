@@ -29,16 +29,15 @@ def get_rank(ground_truth, chunks):
 def rerun_false_questions(input_file, output_file):
     with open(input_file, 'r', encoding='utf-8') as f:
         data = json.load(f)
-    # Lọc các câu graphrag bị miss
-    false_items = [item for item in data if not item.get("graphrag", {}).get("hit", False)]
+    # Lọc các câu bị miss: rank là [] hoặc không có trường rank
+    false_items = [item for item in data if not item.get("rank")]
     print(f"Tổng số câu cần chạy lại (GraphRAG miss): {len(false_items)}")
     # Chạy lại truy vấn cho các câu miss
     for item in tqdm(false_items):
         question = item['question']
-        ground_truth = item['ground_truth']
+        ground_truth = item['reference_answer'] 
         cypher = fpt_generate_cypher(question, KG_SCHEMA)
         g_raw = run_query(cypher)
-        # Gom nhóm kết quả thành 4 chunks như run_experiment2.py
         num_chunks = 4
         chunk_size = (len(g_raw) + num_chunks - 1) // num_chunks if g_raw else 1
         grouped_chunks = []
@@ -47,13 +46,28 @@ def rerun_false_questions(input_file, output_file):
             batch_text = " | ".join([str(list(record.values())[0]) for record in batch])
             grouped_chunks.append(batch_text)
         g_chunks = grouped_chunks[:num_chunks]
-        g_rank = get_rank(ground_truth, g_chunks)
-        # Cập nhật lại kết quả
-        item['graphrag'] = {
-            "rank": g_rank,
-            "hit": g_rank > 0,
-            "chunks": g_chunks
-        }
+
+        # Tính lại các trường kết quả giống run_experiment2.py
+        retrieved_chunks = [{"content": c} for c in g_chunks]
+        rank_list = []
+        evaluated_chunks = []
+        for idx, chunk in enumerate(g_chunks):
+            hit = check_match(ground_truth, chunk)
+            score = 1.0 if hit else 0.0
+            reciprocal = 1/(idx+1) if hit else 0.0
+            rank_list.append([idx+1, int(hit), score, reciprocal])
+            evaluated_chunks.append([idx+1, score])
+        mrr_score = sum(r[3] for r in rank_list) / len(g_chunks) if g_chunks else 0.0
+        token_usage = len(question.split()) + sum(len(c.split()) for c in g_chunks)
+
+        # Cập nhật lại kết quả đúng format
+        item.update({
+            "retrieved_chunks": retrieved_chunks,
+            "rank": rank_list,
+            "mrr_score": mrr_score,
+            "evaluated_chunks": evaluated_chunks,
+            "token_usage": token_usage
+        })
     # Gộp lại với các câu đã đúng
     merged = []
     miss_ids = set(item['id'] for item in false_items)
@@ -69,6 +83,6 @@ def rerun_false_questions(input_file, output_file):
     print(f"Đã ghi kết quả mới vào: {output_file}")
 
 if __name__ == "__main__":
-    input_file = "ket_qua_thuc_nghiem_rank.json"      # File kết quả gốc
-    output_file = "ket_qua_thuc_nghiem_rank.json"     # Ghi đè lên file gốc
+    input_file = "ket_qua_thuc_nghiem_rank2.json"      # File kết quả gốc
+    output_file = "ket_qua_thuc_nghiem_rank2.json"     # Ghi đè lên file gốc
     rerun_false_questions(input_file, output_file)
