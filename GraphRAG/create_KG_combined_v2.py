@@ -247,7 +247,7 @@ if __name__ == "__main__":
     # ============= LOAD BÀI THUỐC =============
     print("\n📚 PHẦN 2: LOADING BÀI THUỐC...")
     df_bai_thuoc = pd.read_csv(
-        r'.\data\data_translated.csv',
+        r'.\data\bai_thuoc.csv',
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'

@@ -49,7 +49,7 @@ def evaluate_experiment(result_file):
     print("--------------------------------------------------")
     hit_1, hit_rate_1, hit_2, hit_rate_2, hit_4, hit_rate_4, mrr_1, mrr_4 = calc_metrics(data)
     print("\n" + "="*60)
-    print("KẾT QUẢ CHI TIẾT")
+    print("KẾT QUẢ CHI TIẾT GraphRAG")
     print("="*60)
     print(f"1. Hit Rate @ 1: {hit_1}/{total} ({hit_rate_1:.2%})")
     print(f"2. Hit Rate @ 2: {hit_2}/{total} ({hit_rate_2:.2%})")

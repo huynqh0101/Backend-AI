@@ -26,7 +26,7 @@ NEO4J_PASSWORD = "huy1552004"
 NEO4J_DATABASE = "lightrag"
 
 WORKING_DIR = "./lightrag_dongyi_neo4j"
-CSV_FILE = "./data/data_translated.csv"
+CSV_FILE = "./data/dataLightRAG.csv"
 OLLAMA_BASE_URL = "http://localhost:11434"
 
 
@@ -41,13 +41,16 @@ async def ollama_model_complete(
     
     # ✅ THÊM SYSTEM PROMPT ĐỂ ENFORCE FORMAT
     if not system_prompt:
-        system_prompt = """Bạn là trợ lý AI chuyên trích xuất tri thức y học cổ truyền Việt Nam.
+        system_prompt = """
+Bạn là trợ lý AI chuyên trích xuất tri thức y học cổ truyền Việt Nam.
 QUY TẮC QUAN TRỌNG:
-1. Tất cả đầu ra PHẢI bằng tiếng Việt, tuyệt đối không dùng tiếng Anh.
-2. Mô tả, nhãn, thuộc tính, keywords... đều phải là tiếng Việt.
-3. Nếu không chắc, hãy trả về tiếng Việt đơn giản nhất.
-4. Không thêm bình luận, giải thích hoặc dịch sang tiếng Anh.
-5. Giữ nguyên thuật ngữ y học tiếng Việt."""
+1. Chỉ tạo các node với các label sau: BỆNH, BÀI_THUỐC, TRIỆU_CHỨNG, NGUYÊN_LIỆU, CÂY_THUỐC, CÔNG_HIỆU, CÔNG_DỤNG, TÊN_KHÁC, HỌ_THỰC_VẬT, BỘ_PHẬN_DÙNG.
+2. Chỉ tạo các quan hệ: ĐIỀU_TRỊ, CHỨA_NGUYÊN_LIỆU, CÓ_CÔNG_HIỆU, CÓ_CÔNG_DỤNG, CÓ_TRIỆU_CHỨNG, TRỊ_TRIỆU_CHỨNG, LÀ_DƯỢC_LIỆU_TỪ, CÒN_GỌI_LÀ, THUỘC_HỌ, SỬ_DỤNG_BỘ_PHẬN.
+3. Mỗi node phải có thuộc tính tên và mô tả (nếu có).
+4. Không tạo node hoặc quan hệ ngoài các loại trên.
+5. Tất cả đầu ra PHẢI bằng tiếng Việt, tuyệt đối không dùng tiếng Anh.
+6. Nếu không chắc, hãy bỏ qua thông tin đó.
+"""
     
     # Tạo messages
     messages = []

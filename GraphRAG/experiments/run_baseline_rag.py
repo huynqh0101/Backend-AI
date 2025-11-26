@@ -13,7 +13,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hop.json')
 CSV_CAY_THUOC = os.path.join(BASE_DIR, '../../data/cay_thuoc.csv')
-CSV_BAI_THUOC = os.path.join(BASE_DIR, '../../data/data_translated.csv')
+CSV_BAI_THUOC = os.path.join(BASE_DIR, '../../data/bai_thuoc.csv')
 OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_baseline_rag.json')
 
 # --- CẤU HÌNH MODEL ---

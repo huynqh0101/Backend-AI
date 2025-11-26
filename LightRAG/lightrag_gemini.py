@@ -4,19 +4,20 @@
 
 import os
 import asyncio
-import logging
 import traceback
 import xml.etree.ElementTree as ET
 import json
+import csv
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
 from lightrag.utils import EmbeddingFunc
-from lightrag import LightRAG, QueryParam
+from lightrag import LightRAG
 from sentence_transformers import SentenceTransformer
 from lightrag.kg.shared_storage import initialize_pipeline_status
 from neo4j import GraphDatabase
 import nest_asyncio
+import logging
 
 # Apply nest_asyncio to solve event loop issues
 nest_asyncio.apply()
@@ -28,14 +29,14 @@ load_dotenv()
 print("--- Hệ thống LightRAG + Neo4j cho Kiến thức Đông y ---")
 
 # Gemini API
-GEMINI_API_KEY = "AIzaSyAfExWuv7945whyX7klFFEnjGDcFeDSxBA"
+GEMINI_API_KEY = "AIzaSyA0iZcnwsIGMaivFdYw5fAwwcb6urr16GY"
 os.environ["GEMINI_API_KEY"] = GEMINI_API_KEY
 
 # Neo4j Configuration
 NEO4J_URI = "neo4j://localhost:7687"
 NEO4J_USERNAME = "neo4j"
 NEO4J_PASSWORD = "huy1552004"
-NEO4J_DATABASE = "dongyi"  # Database chuyên về Đông y
+NEO4J_DATABASE = "lightrag"  # Database chuyên về Đông y
 
 # Working Directory
 WORKING_DIR = "./dongyi_knowledge_graph"
@@ -47,7 +48,7 @@ print(f"Đã cấu hình Gemini API và Neo4j (Database: {NEO4J_DATABASE})")
 
 # --- Neo4j Knowledge Graph cho Đông y ---
 class DongyiKnowledgeGraph:
-    def __init__(self, uri, username, password, database="dongyi"):
+    def __init__(self, uri, username, password, database="lightrag"):
         self.driver = GraphDatabase.driver(uri, auth=(username, password))
         self.database = database
         print(f"Kết nối Neo4j database Đông y: {database}")
@@ -179,6 +180,15 @@ class DongyiKnowledgeGraph:
             print(f"   - Mối liên hệ chữa trị: {rel_count}")
             return {"entities": entity_count, "relationships": rel_count}
 
+    def clear_database(self):
+        """Xóa toàn bộ dữ liệu trong database (entities + relationships)"""
+        with self.driver.session(database=self.database) as session:
+            # Xóa relationships
+            session.run("MATCH ()-[r:CHUA_TRI]->() DELETE r")
+            # Xóa entities
+            session.run("MATCH (e:Entity) DELETE e")
+            print("✅ Đã xóa toàn bộ dữ liệu cũ trong Neo4j")
+
 # --- LightRAG Functions ---
 async def gemini_llm_model_func(prompt, system_prompt=None, history_messages=[], keyword_extraction=False, **kwargs):
     """Custom LLM function sử dụng Gemini API cho Đông y"""
@@ -192,15 +202,11 @@ async def gemini_llm_model_func(prompt, system_prompt=None, history_messages=[],
 Hãy trả lời chính xác về các bài thuốc, dược liệu, bệnh lý và phương pháp chữa trị theo Đông y.
 Luôn trả lời bằng tiếng Việt."""
         
-        combined_prompt = ""
+        combined_prompt = dongyi_system_prompt + "\n"
         if system_prompt:
-            combined_prompt += f"{dongyi_system_prompt}\n{system_prompt}\n"
-        else:
-            combined_prompt += f"{dongyi_system_prompt}\n"
-
-        for msg in history_messages:
+            combined_prompt += system_prompt + "\n"
+        for msg in history_messages or []:
             combined_prompt += f"{msg['role']}: {msg['content']}\n"
-
         combined_prompt += f"user: {prompt}"
 
         response = client.models.generate_content(
@@ -217,7 +223,7 @@ Luôn trả lời bằng tiếng Việt."""
 async def sentence_transformer_embedding_func(texts):
     """Custom embedding function sử dụng SentenceTransformer"""
     try:
-        model = SentenceTransformer("all-MiniLM-L6-v2")
+        model = SentenceTransformer("dangvantuan/vietnamese-embedding")
         embeddings = model.encode(texts, convert_to_numpy=True)
         return embeddings
     except Exception as e:
@@ -233,7 +239,7 @@ async def initialize_rag():
             working_dir=WORKING_DIR,
             llm_model_func=gemini_llm_model_func,
             embedding_func=EmbeddingFunc(
-                embedding_dim=384,
+                embedding_dim=768,
                 max_token_size=8192,
                 func=sentence_transformer_embedding_func,
             ),
@@ -255,244 +261,80 @@ async def initialize_rag():
         traceback.print_exc()
         return None
 
-async def load_documents_from_file(file_path):
-    """Đọc tài liệu từ file văn bản (phân cách bằng ---)"""
-    print(f"\n--- Đọc tài liệu từ file: {file_path} ---")
-    
+async def load_documents_from_csv(file_path):
+    documents = []
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-        
-        # Tách tài liệu theo dấu ---
-        documents = content.split('---')
-        documents = [doc.strip() for doc in documents if doc.strip()]
-        
-        print(f"✅ Đã tải {len(documents)} tài liệu từ file")
+            reader = csv.DictReader(f)
+            for row in reader:
+                doc = f"""
+Mã bệnh: {row.get('ma_benh', '')}
+Tên bệnh: {row.get('ten_benh', '')}
+Tên bài thuốc: {row.get('ten_bai_thuoc', '')}
+Mô tả bệnh: {row.get('mo_ta_benh', '')}
+Triệu chứng: {row.get('trieu_chung', '')}
+Liều lượng cách dùng: {row.get('lieu_luong_cach_dung', '')}
+Nguyên liệu: {row.get('nguyen_lieu', '')}
+Công hiệu: {row.get('cong_hieu', '')}
+Chú ý: {row.get('chu_y', '')}
+Ghi chú: {row.get('ghi_chu', '')}
+Đối tượng phù hợp: {row.get('doi_tuong_phu_hop', '')}
+Lưu ý: {row.get('luu_y', '')}
+Công dụng khác: {row.get('cong_dung_khac', '')}
+                """.strip()
+                documents.append(doc)
         return documents
-        
     except Exception as e:
-        print(f"❌ Lỗi đọc file: {e}")
-        return []
-
-async def load_documents_from_json(file_path):
-    """Đọc tài liệu từ file JSON"""
-    print(f"\n--- Đọc tài liệu từ file JSON: {file_path} ---")
-    
-    try:
-        with open(file_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-        
-        # Format mỗi document thành text
-        documents = []
-        for item in data:
-            doc = f"""
-{item.get('name', 'Không có tên')}
-
-Chữa trị: {item.get('chua_tri', 'N/A')}
-Thành phần: {item.get('thanh_phan', 'N/A')}
-Cách chế biến: {item.get('che_bien', 'N/A')}
-Liều dùng: {item.get('lieu_dung', 'N/A')}
-Công hiệu: {item.get('cong_hieu', 'N/A')}
-Chú ý: {item.get('chu_y', 'Không có')}
-Nguyên lý: {item.get('nguyen_ly', 'Không rõ')}
-            """.strip()
-            documents.append(doc)
-        
-        print(f"✅ Đã tải {len(documents)} tài liệu từ JSON")
-        return documents
-        
-    except Exception as e:
-        print(f"❌ Lỗi đọc JSON: {e}")
+        print(f"Lỗi đọc CSV: {e}")
         return []
 
 async def process_dongyi_documents(rag, dongyi_kg):
-    """Xử lý tài liệu Đông y và tạo Knowledge Graph"""
-    print("\n--- Xử lý Kiến thức Đông y và tạo Knowledge Graph ---")
-    
-    # Chọn nguồn dữ liệu
-    print("\n📂 Chọn nguồn dữ liệu:")
-    print("1. File văn bản (.txt) - phân cách bằng ---")
-    print("2. File JSON")
-    print("3. Sử dụng dữ liệu mẫu có sẵn")
-    
-    choice = input("Nhập lựa chọn (1/2/3): ").strip()
-    
-    if choice == "1":
-        file_path = input("Nhập đường dẫn file .txt: ").strip()
-        dongyi_documents = await load_documents_from_file(file_path)
-    elif choice == "2":
-        file_path = input("Nhập đường dẫn file .json: ").strip()
-        dongyi_documents = await load_documents_from_json(file_path)
-    else:
-        # Dữ liệu mẫu mặc định
-        dongyi_documents = [
-            """
-              Bột Cây Huệ Khô Nấu Cháo - Bài thuốc chữa ho ra máu
-
-        Chữa trị: Ho ra máu (khi ho ít có những sợi máu nhỏ lẫn trong đờm, khi ho nhiều thì thường có cục máu, phần lớn do lao phổi, giãn khí quản).
-        Thành phần: 30g bột cây huệ khô (tươi thì lượng gấp đôi), 100g gạo, đường phèn vừa đủ.
-        Cách chế biến: Cho bột cây huệ, gạo và đường phèn vào nước, nấu thành cháo.
-        Liều dùng: Ăn vào 2 bữa sáng chiều mỗi ngày.
-        Đối tượng phù hợp: Thích hợp chữa trị phổi nóng ho ra máu.
-        Công hiệu: Thanh nhiệt phổi, cầm máu, bổ khí.
-        Chú ý: Người già tỳ vị hư hàn không được dùng kéo dài.
-        Nguyên lý: Cây huệ có tính hàn, thanh nhiệt phổi, cầm máu.
-            """,
-            """
-        Mộc Nhĩ Trắng Táo Tàu - Bài thuốc chữa lao ho ra máu
-
-        Chữa trị: Ho ra máu do lao phổi, giãn khí quản.
-        Thành phần: 10g mộc nhĩ trắng, 100g gạo tẻ, 5 quả táo tàu, đường phèn vừa đủ.
-        Cách chế biến: Rửa sạch mộc nhĩ trắng, ngâm trong nước nóng 4 tiếng. Dùng gạo tẻ và táo cho nước vừa đủ, đun sôi. Sau đó cho mộc nhĩ và đường phèn vào nấu thành cháo.
-        Liều dùng: Ăn cháo vào 2 buổi sáng, chiều mỗi ngày.
-        Công hiệu: Chữa lao, ho ra máu, bổ phổi, nhuận tràng.
-        Chú ý: Những người bị phong hàn cảm mạo tạm ngừng sử dụng bài thuốc này.
-        Nguyên lý: Mộc nhĩ trắng có tính bình, nhuận phổi, cầm máu. Táo tàu bổ khí huyết.
-        """
-            # ... các bài thuốc khác ...
-        ]
-    
+    file_path = "d:/Khoaluan/ChatBot/backend-ai/data/dataLightRAG.csv"  # Đường dẫn mặc định
+    dongyi_documents = await load_documents_from_csv(file_path)
     if not dongyi_documents:
-        print("❌ Không có tài liệu để xử lý!")
+        print("Không có tài liệu để xử lý!")
         return False
-    
     try:
-        # Xử lý từng tài liệu Đông y với LightRAG
-        print(f"\n🔄 Bắt đầu xử lý {len(dongyi_documents)} tài liệu...")
-        for i, doc in enumerate(dongyi_documents):
-            print(f"   Đang xử lý tài liệu {i+1}/{len(dongyi_documents)}...")
+        for doc in dongyi_documents:
             await rag.ainsert(doc.strip())
-            print(f"   ✅ Đã xử lý tài liệu {i+1}")
-            await asyncio.sleep(1)  # Đợi giữa các lần insert
-        
-        print("✅ Đã xử lý tất cả tài liệu với LightRAG")
-        
-        # Đợi để đảm bảo GraphML được tạo
-        print("\n⏳ Đang đợi LightRAG tạo Knowledge Graph...")
+            await asyncio.sleep(1)
         await asyncio.sleep(5)
-        
-        # Tìm và import GraphML file
         graphml_file = os.path.join(WORKING_DIR, "graph_chunk_entity_relation.graphml")
-        
         if os.path.exists(graphml_file):
-            print(f"\n📊 Đang import Knowledge Graph vào Neo4j...")
             dongyi_kg.import_from_graphml(graphml_file)
-            
-            # Hiển thị stats sau khi import
-            print(f"\n✅ Hoàn tất import vào Neo4j!")
             dongyi_kg.get_stats()
-            
         else:
-            print(f"❌ Không tìm thấy GraphML file: {graphml_file}")
-            print("Các file hiện có trong thư mục:")
-            for f in os.listdir(WORKING_DIR):
-                print(f"  - {f}")
+            print(f"Không tìm thấy GraphML file: {graphml_file}")
             return False
-            
         return True
-        
     except Exception as e:
-        print(f"❌ Lỗi xử lý tài liệu: {e}")
+        print(f"Lỗi xử lý tài liệu: {e}")
         traceback.print_exc()
         return False
 
 async def main():
-    """Hàm chính - CHẾ ĐỘ BỔ SUNG DỮ LIỆU"""
-    
-    # Kiểm tra cấu hình
-    if not GEMINI_API_KEY:
-        print("❌ Lỗi: Chưa cấu hình GEMINI_API_KEY")
-        return
-    
     rag = None
     dongyi_kg = None
-    
     try:
-        print(f"\n🚀 Bắt đầu Hệ thống Kiến thức Đông y + Neo4j")
-        print(f"   Database: {NEO4J_DATABASE}")
-        print(f"   Thư mục: {WORKING_DIR}")
-        
-        print("\n⚠️  CHẾ ĐỘ: BỔ SUNG DỮ LIỆU MỚI (KHÔNG XÓA DỮ LIỆU CŨ)")
-        print("   ✓ LightRAG: Tự động merge dữ liệu mới vào vector DB")
-        print("   ✓ Neo4j: Sử dụng MERGE để tránh trùng lặp entities/relationships")
-        
-        # Khởi tạo Neo4j
-        print(f"\n--- Kết nối Neo4j Database: {NEO4J_DATABASE} ---")
-        try:
-            dongyi_kg = DongyiKnowledgeGraph(NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE)
-            
-            # Test connection
-            with dongyi_kg.driver.session(database=dongyi_kg.database) as session:
-                result = session.run("RETURN 1 as test")
-                test_value = result.single()["test"]
-                print(f"✅ Kết nối Neo4j thành công")
-            
-            # Hiển thị dữ liệu hiện có
-            print("\n📊 Dữ liệu hiện có TRƯỚC KHI bổ sung:")
-            dongyi_kg.get_stats()
-            
-        except Exception as neo_error:
-            print(f"❌ Lỗi kết nối Neo4j: {neo_error}")
-            print("\n🔧 Kiểm tra lại:")
-            print("   1. Neo4j có đang chạy không?")
-            print("   2. Username/password có đúng không?") 
-            print(f"   3. Database '{NEO4J_DATABASE}' có tồn tại không?")
-            print(f"   4. Thử tạo database: CREATE DATABASE {NEO4J_DATABASE}")
-            return
-        
-        # Khởi tạo LightRAG
+        dongyi_kg = DongyiKnowledgeGraph(NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE)
+        dongyi_kg.clear_database()
         rag = await initialize_rag()
         if not rag:
-            print("❌ Không thể khởi tạo LightRAG")
             return
-        
-        # Xử lý tài liệu
         success = await process_dongyi_documents(rag, dongyi_kg)
         if not success:
-            print("❌ Không thể xử lý tài liệu")
             return
-        
-        # Thống kê cuối cùng
-        print(f"\n" + "="*60)
-        print(f"✅ HOÀN TẤT! Dữ liệu mới đã được bổ sung vào hệ thống")
-        print(f"="*60)
-        print(f"\n📂 Dữ liệu LightRAG: {WORKING_DIR}")
-        print(f"💾 Neo4j Database: {NEO4J_DATABASE}")
-        print(f"\n📊 Xem trong Neo4j Browser: http://localhost:7474")
-        print(f"   Chọn database '{NEO4J_DATABASE}' và chạy query:")
-        print(f"   MATCH (n)-[r]->(m) RETURN n,r,m LIMIT 25")
-        
     except Exception as e:
-        print(f"\n❌ Lỗi không mong muốn: {e}")
+        print(f"Lỗi không mong muốn: {e}")
         traceback.print_exc()
-        
     finally:
-        # Cleanup
         if rag:
             try:
                 await rag.close_storages()
-                print("\n✓ Đã đóng LightRAG")
             except:
                 pass
         if dongyi_kg:
             dongyi_kg.close()
-            print("✓ Đã đóng Neo4j connection")
 
 if __name__ == "__main__":
-    try:
-        logging.basicConfig(
-            level=logging.WARNING,
-            format='%(levelname)s: %(message)s'
-        )
-        
-        print("="*60)
-        print("KHỞI ĐỘNG HỆ THỐNG KIẾN THỨC ĐÔNG Y")
-        print("="*60)
-        asyncio.run(main())
-        print("\n🎉 Chương trình hoàn tất!")
-        
-    except KeyboardInterrupt:
-        print("\n⚠️  Chương trình bị dừng bởi người dùng")
-    except Exception as e:
-        print(f"\n❌ Lỗi: {e}")
-        traceback.print_exc()
+    asyncio.run(main())

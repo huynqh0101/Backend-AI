@@ -19,7 +19,7 @@ def create_list_of_dicts(df):
                 })
     return result
 
-df = pd.read_csv("../../data/data_translated.csv")
+df = pd.read_csv("../../data/bai_thuoc.csv")
 # Create the list of dictionaries
 list_of_dicts = create_list_of_dicts(df)
 # Save the list of dictionaries to a JSON file
