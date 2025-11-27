@@ -11,7 +11,8 @@ def print_question_stats(data):
     counter = Counter([q.get('question_type', 'UNKNOWN') for q in data])
     print("Thống kê số lượng câu hỏi theo dạng (question_type):")
     for qtype, count in counter.most_common():
-        print(f"  - {qtype}: {count}")
+        percent = count / len(data) * 100
+        print(f"  - {qtype}: {count} ({percent:.2f}%)")
 
 if __name__ == "__main__":
     questions = load_questions('../../data/benchmark/1hop.json')

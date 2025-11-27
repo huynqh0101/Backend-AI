@@ -1,4 +1,4 @@
-"""Script kiểm tra Knowledge Graph V5"""
+"""Script kiểm tra Knowledge Graph V5 (cấu trúc mới)"""
 from neo4j import GraphDatabase
 
 NEO4J_URI = "neo4j://localhost:7687"
@@ -14,7 +14,7 @@ def run_query(query, params=None):
         return [dict(record) for record in result]
 
 print("=" * 70)
-print("🔍 KIỂM TRA KNOWLEDGE GRAPH V5")
+print("🔍 KIỂM TRA KNOWLEDGE GRAPH V5 (CẤU TRÚC MỚI)")
 print("=" * 70)
 
 # 1. Tổng quan
@@ -74,25 +74,28 @@ isolated_ingredients = run_query("""
 """)[0]
 print(f"   └─ NGUYÊN_LIỆU cô lập: {isolated_ingredients['count']}")
 
-# 6. Kiểm tra path: CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC
-print("\n6. 🛤️  KIỂM TRA PATH: CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC")
+# 6. Kiểm tra path: CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC → BỆNH
+print("\n6. 🛤️  KIỂM TRA PATH: CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC → BỆNH")
 paths = run_query("""
-    MATCH (c:CÂY_THUỐC)<-[:LÀ_DƯỢC_LIỆU_TỪ]-(n:NGUYÊN_LIỆU)<-[:CHỨA_NGUYÊN_LIỆU]-(r:BÀI_THUỐC)
+    MATCH (c:CÂY_THUỐC)<-[:LÀ_DƯỢC_LIỆU_TỪ]-(n:NGUYÊN_LIỆU)
+          <-[:CHỨA_NGUYÊN_LIỆU]-(r:BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
     RETURN count(*) AS path_count
 """)[0]
 print(f"   ├─ Số path hợp lệ: {paths['path_count']}")
 
 if paths['path_count'] > 0:
     sample_paths = run_query("""
-        MATCH (c:CÂY_THUỐC)<-[:LÀ_DƯỢC_LIỆU_TỪ]-(n:NGUYÊN_LIỆU)<-[:CHỨA_NGUYÊN_LIỆU]-(r:BÀI_THUỐC)
+        MATCH (c:CÂY_THUỐC)<-[:LÀ_DƯỢC_LIỆU_TỪ]-(n:NGUYÊN_LIỆU)
+              <-[:CHỨA_NGUYÊN_LIỆU]-(r:BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
         RETURN c.tên_chính AS cay, 
                n.tên_nguyên_liệu AS nguyen_lieu, 
-               r.tên_bài_thuốc AS bai_thuoc
+               r.tên_bài_thuốc AS bai_thuoc,
+               b.tên_bệnh AS benh
         LIMIT 5
     """)
     print(f"   └─ Ví dụ ({len(sample_paths)} paths):")
     for i, p in enumerate(sample_paths, 1):
-        print(f"      {i}. {p['cay']} → {p['nguyen_lieu']} → {p['bai_thuoc']}")
+        print(f"      {i}. {p['cay']} → {p['nguyen_lieu']} → {p['bai_thuoc']} → {p['benh']}")
 else:
     print(f"   └─ ⚠️  KHÔNG TÌM THẤY PATH NÀO!")
 
@@ -204,21 +207,5 @@ for i, r in enumerate(random_remedies, 1):
 print("\n" + "=" * 70)
 print("✅ HOÀN THÀNH KIỂM TRA")
 print("=" * 70)
-
-# Tổng kết
-print("\n📋 TỔNG KẾT:")
-if paths['path_count'] > 0:
-    print("   ✅ Graph có path hợp lệ CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC")
-else:
-    print("   ❌ CẢNH BÁO: Không có path CÂY_THUỐC → NGUYÊN_LIỆU → BÀI_THUỐC")
-    print("      → Cần cải thiện matching giữa NGUYÊN_LIỆU và CÂY_THUỐC")
-
-if match_rate < 30:
-    print(f"   ⚠️  Match rate thấp ({match_rate:.1f}%)")
-    print("      → Xem lại hàm parse_nguyen_lieu() và matching logic")
-elif match_rate < 50:
-    print(f"   ⚠️  Match rate trung bình ({match_rate:.1f}%)")
-else:
-    print(f"   ✅ Match rate tốt ({match_rate:.1f}%)")
 
 driver.close()

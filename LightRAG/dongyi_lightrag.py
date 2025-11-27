@@ -26,11 +26,10 @@ NEO4J_PASSWORD = "huy1552004"
 NEO4J_DATABASE = "lightrag"
 
 WORKING_DIR = "./lightrag_dongyi_neo4j"
-CSV_FILE = "./data/dataLightRAG.csv"
+CSV_FILE = "../data/dataLightRAG.csv"
 OLLAMA_BASE_URL = "http://localhost:11434"
 
 
-# ============= OLLAMA LLM & EMBEDDING WRAPPER =============
 async def ollama_model_complete(
     prompt, system_prompt=None, history_messages=[], **kwargs
 ) -> str:
@@ -39,7 +38,6 @@ async def ollama_model_complete(
     
     model = kwargs.get("model", "llama3.2:latest")
     
-    # ✅ THÊM SYSTEM PROMPT ĐỂ ENFORCE FORMAT
     if not system_prompt:
         system_prompt = """
 Bạn là trợ lý AI chuyên trích xuất tri thức y học cổ truyền Việt Nam.
@@ -71,10 +69,10 @@ QUY TẮC QUAN TRỌNG:
                     "options": {
                         "temperature": kwargs.get("temperature", 0.0),
                         "num_ctx": kwargs.get("num_ctx", 8192),
-                        "num_predict": 3072,  # ✅ TĂNG TỪ 2048 LÊN 3072
-                        "top_k": 1,  # ✅ THÊM: Chỉ chọn token có xác suất cao nhất
-                        "top_p": 0.1,  # ✅ THÊM: Nucleus sampling rất hẹp
-                        "repeat_penalty": 1.1,  # ✅ THÊM: Tránh lặp lại
+                        "num_predict": 3072,  #
+                        "top_k": 1,
+                        "top_p": 0.1, 
+                        "repeat_penalty": 1.1, 
                     }
                 }
             )
@@ -106,7 +104,7 @@ def ensure_vietnamese(text: str) -> str:
 async def sentence_transformer_embedding(texts: list[str]) -> np.ndarray:
     """Embedding function sử dụng SentenceTransformer cho tiếng Việt"""
     try:
-        model = SentenceTransformer("bkai-foundation-models/vietnamese-bi-encoder")
+        model = SentenceTransformer("dangvantuan/vietnamese-embedding")
         embeddings = model.encode(texts, convert_to_numpy=True)
         return embeddings
     except Exception as e:
@@ -114,7 +112,6 @@ async def sentence_transformer_embedding(texts: list[str]) -> np.ndarray:
         raise
 
 
-# ============= NEO4J KNOWLEDGE GRAPH CLASS =============
 class DongyiKnowledgeGraph:
     """Quản lý Neo4j Knowledge Graph cho Đông y"""
     

@@ -51,7 +51,7 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
     plt.xlabel("Số lượng")
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, "question_distribution.png"))
-    print(f"Đã lưu: {os.path.join(output_dir, 'question_distribution.png')}")
+    plt.close()
 
     # --- Biểu đồ 2: Lexical Statistics (Histogram độ dài) ---
     plt.figure(figsize=(10, 6))
@@ -61,27 +61,36 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
     plt.ylabel("Số lượng câu")
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, "lexical_statistics.png"))
-    print(f"Đã lưu: {os.path.join(output_dir, 'lexical_statistics.png')}")
+    plt.close()
 
-    # --- Biểu đồ 3: Token Frequency (Questions & Answers) ---
-    plt.figure(figsize=(14, 6))
-    plt.subplot(1, 2, 1)
+    # --- Biểu đồ 3a: Token Frequency in Questions ---
+    plt.figure(figsize=(8, 10))
     q_words = [x[0] for x in q_token_counts]
     q_freqs = [x[1] for x in q_token_counts]
-    sns.barplot(x=q_freqs, y=q_words, palette="magma")
-    plt.title("Top-20 Tokens in Questions")
-    plt.xlabel("Tần suất")
+    sns.barplot(x=q_freqs, y=q_words, color="#34495e")  # Xám xanh đậm
+    plt.title("Top-20 Tokens in Questions", fontsize=20)
+    plt.xlabel("Tần suất", fontsize=18)
+    plt.xticks(fontsize=16)
+    plt.yticks(fontsize=16)
+    plt.tight_layout()
+    plt.savefig(os.path.join(output_dir, "token_frequency_questions.png"))
+    plt.close()
 
-    plt.subplot(1, 2, 2)
+    # --- Biểu đồ 3b: Token Frequency in Answers ---
+    plt.figure(figsize=(8, 10))
     a_words = [x[0] for x in a_token_counts]
     a_freqs = [x[1] for x in a_token_counts]
-    sns.barplot(x=a_freqs, y=a_words, palette="viridis")
-    plt.title("Top-20 Tokens in Answers")
-    plt.xlabel("Tần suất")
-
+    sns.barplot(x=a_freqs, y=a_words, color="#0E562C")  # Xanh lá đậm
+    plt.title("Top-20 Tokens in Answers", fontsize=20)
+    plt.xlabel("Tần suất", fontsize=18)
+    plt.xticks(fontsize=16)
+    plt.yticks(fontsize=16)
     plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, "token_frequency_questions_answers.png"))
-    print(f"Đã lưu: {os.path.join(output_dir, 'token_frequency_questions_answers.png')}")
+    plt.savefig(os.path.join(output_dir, "token_frequency_answers.png"))
+    plt.close()
+
+    print(f"Đã lưu: {os.path.join(output_dir, 'token_frequency_questions.png')}")
+    print(f"Đã lưu: {os.path.join(output_dir, 'token_frequency_answers.png')}")
 
 def calc_vocab_and_ttr(data):
     stopwords = set(['là', 'của', 'những', 'các', 'có', 'gì', 'nào', 'được', 'trong', 'với', 'và'])
