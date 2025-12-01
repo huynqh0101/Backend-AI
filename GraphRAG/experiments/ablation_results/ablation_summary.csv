@@ -1,0 +1,6 @@
+﻿config,Avg_KG_Results,Total_KG_Results,Avg_Answer_Length,Cypher_Success_Count,Correct_Answers,Accuracy_%,KG_Retrieval_Success_%
+Full_GraphRAG,7.24,362,236.14,50,49,98.0,98.0
+Keyword_Match,2.04,102,391.96,50,5,10.0,76.0
+LLM_Only,0.0,0,154.9,0,50,100.0,0.0
+Minimal_KG,4.08,204,394.44,50,6,12.0,84.0
+No_Synonyms,3.66,183,403.98,50,5,10.0,76.0

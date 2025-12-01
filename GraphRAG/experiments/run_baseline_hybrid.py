@@ -59,7 +59,7 @@ def create_smart_chunks(row, type="cay"):
 # ==============================================================================
 # 2. THUẬT TOÁN HYBRID FUSION (RRF) - Thay thế EnsembleRetriever
 # ==============================================================================
-def rrf_fusion(results_list, k=60):
+def rrf_fusion(results_list, k=30):
     """
     Trộn kết quả từ Vector và Keyword search.
     """
@@ -116,8 +116,6 @@ def build_search_engine():
         encode_kwargs={'normalize_embeddings': True}
     )
     
-    # FIX LỖI QUAN TRỌNG: Cài đặt max_seq_length trực tiếp vào client
-    # Điều này bắt buộc mô hình cắt văn bản xuống 256 token -> Tránh lỗi Index Out of Range
     embeddings._client.max_seq_length = 256
 
     vector_store = FAISS.from_documents(docs, embeddings)

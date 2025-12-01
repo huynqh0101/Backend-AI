@@ -1,0 +1,27 @@
+ABLATION STUDY REPORT
+======================================================================
+
+METRICS SUMMARY:
+               Avg_KG_Results  ...  Cypher_Gen_Success_%
+config                         ...                      
+Full_GraphRAG            7.24  ...                 100.0
+Keyword_Match            2.04  ...                 100.0
+LLM_Only                 0.00  ...                   0.0
+Minimal_KG               4.08  ...                 100.0
+No_Synonyms              3.66  ...                 100.0
+
+[5 rows x 10 columns]
+
+RANKING BY ACCURACY:
+1. Full_GraphRAG       :  98.00%
+2. Minimal_KG          :  12.00%
+3. Keyword_Match       :  10.00%
+4. No_Synonyms         :  10.00%
+5. LLM_Only            :   0.00%
+
+
+IMPACT OF ABLATIONS:
+Keyword_Match       : - 88.00%
+LLM_Only            : - 98.00%
+Minimal_KG          : - 86.00%
+No_Synonyms         : - 88.00%
