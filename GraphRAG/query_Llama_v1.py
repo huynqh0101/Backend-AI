@@ -163,8 +163,14 @@ def run_query(cypher, database="dongyi"):
 
 def llm_generate_answer(question, results, custom_prompt=None):
     context = "\n".join([str(r) for r in results])
+    
+    #Hãy trả lời cho câu hỏi của người dùng bằng định dạng Markdown 
     prompt = custom_prompt or f"""
-Bạn là trợ lý Đông y. Dựa trên thông tin sau từ cơ sở dữ liệu Neo4j, hãy trả lời ngắn gọn, dễ hiểu cho câu hỏi của người dùng bằng định dạng Markdown.
+Bạn là trợ lý Đông y. Dựa trên thông tin sau từ cơ sở dữ liệu Neo4j, hãy luôn trả lời tôi bằng tiếng Việt.
+
+Yêu cầu:
+- Trình bày đầy đủ, rõ ràng các thông tin liên quan.
+- Trả lời thân thiện, dễ hiểu cho người không chuyên.
 
 Câu hỏi: {question}
 
@@ -178,8 +184,8 @@ Chỉ trả lời, không giải thích cách truy vấn.
         messages=[
             {"role": "system", "content": prompt}
         ],
-        temperature=0.3,
-        max_tokens=512
+        temperature=0.5,
+        max_tokens=700
     )
     return response.choices[0].message.content.strip()
 
@@ -209,10 +215,10 @@ def main():
                     print(f"✅ Tìm thấy {len(results)} kết quả:")
                     for idx, res in enumerate(results):
                         print(f" {idx+1}. {res}")
-                    # Sinh câu trả lời tự nhiên từ LLM
-                    # answer = llm_generate_answer(question, results)
-                    # print("\n📝 Trả lời:")
-                    # print(answer)
+                    #Sinh câu trả lời tự nhiên từ LLM
+                    answer = llm_generate_answer(question, results)
+                    print("\n📝 Trả lời:")
+                    print(answer)
                 else:
                     print("⚠️  Query chạy thành công nhưng không tìm thấy dữ liệu nào phù hợp.")
             else:

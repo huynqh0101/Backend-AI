@@ -12,7 +12,7 @@ def check_match(ground_truth, chunk):
 
 def calc_metrics(data):
     hit_1 = hit_2 = hit_4 = 0
-    mrr_1_sum = mrr_4_sum = 0
+    mrr_1_sum = mrr_2_sum = mrr_4_sum = 0
     total = len(data)
     for item in data:
         ground_truth = item.get("reference_answer", "")
@@ -21,7 +21,7 @@ def calc_metrics(data):
         rank = 0
         for idx, chunk in enumerate(chunks[:4]):  # Top 4
             if chunk.strip() == "":
-                continue  # Bỏ qua chunk rỗng
+                continue
             if check_match(ground_truth, chunk):
                 found = True
                 rank = idx + 1
@@ -33,13 +33,15 @@ def calc_metrics(data):
             if rank <= 4: hit_4 += 1
         # MRR
         mrr_1_sum += 1/rank if found and rank == 1 else 0
+        mrr_2_sum += 1/rank if found and rank <= 2 else 0
         mrr_4_sum += 1/rank if found and rank <= 4 else 0
     hit_rate_1 = hit_1 / total if total > 0 else 0
     hit_rate_2 = hit_2 / total if total > 0 else 0
     hit_rate_4 = hit_4 / total if total > 0 else 0
     mrr_1 = mrr_1_sum / total if total > 0 else 0
+    mrr_2 = mrr_2_sum / total if total > 0 else 0
     mrr_4 = mrr_4_sum / total if total > 0 else 0
-    return hit_1, hit_rate_1, hit_2, hit_rate_2, hit_4, hit_rate_4, mrr_1, mrr_4
+    return hit_1, hit_rate_1, hit_2, hit_rate_2, hit_4, hit_rate_4, mrr_1, mrr_2, mrr_4
 
 def evaluate_experiment(result_file):
     with open(result_file, 'r', encoding='utf-8') as f:
@@ -47,7 +49,7 @@ def evaluate_experiment(result_file):
     total = len(data)
     print(f"Tổng số câu: {total}")
     print("--------------------------------------------------")
-    hit_1, hit_rate_1, hit_2, hit_rate_2, hit_4, hit_rate_4, mrr_1, mrr_4 = calc_metrics(data)
+    hit_1, hit_rate_1, hit_2, hit_rate_2, hit_4, hit_rate_4, mrr_1, mrr_2, mrr_4 = calc_metrics(data)
     print("\n" + "="*60)
     print("KẾT QUẢ CHI TIẾT GraphRAG")
     print("="*60)
@@ -56,7 +58,8 @@ def evaluate_experiment(result_file):
     print(f"3. Hit Rate @ 4: {hit_4}/{total} ({hit_rate_4:.2%})")
     print("-" * 30)
     print(f"4. MRR @ 1:      {mrr_1:.4f}")
-    print(f"5. MRR @ 4:      {mrr_4:.4f}")
+    print(f"5. MRR @ 2:      {mrr_2:.4f}")
+    print(f"6. MRR @ 4:      {mrr_4:.4f}")
     print("="*60)
 
 if __name__ == "__main__":

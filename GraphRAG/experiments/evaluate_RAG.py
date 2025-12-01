@@ -5,7 +5,7 @@ RESULT_FILE = "ket_qua_hybrid_rag_final.json"
 def calc_metrics(data):
     total = len(data)
     hit_1 = hit_2 = hit_4 = 0
-    mrr_1_sum = mrr_4_sum = 0
+    mrr_1_sum = mrr_2_sum = mrr_4_sum = 0
     for item in data:
         rank_list = item.get("rank", [])
         found = False
@@ -20,11 +20,13 @@ def calc_metrics(data):
             if rank <= 2: hit_2 += 1
             if rank <= 4: hit_4 += 1
             mrr_1_sum += 1/rank if rank == 1 else 0
+            mrr_2_sum += 1/rank if rank <= 2 else 0
             mrr_4_sum += 1/rank
     hit_rate_1 = hit_1 / total if total > 0 else 0
     hit_rate_2 = hit_2 / total if total > 0 else 0
     hit_rate_4 = hit_4 / total if total > 0 else 0
     mrr_1 = mrr_1_sum / total if total > 0 else 0
+    mrr_2 = mrr_2_sum / total if total > 0 else 0
     mrr_4 = mrr_4_sum / total if total > 0 else 0
     print("\n" + "="*50)
     print("KẾT QUẢ ĐÁNH GIÁ HYBRID RAG")
@@ -34,7 +36,8 @@ def calc_metrics(data):
     print(f"3. Hit Rate @ 4: {hit_4}/{total} ({hit_rate_4:.2%})")
     print("-" * 30)
     print(f"4. MRR @ 1:      {mrr_1:.4f}")
-    print(f"5. MRR @ 4:      {mrr_4:.4f}")
+    print(f"5. MRR @ 2:      {mrr_2:.4f}")
+    print(f"6. MRR @ 4:      {mrr_4:.4f}")
     print("="*50)
 
 def main():
