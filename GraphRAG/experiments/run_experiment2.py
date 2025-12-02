@@ -1,108 +1,208 @@
 import json
 import os
-import sys
-from tqdm import tqdm
+import numpy as np
+import nltk
+from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
+from rouge import Rouge
+from nltk.translate.meteor_score import meteor_score
 
-# --- CẤU HÌNH IMPORT GRAPH RAG ---
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from query_Llama_v1 import fpt_generate_cypher, run_query, KG_SCHEMA
+# Download required NLTK data
+try:
+    nltk.data.find('wordnet')
+except LookupError:
+    nltk.download('wordnet')
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hop.json')
-OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_thuc_nghiem_rank2.json')
+try:
+    nltk.data.find('omw-1.4')
+except LookupError:
+    nltk.download('omw-1.4')
 
-class GraphRAG_Experiment:
-    def retrieve_chunks(self, question):
+class RetrievalEvaluator:
+    def __init__(self):
+        """Initialize evaluator"""
+        self.rouge = Rouge()
+        self.smoothing = SmoothingFunction().method1
+    
+    def get_scores(self, retrieved, reference):
+        """
+        Calculate BLEU, ROUGE, METEOR scores
+        Tham khảo từ RAG_gpt.py
+        """
+        # Combine retrieved chunks into single text
+        if isinstance(retrieved, list) and len(retrieved) > 0 and isinstance(retrieved[0], dict):
+            hypothesis = ' '.join([c['content'] for c in retrieved])
+        else:
+            hypothesis = str(retrieved)
+        
+        # Combine reference into single text
+        if isinstance(reference, list):
+            reference_text = ' '.join(reference)
+        else:
+            reference_text = str(reference)
+        
+        # Handle empty strings
+        if not hypothesis.strip() or not reference_text.strip():
+            return 0.0, 0.0, 0.0
+        
+        # Tokenize
+        hypothesis_tokens = hypothesis.split()
+        reference_tokens = reference_text.split()
+        
+        # Calculate BLEU
         try:
-            cypher = fpt_generate_cypher(question, KG_SCHEMA)
-            if not cypher: return []
-            raw_results = run_query(cypher)
-            if not raw_results: return []
-            num_chunks = 4
-            chunk_size = (len(raw_results) + num_chunks - 1) // num_chunks
-            grouped_chunks = []
-            for i in range(0, len(raw_results), chunk_size):
-                batch = raw_results[i : i + chunk_size]
-                batch_text = " | ".join([str(list(record.values())[0]) for record in batch])
-                grouped_chunks.append(batch_text)
-            return grouped_chunks[:num_chunks]
-        except Exception as e:
-            return []
+            bleu = sentence_bleu(
+                [reference_tokens], 
+                hypothesis_tokens, 
+                smoothing_function=self.smoothing
+            )
+        except:
+            bleu = 0.0
+        
+        # Calculate ROUGE
+        try:
+            rouge_score = self.rouge.get_scores(hypothesis, reference_text)[0]["rouge-l"]["f"]
+        except:
+            rouge_score = 0.0
+        
+        # Calculate METEOR
+        try:
+            meteor = meteor_score([reference_tokens], hypothesis_tokens)
+        except:
+            meteor = 0.0
+        
+        return bleu, rouge_score, meteor
+    
+    def evaluate_single_query(self, item):
+        """Evaluate single query"""
+        question = item.get('question', '')
+        retrieved = item.get('retrieved_chunks', [])
+        reference = item.get('reference_answer', [])
+        
+        # Calculate scores
+        bleu, rouge, meteor = self.get_scores(retrieved, reference)
+        
+        return {
+            'id': item.get('id', -1),
+            'question': question,
+            'BLEU': bleu,
+            'ROUGE': rouge,
+            'METEOR': meteor,
+            'token_usage': item.get('token_usage', 0)
+        }
+    
+    def evaluate_dataset(self, data, output_dir="results/retrieval_eval"):
+        """Evaluate entire dataset"""
+        os.makedirs(output_dir, exist_ok=True)
+        
+        # Initialize scores
+        scores = {"BLEU": [], "ROUGE": [], "METEOR": []}
+        log = []
+        
+        print(f"\nEvaluating {len(data)} queries...")
+        print("="*80)
+        
+        for idx, item in enumerate(data):
+            # Skip items without question
+            if 'question' not in item:
+                continue
+            
+            # Evaluate
+            result = self.evaluate_single_query(item)
+            
+            # Store scores
+            scores["BLEU"].append(result['BLEU'])
+            scores["ROUGE"].append(result['ROUGE'])
+            scores["METEOR"].append(result['METEOR'])
+            log.append(result)
+            
+            # Print progress
+            if (idx + 1) % 10 == 0:
+                print(f"Processed {idx + 1} queries - Latest: BLEU={result['BLEU']:.4f}, ROUGE={result['ROUGE']:.4f}, METEOR={result['METEOR']:.4f}")
+        
+        print("="*80)
+        print(f"Successfully evaluated {len(log)} queries")
+        
+        # Save results
+        self.save_results(scores, log, output_dir)
+        
+        return scores, log
+    
+    def save_results(self, scores, log, output_dir):
+        """Save evaluation results"""
+        # Calculate mean scores
+        mean_scores = {
+            metric: sum(values) / len(values) if values else 0.0 
+            for metric, values in scores.items()
+        }
+        
+        # Save mean scores to text file
+        results_txt = os.path.join(output_dir, "retrieval_results.txt")
+        with open(results_txt, 'w', encoding='utf-8') as f:
+            f.write("="*80 + "\n")
+            f.write("RETRIEVAL EVALUATION RESULTS\n")
+            f.write("="*80 + "\n\n")
+            for metric, score in mean_scores.items():
+                f.write(f"{metric}: {score:.4f}\n")
+            f.write(f"\nTotal Queries: {len(log)}\n")
+            f.write(f"Total Tokens: {sum([item['token_usage'] for item in log])}\n")
+            f.write(f"Avg Tokens/Query: {np.mean([item['token_usage'] for item in log]):.2f}\n")
+        
+        # Save detailed log to JSON
+        log_json = os.path.join(output_dir, "retrieval_log.json")
+        with open(log_json, 'w', encoding='utf-8') as f:
+            json.dump(log, f, ensure_ascii=False, indent=2)
+        
+        # Save summary
+        summary_json = os.path.join(output_dir, "retrieval_summary.json")
+        summary = {
+            "mean_scores": mean_scores,
+            "total_queries": len(log),
+            "total_tokens": sum([item['token_usage'] for item in log]),
+            "avg_tokens": float(np.mean([item['token_usage'] for item in log]))
+        }
+        with open(summary_json, 'w', encoding='utf-8') as f:
+            json.dump(summary, f, ensure_ascii=False, indent=2)
+        
+        print(f"\n✓ Results saved to {output_dir}/")
+        print(f"  - Text results: retrieval_results.txt")
+        print(f"  - Detailed log: retrieval_log.json")
+        print(f"  - Summary: retrieval_summary.json")
 
-def check_match(ground_truth, chunk):
-    if isinstance(ground_truth, str):
-        gt_items = [x.strip().lower() for x in ground_truth.replace(' và ', ',').split(',') if x.strip()]
-    else:
-        gt_items = [str(x).strip().lower() for x in ground_truth]
-    chunk_lower = chunk.lower()
-    for gt in gt_items:
-        if gt in chunk_lower:
-            return True
-    return False
-
-def get_rank(ground_truth, chunks):
-    if not chunks: return 0
-    for i, chunk in enumerate(chunks):
-        chunk_str = str(chunk)
-        if check_match(ground_truth, chunk_str):
-            return i + 1
-    return 0
 
 def main():
-    graph_system = GraphRAG_Experiment()
-    if not os.path.exists(DATA_BENCHMARK):
-        print(f"❌ Không tìm thấy file benchmark: {DATA_BENCHMARK}")
-        return
-    with open(DATA_BENCHMARK, 'r', encoding='utf-8') as f:
-        dataset = json.load(f)
-    results = []
-    sample_data = dataset
-    print(f"\nBẮT ĐẦU THỰC NGHIỆM GRAPH RAG (Mẫu thử: {len(sample_data)} câu)...")
-    print("-" * 60)
-    for i, item in enumerate(tqdm(sample_data)):
-        question = item['question']
-        ground_truth = item['answer']
-        g_raw = graph_system.retrieve_chunks(question)
-        g_chunks = [str(r) for r in g_raw]
-        g_rank = get_rank(ground_truth, g_chunks)
-        reciprocal = 1/g_rank if g_rank > 0 else 0
+    # Load data
+    input_file = "output/ket_qua_thuc_nghiem_rankv1.json"
+    output_dir = "results/retrieval_eval"
+    
+    print(f"Loading data from {input_file}...")
+    with open(input_file, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    
+    print(f"Loaded {len(data)} items")
+    
+    # Initialize evaluator
+    evaluator = RetrievalEvaluator()
+    
+    # Run evaluation
+    scores, log = evaluator.evaluate_dataset(data, output_dir)
+    
+    # Print summary
+    print("\n" + "="*80)
+    print("EVALUATION SUMMARY")
+    print("="*80)
+    mean_scores = {
+        metric: sum(values) / len(values) if values else 0.0 
+        for metric, values in scores.items()
+    }
+    
+    for metric, score in mean_scores.items():
+        print(f"{metric}: {score:.4f}")
+    
+    print(f"\nTotal Queries: {len(log)}")
+    print(f"Total Tokens: {sum([item['token_usage'] for item in log])}")
+    print(f"Avg Tokens/Query: {np.mean([item['token_usage'] for item in log]):.2f}")
+    print("="*80)
 
-        retrieved_chunks = [{"content": c} for c in g_chunks]
-        rank_list = []
-        evaluated_chunks = []
-        for idx, chunk in enumerate(g_chunks):
-            hit = check_match(ground_truth, chunk)
-            score = 1.0 if hit else 0.0
-            reciprocal = 1/(idx+1) if hit else 0.0
-            rank_list.append([idx+1, int(hit), score, reciprocal])
-            evaluated_chunks.append([idx+1, score])
-        mrr_score = sum(r[3] for r in rank_list) / len(g_chunks) if g_chunks else 0.0
-        token_usage = len(question.split()) + sum(len(c.split()) for c in g_chunks)
-
-        results.append({
-            "id": i,
-            "question": question,
-            "reference_answer": ground_truth,
-            "retrieved_chunks": retrieved_chunks,
-            "rank": rank_list,
-            "mrr_score": mrr_score,
-            "evaluated_chunks": evaluated_chunks,
-            "token_usage": token_usage
-        })
-
-    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
-    total = len(results)
-    if total > 0:
-        g_hits = sum(1 for r in results if any(x[1] == 1 for x in r['rank']))
-        g_mrr = sum(r['mrr_score'] for r in results) / total
-        print("\n" + "="*50)
-        print("KẾT QUẢ ĐÁNH GIÁ GRAPH RAG")
-        print("="*50)
-        print(f"1. Hit Rate (Tỷ lệ tìm thấy trong Top 4): {g_hits}/{total} ({(g_hits/total)*100:.1f}%)")
-        print(f"2. MRR (Mean Reciprocal Rank): {g_mrr:.3f}")
-        print("="*50)
-        print(f"File chi tiết đã lưu tại: {OUTPUT_FILE}")
 
 if __name__ == "__main__":
     main()

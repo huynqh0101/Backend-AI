@@ -1,0 +1,12 @@
+{
+  "mean_scores": {
+    "BLEU": 0.19073068655091413,
+    "ROUGE": 0.5023905370434119,
+    "METEOR": 0.4147606995198544
+  },
+  "total_queries": 20,
+  "retrieval_tokens": 890,
+  "llm_tokens": 5149,
+  "total_tokens": 6039,
+  "avg_tokens": 301.95
+}

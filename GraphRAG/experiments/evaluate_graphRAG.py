@@ -63,5 +63,5 @@ def evaluate_experiment(result_file):
     print("="*60)
 
 if __name__ == "__main__":
-    result_file = "ket_qua_thuc_nghiem_rankv3.json"  # Đổi đường dẫn nếu cần
+    result_file = "./output/ket_qua_thuc_nghiem_rankv2.json"  # Đổi đường dẫn nếu cần
     evaluate_experiment(result_file)

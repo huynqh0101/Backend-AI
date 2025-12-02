@@ -1,0 +1,12 @@
+{
+  "total_queries": 11934,
+  "successful": 11934,
+  "metrics": {
+    "BLEU": 0.0077,
+    "ROUGE": 0.0854,
+    "METEOR": 0.0812
+  },
+  "total_tokens": 1735342,
+  "avg_tokens": 145.41,
+  "avg_time": 1.14
+}
