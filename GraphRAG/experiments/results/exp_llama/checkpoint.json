@@ -1,5 +1,5 @@
 {
-  "last_index": 4649,
+  "last_index": 4729,
   "results": [
     {
       "id": 3,
@@ -41850,7 +41850,727 @@
       "generated_answer": "Bài thuốc chữa mụn nhọt ghẻ lở là kết hợp lá trầu không, lá bồ đề, lá nhài, và rượu trắng, sau đó đun sôi và dùng để rửa vùng da bị ảnh hưởng.",
       "total_tokens": 147,
       "status": "success"
+    },
+    {
+      "id": 4651,
+      "question": "Chữa Buồn phiền khát nước bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mướp đắng, thịt lợn nạc. Nguyên liệu: Nước, Muối, Mướp đắng tươi, Thịt lợn nạc",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Buồn phiền khát nước bằng bài thuốc \"Bạch thược thang\" với nguyên liệu gồm bạch thược, hoàng liên, mạch môn,甘草.",
+      "total_tokens": 136,
+      "status": "success"
+    },
+    {
+      "id": 4653,
+      "question": "Chữa Buồn phiền khát nước bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mướp hầm thịt nạc. Nguyên liệu: Nước, Muối, Thịt lợn nạc, Mướp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Buồn phiền khát nước là \"Mạch môn liên tâm đằng\" với nguyên liệu gồm mạch môn, liên tâm, đằng tâm, mỗi vị 12g.",
+      "total_tokens": 139,
+      "status": "success"
+    },
+    {
+      "id": 4652,
+      "question": "Chữa Sốt cao bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mướp hầm thịt nạc. Nguyên liệu: Nước, Muối, Thịt lợn nạc, Mướp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt cao là \"Sơn thù du\" gồm có 12g sơn thù, 12g du kinh, 10g bạc hà, 10g cỏ xạ, 10g kinh giới, 10g trúc diệp, 10g đại táo.",
+      "total_tokens": 158,
+      "status": "success"
+    },
+    {
+      "id": 4654,
+      "question": "Chữa Sốt cao bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: đường trắng, bột củ ấu. Nguyên liệu: Bột củ ấu, Đường trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt cao là \"Sơn thái tử tạng thang\" với nguyên liệu gồm hoàng liên, hoàng bá, hoàng cầm, hoàng kỳ, mỗi vị 12g.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4656,
+      "question": "Chữa Sốt cao bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bí đao, thịt lợn nạc. Nguyên liệu: Nước, Muối, Thịt lợn nạc, Bí đao",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt cao là \"Sơn thái tử tằng hồ kết\", cần các nguyên liệu như cây sơn thái tử, tằng hồ, kết, cùng một số vị thuốc khác.",
+      "total_tokens": 135,
+      "status": "success"
+    },
+    {
+      "id": 4655,
+      "question": "Chữa Buồn phiền khát nước bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: đường trắng, bột củ ấu. Nguyên liệu: Bột củ ấu, Đường trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Buồn phiền khát nước là \"Mộc hương hoài sơn thang\" với các nguyên liệu như hoài sơn, mộc hương, trần bì, sinh khương, đại táo.",
+      "total_tokens": 144,
+      "status": "success"
+    },
+    {
+      "id": 4657,
+      "question": "Chữa Buồn phiền khát nước bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bí đao, thịt lợn nạc. Nguyên liệu: Nước, Muối, Thịt lợn nạc, Bí đao",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Buồn phiền khát nước là \"Mạch liên hoa thang\" gồm các nguyên liệu như mạch môn, liên hoa, đại táo,甘草, bán hạ, cam thảo, sinh khương.",
+      "total_tokens": 145,
+      "status": "success"
+    },
+    {
+      "id": 4659,
+      "question": "Chữa Chứng táo bón khi mang thai bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa chứng táo bón khi mang thai có thể sử dụng bài thuốc \"Lục vị địa黄\" kết hợp với các nguyên liệu như đại hoàng, địa long, hạt mè, hạt ô dầu để hỗ trợ điều trị.",
+      "total_tokens": 150,
+      "status": "success"
+    },
+    {
+      "id": 4658,
+      "question": "Chữa Sốt cao sợ gió bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bột con trai biển, câu đằng. Nguyên liệu: Nước, Bột con trai biển, Câu đằng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Sốt cao sợ gió là \"Sốt cao sợ gió Plus\" với nguyên liệu gồm cỏ xạ hương, kinh giới, sài hồ, bạch chỉ, cam thảo, mỗi vị 12g, kết hợp với 20g đại táo và 20g gừng tươi.",
+      "total_tokens": 161,
+      "status": "success"
+    },
+    {
+      "id": 4660,
+      "question": "Chữa Viêm gan bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Viêm gan bằng cách sử dụng cây cỏ xạ hương, kim tiền thảo, diệp hạ châu, mỗi vị 30g, sắc với 1 lít nước, uống trong ngày.",
+      "total_tokens": 140,
+      "status": "success"
+    },
+    {
+      "id": 4661,
+      "question": "Chữa Loét dạ dày và tá tràng bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Loét dạ dày và tá tràng là \"Hoàng liên giải độc thang\" hoặc \"Đại hoàng lương tâm thang\", cần các nguyên liệu như hoàng liên, đại hoàng, cam thảo, nhân sâm,...",
+      "total_tokens": 149,
+      "status": "success"
+    },
+    {
+      "id": 4663,
+      "question": "Chữa Bệnh hoàng đản bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bệnh hoàng đản có thể được chữa bằng bài thuốc \"Hoàng đản thang\" với nguyên liệu gồm hoàng liên, hoàng bá, hoàng kỳ, đại hoàng và chi tử.",
+      "total_tokens": 136,
+      "status": "success"
+    },
+    {
+      "id": 4662,
+      "question": "Chữa Bệnh vàng da bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa bệnh vàng da bao gồm các nguyên liệu như cây rau má, cây diếp cá, cây mật nhân, cùng với một số vị thuốc khác như nhân trần, đại hoàng, được kết hợp và sử dụng dưới dạng sắc uống hoặc dạng thuốc bột.",
+      "total_tokens": 151,
+      "status": "success"
+    },
+    {
+      "id": 4664,
+      "question": "Chữa Sốt cao sợ gió bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Sốt cao sợ gió là \"Sơ can thang\" gồm các nguyên liệu như cỏ xước, kinh giới, sài hồ, bạch linh, bạch thược, hoàng liên, đại táo.",
+      "total_tokens": 145,
+      "status": "success"
+    },
+    {
+      "id": 4666,
+      "question": "Chữa Viêm túi mật và sỏi mật bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Viêm túi mật và sỏi mật là \"Đan sâm, hoàng cầm, nhân trần, đại hoàng, each hạt, mỗi vị 12g; trắc bạch diệp, kim tiền thảo, mỗi vị 20g\" sắc uống hàng ngày.",
+      "total_tokens": 162,
+      "status": "success"
+    },
+    {
+      "id": 4665,
+      "question": "Chữa Vàng mặt bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: mật ong. Nguyên liệu: Nước sôi, Mật ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Vàng mặt (hay còn gọi là bệnh vàng da) bằng y học cổ truyền thường sử dụng các nguyên liệu như cây chó đẻ răng cưa, cây mã đề, cây tầm bóp, cùng với một số vị thuốc khác như hoàng liên, hoàng cầm, để điều hòa và giải độc gan.",
+      "total_tokens": 162,
+      "status": "success"
+    },
+    {
+      "id": 4667,
+      "question": "Chữa Sốt cao sợ gió bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: giun đất, đường trắng. Nguyên liệu: Muối, Đường trắng, Giun đất tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Sốt cao sợ gió là \"Sơ can thang\" gồm các nguyên liệu như cát cánh, thảo quyết minh, hoàng liên, hoàng bá, tri mẫu, liên kiều, kinh giới, bạch hoa xà thiệt thảo.",
+      "total_tokens": 153,
+      "status": "success"
+    },
+    {
+      "id": 4669,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: nước mía, cháo gạo. Nguyên liệu: Gạo tẻ, Mía tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ là \"Sâm bổ lượng\" với nguyên liệu gồm nhân sâm, mạch môn, hoàng kỳ, đại táo, liên tử, thảo quyết minh.",
+      "total_tokens": 133,
+      "status": "success"
+    },
+    {
+      "id": 4668,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: nước sơn dược. Nguyên liệu: Nước, Củ sơn dược tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ có thể sử dụng là \"Sâm Bình Vị Tâm Thang\" với nguyên liệu gồm nhân sâm, mạch môn, bán hạ, bạch truật, cam thảo, đại táo.",
+      "total_tokens": 143,
+      "status": "success"
+    },
+    {
+      "id": 4670,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cháo lá sen. Nguyên liệu: Nước, Gạo tẻ, Đường trắng, Lá sen tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Sốt nhẹ là \"Sơn trà thảo\", cần nguyên liệu gồm cây sơn trà, lá tre, cỏ xước, mỗi vị 15g, đem sắc uống.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4671,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bột sắn dây nấu cháo. Nguyên liệu: Gạo tẻ, Bột sắn, Củ sắn dây tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ là uống trà gừng hoặc trà chanh, cần nguyên liệu như gừng tươi, chanh, mật ong và nước ấm.",
+      "total_tokens": 128,
+      "status": "success"
+    },
+    {
+      "id": 4672,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: hoàng kỳ, táo tàu, gạo. Nguyên liệu: Nước, Gạo tẻ, Hoàng kỳ tươi, Đẳng sâm, Cam thảo, Táo",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ là \"Sơn thái tử tán\" với nguyên liệu gồm cây hoàng liên, hoàng cầm, hoàng bá, mỗi vị 10g, sắc uống hàng ngày.",
+      "total_tokens": 136,
+      "status": "success"
+    },
+    {
+      "id": 4673,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cháo sơn dược, ý dĩ, mứt hồng. Nguyên liệu: Sơn dược tươi, Ý dĩ tươi, Mứt hồng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ là \"Sâm tận liên\" với nguyên liệu gồm cây sâm tận liên, lá tre, cỏ xước, kinh giới, mỗi vị 20g, sắc nước uống trong ngày.",
+      "total_tokens": 141,
+      "status": "success"
+    },
+    {
+      "id": 4674,
+      "question": "Chữa Sốt nhẹ bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ba ba, bối mẫu, tri mẫu. Nguyên liệu: Muối, Ba ba, Bối mẫu, Tri mẫu, Tiền hồ, Tử hồ, Hạnh nhân, Rượu",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa sốt nhẹ là \"Sơn tả thang\" gồm các nguyên liệu như cỏ xạ hương, cỏ sữa, kinh giới, bạc hà, mỗi vị 10g, thêm 20g sinh địa, 12g gừng tươi, sắc nước uống.",
+      "total_tokens": 154,
+      "status": "success"
+    },
+    {
+      "id": 4675,
+      "question": "Chữa Bốc nhiệt bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: chim khách, gà mái. Nguyên liệu: Rượu, Chim khách, Gà mái",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Bốc nhiệt là \"Sâm thang\" hoặc \"Thập toàn đại bổ\", cần nguyên liệu như nhân sâm, hoàng kỳ, kỷ tử, thục địa, đỗ trọng, đại táo, long nhãn, hạt sen.",
+      "total_tokens": 148,
+      "status": "success"
+    },
+    {
+      "id": 4676,
+      "question": "Chữa Bốc nhiệt bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: hải sâm, mộc nhĩ, ruột lợn. Nguyên liệu: Hải sâm, Mộc nhĩ, Ruột già lợn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Bốc nhiệt là \"Sài hồ thang\" gồm các nguyên liệu như Sài hồ, Hoàng liên, Hoàng cầm, Thiên hoa phấn và Đại táo.",
+      "total_tokens": 132,
+      "status": "success"
+    },
+    {
+      "id": 4677,
+      "question": "Chữa Bốc nhiệt bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: tiết ba ba hòa rượu. Nguyên liệu: Ba ba, Rượu",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Bốc nhiệt là \"Sâm tễ linh\" gồm các nguyên liệu như tâm sen, tâm địa, cỏ tranh, thiên hoa phấn, mạch môn, hoàng liên, hoàng bá.",
+      "total_tokens": 139,
+      "status": "success"
+    },
+    {
+      "id": 4678,
+      "question": "Chữa Sốt rét bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cây thanh hao ngâm rượu. Nguyên liệu: Nước, Cây thanh hao tươi, Thanh hao khô, Gạo nếp, Men rượu",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Sốt rét hiệu quả là kết hợp cây Thanh hao, cây Xạ can, cây Độc hoạt, mỗi vị 20g, sắc uống hàng ngày.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4679,
+      "question": "Chữa Ho ra máu bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: bột cây huệ khô nấu cháo. Nguyên liệu: Đường phèn, Bột cây huệ, Gạo",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Tam Thất Thăng\" gồm tam thất, thăng ma, mạch môn, hoàng kỳ, bạch linh, liên tử, đường phèn.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4680,
+      "question": "Chữa Ho ra máu bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: mộc nhĩ trắng, táo tàu. Nguyên liệu: Nước, Đường phèn, Gạo tẻ, Táo, Mộc nhĩ trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa ho ra máu là \"Thổ phục linh kết hợp với đường phèn\" và cần nguyên liệu gồm thổ phục linh, đường phèn.",
+      "total_tokens": 127,
+      "status": "success"
+    },
+    {
+      "id": 4681,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: rễ cỏ tranh, nước ngó sen. Nguyên liệu: Nước, Rễ cỏ tranh tươi, Ngó sen tươi, Bột sơn dược, Rễ cây đại kế",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa ho ra máu hiệu quả là \"Tam Thất Thăng\" gồm tam thất, thăng ma, mạch môn, tang bạch bì, kết hợp với uống thuốc bổ phổi để giảm ho và cầm máu.",
+      "total_tokens": 142,
+      "status": "success"
+    },
+    {
+      "id": 4682,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: nam hạnh nhân, tang bạch (vỏ rễ dâu) nấu với phổi lợn. Nguyên liệu: Hạnh nhân, Đường, Vỏ rễ cây dâu, Phổi lợn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Thảo quyết minh ho血\" với nguyên liệu gồm Thảo quyết minh, Cỏ xạ hương, Tang diệp, Địa cốt bì và Cam thảo.",
+      "total_tokens": 138,
+      "status": "success"
+    },
+    {
+      "id": 4683,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bạng lan hoa, thịt lợn nạc. Nguyên liệu: Nước, Muối, Thịt lợn nạc, Bạng lan hoa",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Tỳ bà diệp thang\" với nguyên liệu gồm lá tỳ bà, đường phèn, mật ong.",
+      "total_tokens": 127,
+      "status": "success"
+    },
+    {
+      "id": 4684,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: hoài sơn, phổi lợn. Nguyên liệu: Nước, Muối, Phổi lợn, Hoài sơn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Sài hồ thang\" gồm các nguyên liệu như Sài hồ, Cát căn, Mạch môn, Đơn độc lịch, Tang chi, Cam thảo.",
+      "total_tokens": 136,
+      "status": "success"
+    },
+    {
+      "id": 4685,
+      "question": "Chữa Ho ra máu bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: mộc nhĩ, đường phèn. Nguyên liệu: Nước, Đường phèn, Mộc nhĩ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa ho ra máu là \"Thập hương thang\" gồm các nguyên liệu như kinh giới, bạc hà, cỏ xạ hương, tỏi, gừng, và một số vị thuốc khác.",
+      "total_tokens": 139,
+      "status": "success"
+    },
+    {
+      "id": 4686,
+      "question": "Chữa Ho ra máu bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: đông trùng hạ thảo, vịt hấp cách thủy. Nguyên liệu: Muối, Vịt, Đông trùng hạ thảo",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Thập tự thang\" gồm các nguyên liệu như Thập tự, Cỏ xước, Rau má, Trần bì, Cam thảo đất.",
+      "total_tokens": 133,
+      "status": "success"
+    },
+    {
+      "id": 4687,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: sa sâm, đông trùng hạ thảo, thịt rùa. Nguyên liệu: Muối, Đông trùng hạ thảo, Sa sâm, Rùa đen, Dầu, Dầu ăn, Rùa, Muối ăn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Sài hồ - Tang bạch bì - Mạch môn\" với nguyên liệu gồm 12g Sài hồ, 12g Tang bạch bì và 12g Mạch môn.",
+      "total_tokens": 142,
+      "status": "success"
+    },
+    {
+      "id": 4688,
+      "question": "Chữa Liệt dương bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: sa sâm, đông trùng hạ thảo, thịt rùa. Nguyên liệu: Muối, Đông trùng hạ thảo, Sa sâm, Rùa đen, Dầu, Dầu ăn, Rùa, Muối ăn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Liệt dương gồm có 12 vị thuốc như ngưu giác, thỏ ty tử, hoàng tinh, đại táo, long nhãn, kỷ tử, thục địa, hoàng kỳ, trần bì, phụ tử, nhục quế, và ba kích, được sắc uống để bổ thận, tăng cường sinh lực.",
+      "total_tokens": 168,
+      "status": "success"
+    },
+    {
+      "id": 4689,
+      "question": "Chữa Ra mồ hôi trộm bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: sa sâm, đông trùng hạ thảo, thịt rùa. Nguyên liệu: Muối, Đông trùng hạ thảo, Sa sâm, Rùa đen, Dầu, Dầu ăn, Rùa, Muối ăn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa ra mồ hôi trộm bao gồm các nguyên liệu như cây trắc bạch diệp, lá dâu, rau má, rau sam, kết hợp với một số vị thuốc khác như hoàng liên, hoàng bá.",
+      "total_tokens": 152,
+      "status": "success"
+    },
+    {
+      "id": 4690,
+      "question": "Chữa Bệnh di tinh bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: sa sâm, đông trùng hạ thảo, thịt rùa. Nguyên liệu: Muối, Đông trùng hạ thảo, Sa sâm, Rùa đen, Dầu, Dầu ăn, Rùa, Muối ăn",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa bệnh di tinh bao gồm các nguyên liệu như hạt sen, kỷ tử, đông trùng hạ thảo, và một số thảo dược khác, được kết hợp và sắc uống để bổ thận, tăng cường chức năng sinh lý và ngăn chặn tình trạng di tinh.",
+      "total_tokens": 151,
+      "status": "success"
+    },
+    {
+      "id": 4691,
+      "question": "Chữa Đau răng bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: sa sâm, trứng gà. Nguyên liệu: Nước, Đường trắng, Đường, Sa sâm, Trứng gà, Đường phèn hoặc đường trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa đau răng bằng cách ngậm nước muối ấm hoặc sử dụng tinh dầu khuynh diệp, cần nguyên liệu gồm muối, nước ấm và tinh dầu khuynh diệp.",
+      "total_tokens": 137,
+      "status": "success"
+    },
+    {
+      "id": 4692,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: sa sâm, trứng gà. Nguyên liệu: Nước, Đường trắng, Đường, Sa sâm, Trứng gà, Đường phèn hoặc đường trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu có thể sử dụng \"Tâm ký sinh thang\" với nguyên liệu gồm Tâm kỳ sinh, Thạch cao, Mạch môn, Độc hoạt, cùng một số vị thuốc khác.",
+      "total_tokens": 140,
+      "status": "success"
+    },
+    {
+      "id": 4693,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: hoàng tinh, đường phèn. Nguyên liệu: Nước, Đường phèn, Hoàng tinh",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Tân Thị\" gồm các nguyên liệu như thân cây Tân Thị, hoa cúc, bán chi liên, kết hợp với một số vị thuốc khác như cam thảo, mật ong.",
+      "total_tokens": 140,
+      "status": "success"
+    },
+    {
+      "id": 4694,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: tam thất, ngó sen, trứng gà. Nguyên liệu: Nước ngó sen, Muối, Đường trắng, Ngó sen tươi, Trứng gà, Bột tam thất, Nước lã",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Thổ huyết bằng bài thuốc \"Thổ huyết thang\" gồm các nguyên liệu như hoàng kỳ, đương quy, đan sâm, xuyên khung, địa long, hồng hoa, nhục quế, đại táo.",
+      "total_tokens": 141,
+      "status": "success"
+    },
+    {
+      "id": 4695,
+      "question": "Chữa Ho ra máu bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: tam thất, ngó sen, trứng gà. Nguyên liệu: Nước ngó sen, Muối, Đường trắng, Ngó sen tươi, Trứng gà, Bột tam thất, Nước lã",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Tam Thất Thang\", cần nguyên liệu gồm tam thất, thang phong, mạch môn, liên tâm, bối mẫu, mỗi vị 12g, sắc nước uống hàng ngày.",
+      "total_tokens": 141,
+      "status": "success"
+    },
+    {
+      "id": 4696,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: tam thất, ngó sen, trứng gà. Nguyên liệu: Nước ngó sen, Muối, Đường trắng, Ngó sen tươi, Trứng gà, Bột tam thất, Nước lã",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết gồm có các nguyên liệu như gạo tẻ, gạo nếp, đậu xanh, đậu đỏ, đậu đen, mỗi loại 30g, cùng với 30g đường phèn, đem nấu thành cháo và ăn khi còn ấm.",
+      "total_tokens": 151,
+      "status": "success"
+    },
+    {
+      "id": 4697,
+      "question": "Chữa Ho ra máu bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: tổ yến, bạch cập. Nguyên liệu: Nước, Đường phèn, Tổ yến, Bạch cập",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Ho ra máu là \"Hạt gấc, hạt cau\" hoặc \"Cây hoa cúc, cây kinh giới\" kết hợp với một số vị thuốc khác như đường phèn, mật ong.",
+      "total_tokens": 140,
+      "status": "success"
+    },
+    {
+      "id": 4698,
+      "question": "Chữa Kinh nguyệt ra trước định kỳ bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: ngó sen, trắc bách diệp. Nguyên liệu: Nước sôi, Ngó sen tươi, Trắc bách diệp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Kinh nguyệt ra trước định kỳ bằng bài thuốc \"Đông y trị liệu\", cần nguyên liệu như ích mẫu, ngưu giác, hoàng cầm, ô tặc cốt, địa cốt, hoàng liên, hoàng bá.",
+      "total_tokens": 149,
+      "status": "success"
+    },
+    {
+      "id": 4699,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: ngó sen, trắc bách diệp. Nguyên liệu: Nước sôi, Ngó sen tươi, Trắc bách diệp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết là \"Thổ huyết thang\" gồm các nguyên liệu như hoàng kỳ, đương quy, xuyên khung, đan sâm, ngưu giác, cốt toái bổ, địa long, hồng hoa, kê huyết đằng.",
+      "total_tokens": 146,
+      "status": "success"
+    },
+    {
+      "id": 4701,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: trắc bách diệp, gạo tẻ. Nguyên liệu: Nước, Gạo tẻ, Trắc bách diệp, Đường đỏ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Thổ huyết bằng bài thuốc \"Thổ huyết thang\" gồm các nguyên liệu như Hoàng liên, Hoàng bá, Hoàng kỳ, Đậu xanh, Cam thảo.",
+      "total_tokens": 129,
+      "status": "success"
+    },
+    {
+      "id": 4700,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, trắc bách diệp. Nguyên liệu: Nước sôi, Ngó sen tươi, Trắc bách diệp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết gồm có 12g đương quy, 12g nhân sâm, 12g bạch thược, 10g hoàng kỳ, 10g đại táo, 10g long nhãn, 6g cam thảo, 6g trần bì, cần sắc uống hàng ngày.",
+      "total_tokens": 162,
+      "status": "success"
+    },
+    {
+      "id": 4702,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: trắc bách diệp, gạo tẻ. Nguyên liệu: Nước, Gạo tẻ, Trắc bách diệp, Đường đỏ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết gồm có hoàng liên, hoàng bá, hoàng cầm, mỗi vị 12g, sắc nước uống trong ngày.",
+      "total_tokens": 124,
+      "status": "success"
+    },
+    {
+      "id": 4703,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: lá sen, đường phèn. Nguyên liệu: Nước, Đường phèn, Lá sen tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết gồm có 12g mỗi loại như Hoàng liên, Hoàng bá, Hoàng kỳ, Hoàng liên tử, kết hợp 8g mỗi loại như Đậu xanh, Đậu đen, Đậu đỏ.",
+      "total_tokens": 141,
+      "status": "success"
+    },
+    {
+      "id": 4704,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: lá sen, đường phèn. Nguyên liệu: Nước, Đường phèn, Lá sen tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết có thể sử dụng \"Đông trùng hạ thảo\" kết hợp với các nguyên liệu như hoàng kỳ, đại táo, và địa long để tăng cường sức khỏe và cầm máu.",
+      "total_tokens": 137,
+      "status": "success"
+    },
+    {
+      "id": 4705,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bánh bột nếp, ngó sen. Nguyên liệu: Nước, Đường trắng, Bột ngó sen, Bột gạo nếp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết gồm có 12g mỗi loại như hoàng liên, hoàng bá, hoàng cầm, hoàng kỳ, kết hợp 8g mỗi loại như nhân trần, bồ công anh, bài thuốc sắc uống hàng ngày.",
+      "total_tokens": 144,
+      "status": "success"
+    },
+    {
+      "id": 4706,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bánh bột nếp, ngó sen. Nguyên liệu: Nước, Đường trắng, Bột ngó sen, Bột gạo nếp",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết gồm có địa long, hoàng liên, hoàng bá, mỗi vị 12g; bạch thược, bạch linh, mỗi vị 16g; đại táo 10 quả, sắc nước uống trong ngày.",
+      "total_tokens": 146,
+      "status": "success"
+    },
+    {
+      "id": 4707,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, mật ong. Nguyên liệu: Mật ong, Ngó sen tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết là \"Thổ huyết thang\" gồm các nguyên liệu như Hoàng kỳ, Đậu xanh, Cam thảo, Đậu đen, Kỷ tử.",
+      "total_tokens": 129,
+      "status": "success"
+    },
+    {
+      "id": 4708,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, mật ong. Nguyên liệu: Mật ong, Ngó sen tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết bao gồm các nguyên liệu như cây cỏ xước, cây nhọ nồi, lá trắc bạch diệp, kết hợp với một số vị thuốc khác như gạo tẻ, đường phèn để tạo thành hỗn hợp chữa bệnh.",
+      "total_tokens": 151,
+      "status": "success"
+    },
+    {
+      "id": 4709,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: canh cải hoa vàng và rễ cỏ tranh. Nguyên liệu: Nước, Hoa cải vàng khô, Rễ cỏ tranh",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Thổ huyết bằng bài thuốc \"Thổ huyết thang\" gồm các nguyên liệu như đương quy, hồng hoa, đan sâm, xuyên khung, bạch thược, nhân sâm, bạch linh, và một số vị thuốc khác.",
+      "total_tokens": 146,
+      "status": "success"
+    },
+    {
+      "id": 4710,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: canh cải hoa vàng và rễ cỏ tranh. Nguyên liệu: Nước, Hoa cải vàng khô, Rễ cỏ tranh",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết là \"Hạ thảo thang\" gồm các nguyên liệu như hạ thảo, đương quy, hoàng kỳ, kỷ tử, đan sâm, bạch linh, mỗi vị 12g, cùng 6g cam thảo, 6g đại táo, đem sắc uống.",
+      "total_tokens": 157,
+      "status": "success"
+    },
+    {
+      "id": 4711,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: nước củ cải, đường phèn. Nguyên liệu: Đường phèn, Củ cải trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết là \"Thổ huyết thang\" gồm các nguyên liệu như đương quy, hoàng kỳ, bạch thược, xuyên khung, ngưu giác, địa long, kê huyết đằng.",
+      "total_tokens": 137,
+      "status": "success"
+    },
+    {
+      "id": 4712,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: nước củ cải, đường phèn. Nguyên liệu: Đường phèn, Củ cải trắng",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết dùng nguyên liệu như cây cỏ xước, rau má, diếp cá, mã đề, nhân trần, kinh giới, hoàng liên, hoàng bá.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4713,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: canh đậu phụ, thạch cao. Nguyên liệu: Thạch cao sống, Nước, Muối, Đậu phụ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết là \"Thổ huyết thang\" gồm các nguyên liệu như hoàng liên, hoàng bá, hoàng kỳ, đại hoàng, sinh địa, đương quy, xuyên khung, bạch thược, cam thảo.",
+      "total_tokens": 141,
+      "status": "success"
+    },
+    {
+      "id": 4714,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: canh đậu phụ, thạch cao. Nguyên liệu: Thạch cao sống, Nước, Muối, Đậu phụ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết có thể sử dụng \"Đại bổ khí huyết thang\" với nguyên liệu gồm hồng hoa, đan sâm, đương quy, xuyên khung, bạch thược, địa long, đại táo, cùng một số vị thuốc khác.",
+      "total_tokens": 149,
+      "status": "success"
+    },
+    {
+      "id": 4715,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bì lợn, táo tàu. Nguyên liệu: Nước, Táo, Đường, Bì lợn tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Thổ huyết bằng bài thuốc \"Thổ huyết thang\" với nguyên liệu gồm hoàng liên, hoàng bá, hoàng cầm, đại hoàng, bạch thược, mỗi vị 12g, cùng 20g cam thảo.",
+      "total_tokens": 142,
+      "status": "success"
+    },
+    {
+      "id": 4716,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bì lợn, táo tàu. Nguyên liệu: Nước, Táo, Đường, Bì lợn tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Xuất huyết là \"Đại kích sinh ký\", cần các nguyên liệu như đại kích, sinh ký, hoàng cầm, hoàng liên, hoàng bá.",
+      "total_tokens": 130,
+      "status": "success"
+    },
+    {
+      "id": 4718,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, táo tàu, cây tế thải. Nguyên liệu: Nước, Táo, Ngó sen tươi, Rau tế thải tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết là \"Đại kích sinh ký\" gồm các nguyên liệu như đại kích, sinh ký, hoàng liên, hoàng bá, hoàng cầm.",
+      "total_tokens": 129,
+      "status": "success"
+    },
+    {
+      "id": 4717,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, táo tàu, cây tế thải. Nguyên liệu: Nước, Táo, Ngó sen tươi, Rau tế thải tươi",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết gồm có 12g mỗi loại như hoàng liên, hoàng bá, hoàng cầm, hoàng kỳ, kết hợp với 8g mỗi loại như đại hoàng, bồ công anh, liên kiều, bạch hoa xà thiệt thảo và 4g cam thảo.",
+      "total_tokens": 158,
+      "status": "success"
+    },
+    {
+      "id": 4719,
+      "question": "Chữa Thổ huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ấu trùng ong, đường trắng. Nguyên liệu: Đường trắng, Ấu trùng ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết gồm có 12g mỗi vị thuốc như hoàng liên, hoàng bá, hoàng cầm, hoàng kỳ, bạch linh, bạch truật, bạch thược, bạch phục linh, kết hợp với 8g each của các vị thuốc như nhân trần, đại hoàng, địa du.",
+      "total_tokens": 163,
+      "status": "success"
+    },
+    {
+      "id": 4721,
+      "question": "Chữa Thổ huyết bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: bạch cập, bao trứng bọ ngựa. Nguyên liệu: Nước, Bạch cập, Bao trứng bọ ngựa",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Thổ huyết là \"Đại activating tỳ thang\" gồm các nguyên liệu như hoàng kỳ, đại táo, bạch truật, phục linh,甘草.",
+      "total_tokens": 132,
+      "status": "success"
+    },
+    {
+      "id": 4720,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ấu trùng ong, đường trắng. Nguyên liệu: Đường trắng, Ấu trùng ong",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Xuất huyết gồm có Địa cốt kết, Hoàng liên, Hoàng bá, each thảo, mỗi vị 12g; hoàng kỳ, bạch thược, mỗi vị 16g; cát cánh, ngưu hoàng, mỗi vị 8g, đem sắc uống.",
+      "total_tokens": 156,
+      "status": "success"
+    },
+    {
+      "id": 4722,
+      "question": "Chữa Xuất huyết bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: bạch cập, bao trứng bọ ngựa. Nguyên liệu: Nước, Bạch cập, Bao trứng bọ ngựa",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa xuất huyết có thể sử dụng \"Đông trùng hạ thảo\" kết hợp với các nguyên liệu như hạt sen, đại táo, và đường phèn để tạo thành một hỗn hợp giúp bổ khí, cầm máu và giảm viêm.",
+      "total_tokens": 145,
+      "status": "success"
+    },
+    {
+      "id": 4723,
+      "question": "Chữa Viêm mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: ngó sen, lá hẹ. Nguyên liệu: Nước ngó sen, Nước lá hẹ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa viêm mũi hiệu quả là kết hợp tinh dầu tràm trà, tinh dầu khuynh diệp với nước ấm để xông hơi, hoặc sử dụng bài thuốc từ cây kinh giới, cây tía tô, hoa cúc.",
+      "total_tokens": 146,
+      "status": "success"
+    },
+    {
+      "id": 4724,
+      "question": "Chữa Chảy máu mũi bằng bài thuốc gì và cần nguyên liệu nào?",
+      "reference_answer": "Bài thuốc: ngó sen, lá hẹ. Nguyên liệu: Nước ngó sen, Nước lá hẹ",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa chảy máu mũi là \"Hoa cúc, hoa hồng, hoa nhài\" với nguyên liệu gồm hoa cúc, hoa hồng, hoa nhài, mỗi vị 10g, đem hãm với nước sôi, uống khi còn ấm.",
+      "total_tokens": 150,
+      "status": "success"
+    },
+    {
+      "id": 4725,
+      "question": "Chữa Viêm mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cá nheo hấp xôi. Nguyên liệu: Gạo nếp, Cá nheo",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa Viêm mũi là kết hợp hoa cúc, kinh giới, lá tre, bạc hà, và cam thảo, đem sắc uống hoặc ngâm rượu để điều trị.",
+      "total_tokens": 133,
+      "status": "success"
+    },
+    {
+      "id": 4726,
+      "question": "Chữa Chảy máu mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cá nheo hấp xôi. Nguyên liệu: Gạo nếp, Cá nheo",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa chảy máu mũi là kết hợp lá trầu không, hoa hồng, hoa cúc, và mật ong, sau đó đem sắc uống hoặc ngâm rửa để giảm chảy máu mũi.",
+      "total_tokens": 136,
+      "status": "success"
+    },
+    {
+      "id": 4727,
+      "question": "Chữa Viêm mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: rễ cỏ tranh, nước mía. Nguyên liệu: Nước, Nước mía, Rễ cỏ tranh, Mía",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa viêm mũi có thể sử dụng kết hợp giữa cây giao, hoa cúc, và kinh giới, sau đó sắc lấy nước uống hoặc dùng dưới dạng trà để giảm triệu chứng.",
+      "total_tokens": 134,
+      "status": "success"
+    },
+    {
+      "id": 4728,
+      "question": "Chữa Chảy máu mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: rễ cỏ tranh, nước mía. Nguyên liệu: Nước, Nước mía, Rễ cỏ tranh, Mía",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Chữa Chảy máu mũi bằng bài thuốc \"Hoa cúc, hoa thảo quyết minh, lá dâu\" với nguyên liệu gồm hoa cúc, hoa thảo quyết minh, lá dâu, mỗi vị 10g, sắc uống hoặc ngâm rượu để sử dụng.",
+      "total_tokens": 153,
+      "status": "success"
+    },
+    {
+      "id": 4729,
+      "question": "Chữa Các chứng bệnh về hệ thống tiết niệu bằng bài thuốc gì và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: rễ cỏ tranh, nước mía. Nguyên liệu: Nước, Nước mía, Rễ cỏ tranh, Mía",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa các chứng bệnh về hệ thống tiết niệu là \"Đông y trị liệu\", cần nguyên liệu như cây cỏ xạ hương, râu ngô, cây mã đề,...",
+      "total_tokens": 142,
+      "status": "success"
+    },
+    {
+      "id": 4730,
+      "question": "Chữa Viêm mũi bằng bài thuốc nào và cần nguyên liệu gì?",
+      "reference_answer": "Bài thuốc: cá nheo hầm với đậu đen. Nguyên liệu: Cá nheo, Đậu đen",
+      "question_type": "2hop_disease_remedy_ingredients",
+      "generated_answer": "Bài thuốc chữa viêm mũi là sắc thuốc từ cây giao, hoa cúc, và cây kinh giới, hoặc dùng tinh dầu tràm, tinh dầu khuynh diệp để xông mũi.",
+      "total_tokens": 136,
+      "status": "success"
     }
   ],
-  "total_processed": 4650
+  "total_processed": 4730
 }
