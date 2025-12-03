@@ -1,12 +1,19 @@
 import json
 import os
-import numpy as np
+import sys
+import time
 import nltk
 from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
 from rouge import Rouge
 from nltk.translate.meteor_score import meteor_score
+from openai import OpenAI
+from dotenv import load_dotenv
+from tqdm import tqdm
+import re
 
-# Download required NLTK data
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from query_Llama_v2 import fpt_generate_cypher, run_query, KG_SCHEMA
+
 try:
     nltk.data.find('wordnet')
 except LookupError:
@@ -17,191 +24,365 @@ try:
 except LookupError:
     nltk.download('omw-1.4')
 
-class RetrievalEvaluator:
+load_dotenv()
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hopv2.json')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_llm_generation')
+
+BASE_URL = "https://mkp-api.fptcloud.com"
+API_KEY = os.getenv("FPT_API_KEY")
+MODEL_NAME = "Llama-3.3-70B-Instruct"
+
+client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
+
+
+class GraphRAG_Experiment3:
     def __init__(self):
-        """Initialize evaluator"""
         self.rouge = Rouge()
         self.smoothing = SmoothingFunction().method1
+        
+    def query_to_answer(self, query_results, question):
+        """Chuyển kết quả query thành câu trả lời bằng LLM"""
+        if not query_results:
+            return "", 0
+        
+        # Lấy tất cả values từ query results
+        items = []
+        for result in query_results:
+            if isinstance(result, dict):
+                for key, value in result.items():
+                    if value:
+                        if '|' in str(value):
+                            items.extend([v.strip() for v in str(value).split('|') if v.strip()])
+                        else:
+                            items.append(str(value).strip())
+            else:
+                if '|' in str(result):
+                    items.extend([v.strip() for v in str(result).split('|') if v.strip()])
+                else:
+                    items.append(str(result).strip())
+        
+        if not items:
+            return "", 0
+        
+        context = "\n".join(items[:20])
+        
+        # PROMPT MỚI - CỨNG HƠN VỚI CHAIN-OF-THOUGHT
+        prompt = f"""Bạn là hệ thống sao chép thông tin từ database. TUYỆT ĐỐI KHÔNG được tự ý rút gọn.
+
+BƯỚC 1: Đọc kỹ thông tin từ database
+BƯỚC 2: Xác định số lượng mục (1 mục hay nhiều mục?)
+BƯỚC 3: Trả lời:
+  - Nếu NHIỀU mục → Nối TẤT CẢ bằng dấu phẩy
+  - Nếu MỘT câu dài → SAO CHÉP TOÀN BỘ mọi từ, KHÔNG được bỏ bất kỳ phần nào
+
+LƯU Ý QUAN TRỌNG:
+- KHÔNG được tóm tắt
+- KHÔNG được rút gọn 
+- KHÔNG được bỏ phần cuối câu
+- Phải sao chép CHÍNH XÁC 100% số lượng từ
+
+---
+
+VÍ DỤ CỤ THỂ:
+
+DATABASE: "Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt."
+CÂU HỎI: "Huyết rồng có tính vị gì?"
+
+PHÂN TÍCH:
+- Số mục: 1 (một câu dài)
+- Độ dài: 23 từ
+- Quy tắc: Sao chép toàn bộ, không cắt
+
+TRẢ LỜI: Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt.
+
+❌ SAI: "Huyết rồng có vị đắng ngọt, tính ấm." (chỉ 9 từ -thiếu 14 từ!)
+
+---
+
+DATABASE:
+Lá - cortex
+Quả  
+Vỏ cây
+
+CÂU HỎI: "Phần nào của cây được dùng?"
+
+PHÂN TÍCH:
+- Số mục: 3 (nhiều mục)
+- Quy tắc: Nối tất cả bằng dấu phẩy
+
+TRẢ LỜI: Lá - cortex, Quả, Vỏ cây
+
+---
+
+BÂY GIỜ LÀ LẦN CỦA BẠN:
+
+DATABASE:
+{context}
+
+CÂU HỎI: {question}
+
+PHÂN TÍCH (suy nghĩ trong đầu):
+- Số mục: [1 hay nhiều?]
+- Độ dài: [đếm số từ nếu là 1 mục]
+- Quy tắc áp dụng: [sao chép toàn bộ / nối bằng phẩy]
+
+TRẢ LỜI:"""
+        
+        try:
+            response = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.0,
+                max_tokens=500,  # Tăng lên để chứa cả phân tích
+                top_p=1.0
+            )
+            raw_answer = response.choices[0].message.content.strip()
+            tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
+            
+            # Trích xuất phần TRẢ LỜI từ output (bỏ phần phân tích)
+            if "TRẢ LỜI:" in raw_answer:
+                answer = raw_answer.split("TRẢ LỜI:")[-1].strip()
+            else:
+                answer = raw_answer
+            
+            # Chỉ fix format cơ bản
+            if ';' in answer:
+                answer = answer.replace(';', ',')
+            
+            if answer and not re.search(r'[a-z]\.$', answer, re.IGNORECASE):
+                answer = answer.rstrip('.')
+                
+            return answer, tokens
+        except Exception as e:
+            return "", 0
     
-    def get_scores(self, retrieved, reference):
-        """
-        Calculate BLEU, ROUGE, METEOR scores
-        Tham khảo từ RAG_gpt.py
-        """
-        # Combine retrieved chunks into single text
-        if isinstance(retrieved, list) and len(retrieved) > 0 and isinstance(retrieved[0], dict):
-            hypothesis = ' '.join([c['content'] for c in retrieved])
-        else:
-            hypothesis = str(retrieved)
+    def calculate_metrics(self, hypothesis, reference):
+        """Tính BLEU, ROUGE, METEOR"""
+        hyp = str(hypothesis).lower().strip()
+        ref = str(reference).lower().strip()
         
-        # Combine reference into single text
-        if isinstance(reference, list):
-            reference_text = ' '.join(reference)
-        else:
-            reference_text = str(reference)
-        
-        # Handle empty strings
-        if not hypothesis.strip() or not reference_text.strip():
+        if not hyp or not ref:
             return 0.0, 0.0, 0.0
         
-        # Tokenize
-        hypothesis_tokens = hypothesis.split()
-        reference_tokens = reference_text.split()
+        hyp_tokens = hyp.split()
+        ref_tokens = ref.split()
         
-        # Calculate BLEU
         try:
-            bleu = sentence_bleu(
-                [reference_tokens], 
-                hypothesis_tokens, 
-                smoothing_function=self.smoothing
-            )
+            bleu = sentence_bleu([ref_tokens], hyp_tokens, smoothing_function=self.smoothing)
         except:
             bleu = 0.0
         
-        # Calculate ROUGE
         try:
-            rouge_score = self.rouge.get_scores(hypothesis, reference_text)[0]["rouge-l"]["f"]
+            rouge = self.rouge.get_scores(hyp, ref)[0]["rouge-l"]["f"]
         except:
-            rouge_score = 0.0
+            rouge = 0.0
         
-        # Calculate METEOR
         try:
-            meteor = meteor_score([reference_tokens], hypothesis_tokens)
+            meteor = meteor_score([ref_tokens], hyp_tokens)
         except:
             meteor = 0.0
         
-        return bleu, rouge_score, meteor
+        return bleu, rouge, meteor
     
-    def evaluate_single_query(self, item):
-        """Evaluate single query"""
-        question = item.get('question', '')
-        retrieved = item.get('retrieved_chunks', [])
-        reference = item.get('reference_answer', [])
+    def llm_fallback_answer(self, question):
+        """Fallback: Hỏi LLM trực tiếp khi không có kết quả từ database"""
         
-        # Calculate scores
-        bleu, rouge, meteor = self.get_scores(retrieved, reference)
+        prompt = f"""Bạn là chuyên gia Đông y Việt Nam. Hãy trả lời câu hỏi dựa trên kiến thức của bạn.
+
+QUY TẮC:
+1. Trả lời NGẮN GỌN, CHÍNH XÁC
+2. Nếu có nhiều đáp án → Liệt kê phân cách bằng dấu PHẨY
+3. GIỮ NGUYÊN thuật ngữ Latin (nếu có)
+4. KHÔNG thêm lời mở đầu, KHÔNG giải thích thêm
+5. Nếu KHÔNG BIẾT → Trả lời: "Không có thông tin"
+
+CÂU HỎI: {question}
+
+TRẢ LỜI (ngắn gọn):"""
+        
+        try:
+            response = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.3,
+                max_tokens=200
+            )
+            answer = response.choices[0].message.content.strip()
+            tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
+            
+            # Post-processing
+            if ';' in answer:
+                answer = answer.replace(';', ',')
+            if answer and not re.search(r'[a-z]\.$', answer, re.IGNORECASE):
+                answer = answer.rstrip('.')
+            
+            # Nếu LLM không biết → trả về empty
+            if any(x in answer.lower() for x in ['không có thông tin', 'không biết', 'xin lỗi']):
+                return "", tokens
+                
+            return answer, tokens
+        except:
+            return "", 0
+    
+    def process_query(self, item, idx):
+        """Xử lý 1 câu hỏi"""
+        question = item.get('question', '')
+        reference = item.get('answer', '')
+        
+        # Generate Cypher
+        try:
+            cypher = fpt_generate_cypher(question, KG_SCHEMA)
+            gen_tokens = 0
+        except:
+            cypher, gen_tokens = "", 0
+        
+        # Nếu cypher generation thất bại → Dùng LLM fallback
+        if not cypher:
+            answer, ans_tokens = self.llm_fallback_answer(question)
+            bleu, rouge, meteor = self.calculate_metrics(answer, reference)
+            
+            return {
+                'id': idx,
+                'question': question,
+                'cypher_query': cypher,
+                'query_results': [],
+                'generated_answer': answer,
+                'reference_answer': reference,
+                'BLEU': bleu,
+                'ROUGE': rouge,
+                'METEOR': meteor,
+                'cypher_tokens': 0,
+                'answer_tokens': ans_tokens,
+                'total_tokens': ans_tokens
+            }
+        
+        # Run query
+        try:
+            results = run_query(cypher)
+        except:
+            results = []
+        
+        # Nếu query trả về rỗng → Dùng LLM fallback
+        if not results:
+            answer, ans_tokens = self.llm_fallback_answer(question)
+            bleu, rouge, meteor = self.calculate_metrics(answer, reference)
+            
+            return {
+                'id': idx,
+                'question': question,
+                'cypher_query': cypher,
+                'query_results': [],
+                'generated_answer': answer,
+                'reference_answer': reference,
+                'BLEU': bleu,
+                'ROUGE': rouge,
+                'METEOR': meteor,
+                'cypher_tokens': gen_tokens,
+                'answer_tokens': ans_tokens,
+                'total_tokens': gen_tokens + ans_tokens
+            }
+        
+        # Luồng bình thường: Query có kết quả
+        answer, ans_tokens = self.query_to_answer(results, question)
+        bleu, rouge, meteor = self.calculate_metrics(answer, reference)
         
         return {
-            'id': item.get('id', -1),
+            'id': idx,
             'question': question,
+            'cypher_query': cypher,
+            'query_results': results[:10],
+            'generated_answer': answer,
+            'reference_answer': reference,
             'BLEU': bleu,
             'ROUGE': rouge,
             'METEOR': meteor,
-            'token_usage': item.get('token_usage', 0)
+            'cypher_tokens': gen_tokens,
+            'answer_tokens': ans_tokens,
+            'total_tokens': gen_tokens + ans_tokens
         }
     
-    def evaluate_dataset(self, data, output_dir="results/retrieval_eval"):
-        """Evaluate entire dataset"""
-        os.makedirs(output_dir, exist_ok=True)
+    def run(self, data, test_size=None):
+        """Chạy experiment"""
+        os.makedirs(OUTPUT_DIR, exist_ok=True)
         
-        # Initialize scores
+        if test_size:
+            data = data[:test_size]
+        
+        results = []
         scores = {"BLEU": [], "ROUGE": [], "METEOR": []}
-        log = []
         
-        print(f"\nEvaluating {len(data)} queries...")
-        print("="*80)
+        print(f"\n{'='*80}")
+        print(f"EXPERIMENT 3: GraphRAG + LLM Answer Generation")
+        print(f"Total: {len(data)} queries")
+        print(f"{'='*80}\n")
         
-        for idx, item in enumerate(data):
-            # Skip items without question
-            if 'question' not in item:
-                continue
+        # Progress bar với thông tin chi tiết
+        for idx, item in enumerate(tqdm(data, desc="Processing", unit="query")):
+            result = self.process_query(item, idx)
+            results.append(result)
             
-            # Evaluate
-            result = self.evaluate_single_query(item)
+            if result['generated_answer']:
+                scores["BLEU"].append(result['BLEU'])
+                scores["ROUGE"].append(result['ROUGE'])
+                scores["METEOR"].append(result['METEOR'])
             
-            # Store scores
-            scores["BLEU"].append(result['BLEU'])
-            scores["ROUGE"].append(result['ROUGE'])
-            scores["METEOR"].append(result['METEOR'])
-            log.append(result)
-            
-            # Print progress
-            if (idx + 1) % 10 == 0:
-                print(f"Processed {idx + 1} queries - Latest: BLEU={result['BLEU']:.4f}, ROUGE={result['ROUGE']:.4f}, METEOR={result['METEOR']:.4f}")
-        
-        print("="*80)
-        print(f"Successfully evaluated {len(log)} queries")
+            time.sleep(0.5)
         
         # Save results
-        self.save_results(scores, log, output_dir)
+        with open(f"{OUTPUT_DIR}/results.json", 'w', encoding='utf-8') as f:
+            json.dump(results, f, ensure_ascii=False, indent=2)
         
-        return scores, log
-    
-    def save_results(self, scores, log, output_dir):
-        """Save evaluation results"""
-        # Calculate mean scores
-        mean_scores = {
-            metric: sum(values) / len(values) if values else 0.0 
-            for metric, values in scores.items()
-        }
+        # Calculate summary
+        avg = {k: sum(v)/len(v) if v else 0 for k, v in scores.items()}
+        success = sum(1 for r in results if r['generated_answer'])
+        tokens = sum(r['total_tokens'] for r in results)
         
-        # Save mean scores to text file
-        results_txt = os.path.join(output_dir, "retrieval_results.txt")
-        with open(results_txt, 'w', encoding='utf-8') as f:
-            f.write("="*80 + "\n")
-            f.write("RETRIEVAL EVALUATION RESULTS\n")
-            f.write("="*80 + "\n\n")
-            for metric, score in mean_scores.items():
-                f.write(f"{metric}: {score:.4f}\n")
-            f.write(f"\nTotal Queries: {len(log)}\n")
-            f.write(f"Total Tokens: {sum([item['token_usage'] for item in log])}\n")
-            f.write(f"Avg Tokens/Query: {np.mean([item['token_usage'] for item in log]):.2f}\n")
-        
-        # Save detailed log to JSON
-        log_json = os.path.join(output_dir, "retrieval_log.json")
-        with open(log_json, 'w', encoding='utf-8') as f:
-            json.dump(log, f, ensure_ascii=False, indent=2)
-        
-        # Save summary
-        summary_json = os.path.join(output_dir, "retrieval_summary.json")
         summary = {
-            "mean_scores": mean_scores,
-            "total_queries": len(log),
-            "total_tokens": sum([item['token_usage'] for item in log]),
-            "avg_tokens": float(np.mean([item['token_usage'] for item in log]))
+            "total_queries": len(results),
+            "successful": success,
+            "failed": len(results) - success,
+            "metrics": {
+                "BLEU": round(avg['BLEU'], 4),
+                "ROUGE": round(avg['ROUGE'], 4),
+                "METEOR": round(avg['METEOR'], 4)
+            },
+            "total_tokens": tokens
         }
-        with open(summary_json, 'w', encoding='utf-8') as f:
-            json.dump(summary, f, ensure_ascii=False, indent=2)
         
-        print(f"\n✓ Results saved to {output_dir}/")
-        print(f"  - Text results: retrieval_results.txt")
-        print(f"  - Detailed log: retrieval_log.json")
-        print(f"  - Summary: retrieval_summary.json")
+        with open(f"{OUTPUT_DIR}/summary.json", 'w', encoding='utf-8') as f:
+            json.dump(summary, f, indent=2)
+        
+        # Print summary
+        print(f"\n{'='*80}")
+        print(f"SUMMARY")
+        print(f"{'='*80}")
+        print(f"Total Queries: {len(results)}")
+        print(f"Success: {success} | Failed: {len(results) - success}")
+        print(f"\nMetrics:")
+        print(f"  BLEU:   {avg['BLEU']:.4f}")
+        print(f"  ROUGE:  {avg['ROUGE']:.4f}")
+        print(f"  METEOR: {avg['METEOR']:.4f}")
+        print(f"\nTotal Tokens: {tokens:,}")
+        print(f"\nResults saved to: {OUTPUT_DIR}")
+        print(f"{'='*80}\n")
+        
+        return results
 
 
 def main():
-    # Load data
-    input_file = "output/ket_qua_thuc_nghiem_rankv1.json"
-    output_dir = "results/retrieval_eval"
+    if not os.path.exists(DATA_BENCHMARK):
+        print(f"❌ File not found: {DATA_BENCHMARK}")
+        return
     
-    print(f"Loading data from {input_file}...")
-    with open(input_file, "r", encoding="utf-8") as f:
+    with open(DATA_BENCHMARK, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
-    print(f"Loaded {len(data)} items")
+    print(f"✅ Loaded {len(data)} queries from {DATA_BENCHMARK}")
     
-    # Initialize evaluator
-    evaluator = RetrievalEvaluator()
-    
-    # Run evaluation
-    scores, log = evaluator.evaluate_dataset(data, output_dir)
-    
-    # Print summary
-    print("\n" + "="*80)
-    print("EVALUATION SUMMARY")
-    print("="*80)
-    mean_scores = {
-        metric: sum(values) / len(values) if values else 0.0 
-        for metric, values in scores.items()
-    }
-    
-    for metric, score in mean_scores.items():
-        print(f"{metric}: {score:.4f}")
-    
-    print(f"\nTotal Queries: {len(log)}")
-    print(f"Total Tokens: {sum([item['token_usage'] for item in log])}")
-    print(f"Avg Tokens/Query: {np.mean([item['token_usage'] for item in log]):.2f}")
-    print("="*80)
+    exp = GraphRAG_Experiment3()
+    exp.run(data)
 
 
 if __name__ == "__main__":

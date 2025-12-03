@@ -1,0 +1,16 @@
+{
+  "total_queries": 11934,
+  "successful": 11926,
+  "metrics": {
+    "BLEU": 0.7572,
+    "ROUGE": 0.8797,
+    "METEOR": 0.8775
+  },
+  "total_tokens": 7747419,
+  "retry_stats": {
+    "total_retried": 8,
+    "retry_success": 0,
+    "llm_fallback_used": 0,
+    "still_failed": 8
+  }
+}

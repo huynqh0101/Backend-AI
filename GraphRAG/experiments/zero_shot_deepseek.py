@@ -138,7 +138,7 @@ def main():
             prompt = f"""Bạn là chuyên gia y học cổ truyền. Trả lời NGẮN GỌN, ĐÚNG TRỌNG TÂM.
 
 Câu hỏi: {question}
-Trả lời (1-2 câu):"""
+Trả lời (1câu):"""
             
             start = time.time()
             answer, tokens = call_model(prompt)

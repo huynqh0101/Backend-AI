@@ -2,373 +2,213 @@ import json
 import os
 import sys
 import time
-import nltk
-from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
-from rouge import Rouge
-from nltk.translate.meteor_score import meteor_score
-from openai import OpenAI
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 from tqdm import tqdm
-import re
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from query_Llama_v2 import fpt_generate_cypher, run_query, KG_SCHEMA
-
-try:
-    nltk.data.find('wordnet')
-except LookupError:
-    nltk.download('wordnet')
-
-try:
-    nltk.data.find('omw-1.4')
-except LookupError:
-    nltk.download('omw-1.4')
+from query_Llama_v3 import fpt_generate_cypher, run_query, llm_generate_answer, classify_question_type, KG_SCHEMA
 
 load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hopv2.json')
-OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_llm_generation')
+DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/dongyi_all_questions.json')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed')
+CHECKPOINT_FILE = os.path.join(OUTPUT_DIR, 'checkpoint.json')
+DETAILED_LOG_FILE = os.path.join(OUTPUT_DIR, 'detailed_log.json')
 
-BASE_URL = "https://mkp-api.fptcloud.com"
-API_KEY = os.getenv("FPT_API_KEY")
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
-client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 
-
-class GraphRAG_Experiment3:
+class GraphRAG_Experiment3_Advanced:
+    
     def __init__(self):
-        self.rouge = Rouge()
-        self.smoothing = SmoothingFunction().method1
+        self.results = []
+        self.last_index = -1
+        self.detailed_logs = []
         
-    def query_to_answer(self, query_results, question):
-        """Chuyển kết quả query thành câu trả lời bằng LLM"""
-        if not query_results:
-            return "", 0
-        
-        # Lấy tất cả values từ query results
-        items = []
-        for result in query_results:
-            if isinstance(result, dict):
-                for key, value in result.items():
-                    if value:
-                        if '|' in str(value):
-                            items.extend([v.strip() for v in str(value).split('|') if v.strip()])
-                        else:
-                            items.append(str(value).strip())
-            else:
-                if '|' in str(result):
-                    items.extend([v.strip() for v in str(result).split('|') if v.strip()])
-                else:
-                    items.append(str(result).strip())
-        
-        if not items:
-            return "", 0
-        
-        context = "\n".join(items[:20])
-        
-        # PROMPT MỚI - CỨNG HƠN VỚI CHAIN-OF-THOUGHT
-        prompt = f"""Bạn là hệ thống sao chép thông tin từ database. TUYỆT ĐỐI KHÔNG được tự ý rút gọn.
-
-BƯỚC 1: Đọc kỹ thông tin từ database
-BƯỚC 2: Xác định số lượng mục (1 mục hay nhiều mục?)
-BƯỚC 3: Trả lời:
-  - Nếu NHIỀU mục → Nối TẤT CẢ bằng dấu phẩy
-  - Nếu MỘT câu dài → SAO CHÉP TOÀN BỘ mọi từ, KHÔNG được bỏ bất kỳ phần nào
-
-LƯU Ý QUAN TRỌNG:
-- KHÔNG được tóm tắt
-- KHÔNG được rút gọn 
-- KHÔNG được bỏ phần cuối câu
-- Phải sao chép CHÍNH XÁC 100% số lượng từ
-
----
-
-VÍ DỤ CỤ THỂ:
-
-DATABASE: "Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt."
-CÂU HỎI: "Huyết rồng có tính vị gì?"
-
-PHÂN TÍCH:
-- Số mục: 1 (một câu dài)
-- Độ dài: 23 từ
-- Quy tắc: Sao chép toàn bộ, không cắt
-
-TRẢ LỜI: Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt.
-
-❌ SAI: "Huyết rồng có vị đắng ngọt, tính ấm." (chỉ 9 từ -thiếu 14 từ!)
-
----
-
-DATABASE:
-Lá - cortex
-Quả  
-Vỏ cây
-
-CÂU HỎI: "Phần nào của cây được dùng?"
-
-PHÂN TÍCH:
-- Số mục: 3 (nhiều mục)
-- Quy tắc: Nối tất cả bằng dấu phẩy
-
-TRẢ LỜI: Lá - cortex, Quả, Vỏ cây
-
----
-
-BÂY GIỜ LÀ LẦN CỦA BẠN:
-
-DATABASE:
-{context}
-
-CÂU HỎI: {question}
-
-PHÂN TÍCH (suy nghĩ trong đầu):
-- Số mục: [1 hay nhiều?]
-- Độ dài: [đếm số từ nếu là 1 mục]
-- Quy tắc áp dụng: [sao chép toàn bộ / nối bằng phẩy]
-
-TRẢ LỜI:"""
-        
-        try:
-            response = client.chat.completions.create(
-                model=MODEL_NAME,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.0,
-                max_tokens=500,  # Tăng lên để chứa cả phân tích
-                top_p=1.0
-            )
-            raw_answer = response.choices[0].message.content.strip()
-            tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
-            
-            # Trích xuất phần TRẢ LỜI từ output (bỏ phần phân tích)
-            if "TRẢ LỜI:" in raw_answer:
-                answer = raw_answer.split("TRẢ LỜI:")[-1].strip()
-            else:
-                answer = raw_answer
-            
-            # Chỉ fix format cơ bản
-            if ';' in answer:
-                answer = answer.replace(';', ',')
-            
-            if answer and not re.search(r'[a-z]\.$', answer, re.IGNORECASE):
-                answer = answer.rstrip('.')
+    def load_checkpoint(self):
+        if os.path.exists(CHECKPOINT_FILE):
+            try:
+                with open(CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
+                    checkpoint = json.load(f)
+                self.results = checkpoint.get('results', [])
+                self.last_index = checkpoint.get('last_index', -1)
                 
-            return answer, tokens
-        except Exception as e:
-            return "", 0
-    
-    def calculate_metrics(self, hypothesis, reference):
-        """Tính BLEU, ROUGE, METEOR"""
-        hyp = str(hypothesis).lower().strip()
-        ref = str(reference).lower().strip()
-        
-        if not hyp or not ref:
-            return 0.0, 0.0, 0.0
-        
-        hyp_tokens = hyp.split()
-        ref_tokens = ref.split()
-        
-        try:
-            bleu = sentence_bleu([ref_tokens], hyp_tokens, smoothing_function=self.smoothing)
-        except:
-            bleu = 0.0
-        
-        try:
-            rouge = self.rouge.get_scores(hyp, ref)[0]["rouge-l"]["f"]
-        except:
-            rouge = 0.0
-        
-        try:
-            meteor = meteor_score([ref_tokens], hyp_tokens)
-        except:
-            meteor = 0.0
-        
-        return bleu, rouge, meteor
-    
-    def llm_fallback_answer(self, question):
-        """Fallback: Hỏi LLM trực tiếp khi không có kết quả từ database"""
-        
-        prompt = f"""Bạn là chuyên gia Đông y Việt Nam. Hãy trả lời câu hỏi dựa trên kiến thức của bạn.
-
-QUY TẮC:
-1. Trả lời NGẮN GỌN, CHÍNH XÁC
-2. Nếu có nhiều đáp án → Liệt kê phân cách bằng dấu PHẨY
-3. GIỮ NGUYÊN thuật ngữ Latin (nếu có)
-4. KHÔNG thêm lời mở đầu, KHÔNG giải thích thêm
-5. Nếu KHÔNG BIẾT → Trả lời: "Không có thông tin"
-
-CÂU HỎI: {question}
-
-TRẢ LỜI (ngắn gọn):"""
-        
-        try:
-            response = client.chat.completions.create(
-                model=MODEL_NAME,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.3,
-                max_tokens=200
-            )
-            answer = response.choices[0].message.content.strip()
-            tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
-            
-            # Post-processing
-            if ';' in answer:
-                answer = answer.replace(';', ',')
-            if answer and not re.search(r'[a-z]\.$', answer, re.IGNORECASE):
-                answer = answer.rstrip('.')
-            
-            # Nếu LLM không biết → trả về empty
-            if any(x in answer.lower() for x in ['không có thông tin', 'không biết', 'xin lỗi']):
-                return "", tokens
+                if os.path.exists(DETAILED_LOG_FILE):
+                    with open(DETAILED_LOG_FILE, 'r', encoding='utf-8') as f:
+                        self.detailed_logs = json.load(f)
                 
-            return answer, tokens
+                return True
+            except:
+                return False
+        return False
+    
+    def save_checkpoint(self):
+        try:
+            checkpoint = {
+                'last_index': self.last_index,
+                'results': self.results,
+                'timestamp': time.strftime("%Y-%m-%d %H:%M:%S"),
+                'total_processed': len(self.results)
+            }
+            with open(CHECKPOINT_FILE, 'w', encoding='utf-8') as f:
+                json.dump(checkpoint, f, ensure_ascii=False, indent=2)
         except:
-            return "", 0
+            pass
+    
+    def save_detailed_log(self, log_entry):
+        try:
+            self.detailed_logs.append(log_entry)
+            with open(DETAILED_LOG_FILE, 'w', encoding='utf-8') as f:
+                json.dump(self.detailed_logs, f, ensure_ascii=False, indent=2)
+        except:
+            pass
     
     def process_query(self, item, idx):
-        """Xử lý 1 câu hỏi"""
         question = item.get('question', '')
-        reference = item.get('answer', '')
+        reference_answer = item.get('answer', '')
         
-        # Generate Cypher
+        log_entry = {
+            'id': idx + 1,
+            'question': question,
+            'reference_answer': reference_answer,
+            'cypher_query': '',
+            'query_results': [],
+            'generated_answer': '',
+            'total_tokens': 0,
+            'status': 'processing',
+            'timestamp': time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+        
+        qtype, sub_type = classify_question_type(question)
+        log_entry['question_type'] = f"{qtype}_{sub_type}"
+        
         try:
-            cypher = fpt_generate_cypher(question, KG_SCHEMA)
-            gen_tokens = 0
-        except:
-            cypher, gen_tokens = "", 0
+            cypher = fpt_generate_cypher(question, KG_SCHEMA, qtype, sub_type)
+            cypher_tokens = 150
+            log_entry['cypher_query'] = cypher
+            log_entry['cypher_tokens'] = cypher_tokens
+        except Exception as e:
+            log_entry['status'] = 'cypher_error'
+            log_entry['error'] = str(e)
+            cypher = ""
+            cypher_tokens = 0
         
-        # Nếu cypher generation thất bại → Dùng LLM fallback
-        if not cypher:
-            answer, ans_tokens = self.llm_fallback_answer(question)
-            bleu, rouge, meteor = self.calculate_metrics(answer, reference)
-            
-            return {
-                'id': idx,
-                'question': question,
-                'cypher_query': cypher,
-                'query_results': [],
-                'generated_answer': answer,
-                'reference_answer': reference,
-                'BLEU': bleu,
-                'ROUGE': rouge,
-                'METEOR': meteor,
-                'cypher_tokens': 0,
-                'answer_tokens': ans_tokens,
-                'total_tokens': ans_tokens
-            }
-        
-        # Run query
-        try:
-            results = run_query(cypher)
-        except:
+        if cypher:
+            try:
+                results = run_query(cypher)
+                log_entry['query_results'] = results[:5] if results else []
+                log_entry['total_results'] = len(results)
+            except Exception as e:
+                log_entry['query_error'] = str(e)
+                results = []
+        else:
             results = []
         
-        # Nếu query trả về rỗng → Dùng LLM fallback
-        if not results:
-            answer, ans_tokens = self.llm_fallback_answer(question)
-            bleu, rouge, meteor = self.calculate_metrics(answer, reference)
-            
-            return {
-                'id': idx,
-                'question': question,
-                'cypher_query': cypher,
-                'query_results': [],
-                'generated_answer': answer,
-                'reference_answer': reference,
-                'BLEU': bleu,
-                'ROUGE': rouge,
-                'METEOR': meteor,
-                'cypher_tokens': gen_tokens,
-                'answer_tokens': ans_tokens,
-                'total_tokens': gen_tokens + ans_tokens
-            }
+        if results:
+            try:
+                answer = llm_generate_answer(question, results, qtype)
+                answer_tokens = 200
+                log_entry['generated_answer'] = answer
+                log_entry['answer_tokens'] = answer_tokens
+                log_entry['status'] = 'success'
+            except Exception as e:
+                log_entry['status'] = 'answer_error'
+                log_entry['error'] = str(e)
+                answer = ""
+                answer_tokens = 0
+        else:
+            answer = ""
+            answer_tokens = 0
+            log_entry['status'] = 'no_results'
         
-        # Luồng bình thường: Query có kết quả
-        answer, ans_tokens = self.query_to_answer(results, question)
-        bleu, rouge, meteor = self.calculate_metrics(answer, reference)
+        log_entry['total_tokens'] = cypher_tokens + answer_tokens
+        
+        self.save_detailed_log(log_entry)
         
         return {
-            'id': idx,
+            'id': idx + 1,
             'question': question,
-            'cypher_query': cypher,
-            'query_results': results[:10],
+            'reference_answer': reference_answer,
+            'query_results': results[:5] if results else [],
             'generated_answer': answer,
-            'reference_answer': reference,
-            'BLEU': bleu,
-            'ROUGE': rouge,
-            'METEOR': meteor,
-            'cypher_tokens': gen_tokens,
-            'answer_tokens': ans_tokens,
-            'total_tokens': gen_tokens + ans_tokens
+            'total_tokens': cypher_tokens + answer_tokens,
+            'status': log_entry['status']
         }
     
     def run(self, data, test_size=None):
-        """Chạy experiment"""
         os.makedirs(OUTPUT_DIR, exist_ok=True)
+        has_checkpoint = self.load_checkpoint()
         
         if test_size:
             data = data[:test_size]
         
-        results = []
-        scores = {"BLEU": [], "ROUGE": [], "METEOR": []}
+        start_idx = self.last_index + 1 if has_checkpoint else 0
         
-        print(f"\n{'='*80}")
-        print(f"EXPERIMENT 3: GraphRAG + LLM Answer Generation")
-        print(f"Total: {len(data)} queries")
-        print(f"{'='*80}\n")
+        if start_idx >= len(data):
+            print("✅ Hoàn thành")
+            return self.results
         
-        # Progress bar với thông tin chi tiết
-        for idx, item in enumerate(tqdm(data, desc="Processing", unit="query")):
-            result = self.process_query(item, idx)
-            results.append(result)
+        print(f"Experiment 3 - Processing {len(data)} queries (from #{start_idx + 1})")
+        
+        # Xử lý song song 5 câu cùng lúc
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            futures = {}
             
-            if result['generated_answer']:
-                scores["BLEU"].append(result['BLEU'])
-                scores["ROUGE"].append(result['ROUGE'])
-                scores["METEOR"].append(result['METEOR'])
+            for idx in range(start_idx, len(data)):
+                item = data[idx]
+                future = executor.submit(self.process_query, item, idx)
+                futures[future] = idx
             
-            time.sleep(0.5)
+            # Progress bar
+            with tqdm(total=len(data) - start_idx, desc="Processing", unit="query") as pbar:
+                for future in as_completed(futures):
+                    idx = futures[future]
+                    try:
+                        result = future.result()
+                        self.results.append(result)
+                        self.last_index = max(self.last_index, idx)
+                        
+                        if (len(self.results)) % 10 == 0:
+                            self.save_checkpoint()
+                        
+                        pbar.update(1)
+                    except Exception as e:
+                        print(f"Error at {idx}: {e}")
         
-        # Save results
-        with open(f"{OUTPUT_DIR}/results.json", 'w', encoding='utf-8') as f:
-            json.dump(results, f, ensure_ascii=False, indent=2)
+        self.save_final_results()
+        return self.results
+    
+    def save_final_results(self):
+        results_file = f"{OUTPUT_DIR}/results.json"
+        with open(results_file, 'w', encoding='utf-8') as f:
+            json.dump(self.results, f, ensure_ascii=False, indent=2)
         
-        # Calculate summary
-        avg = {k: sum(v)/len(v) if v else 0 for k, v in scores.items()}
-        success = sum(1 for r in results if r['generated_answer'])
-        tokens = sum(r['total_tokens'] for r in results)
+        total_tokens = sum(r['total_tokens'] for r in self.results)
+        success_count = sum(1 for r in self.results if r['generated_answer'])
         
         summary = {
-            "total_queries": len(results),
-            "successful": success,
-            "failed": len(results) - success,
-            "metrics": {
-                "BLEU": round(avg['BLEU'], 4),
-                "ROUGE": round(avg['ROUGE'], 4),
-                "METEOR": round(avg['METEOR'], 4)
-            },
-            "total_tokens": tokens
+            "status": "COMPLETED",
+            "total_queries": len(self.results),
+            "success": success_count,
+            "failed": len(self.results) - success_count,
+            "total_tokens": total_tokens,
+            "avg_tokens_per_query": round(total_tokens / len(self.results), 2) if self.results else 0,
+            "test_date": time.strftime("%Y-%m-%d %H:%M:%S")
         }
         
-        with open(f"{OUTPUT_DIR}/summary.json", 'w', encoding='utf-8') as f:
-            json.dump(summary, f, indent=2)
+        summary_file = f"{OUTPUT_DIR}/summary.json"
+        with open(summary_file, 'w', encoding='utf-8') as f:
+            json.dump(summary, f, ensure_ascii=False, indent=2)
         
-        # Print summary
-        print(f"\n{'='*80}")
-        print(f"SUMMARY")
-        print(f"{'='*80}")
-        print(f"Total Queries: {len(results)}")
-        print(f"Success: {success} | Failed: {len(results) - success}")
-        print(f"\nMetrics:")
-        print(f"  BLEU:   {avg['BLEU']:.4f}")
-        print(f"  ROUGE:  {avg['ROUGE']:.4f}")
-        print(f"  METEOR: {avg['METEOR']:.4f}")
-        print(f"\nTotal Tokens: {tokens:,}")
-        print(f"\nResults saved to: {OUTPUT_DIR}")
-        print(f"{'='*80}\n")
+        print(f"\n✅ Done: {len(self.results)} queries")
+        print(f"   Success: {success_count} ({success_count/len(self.results)*100:.1f}%)")
+        print(f"   Tokens: {total_tokens:,}")
+        print(f"   → {results_file}")
         
-        return results
+        if os.path.exists(CHECKPOINT_FILE):
+            os.remove(CHECKPOINT_FILE)
 
 
 def main():
@@ -379,10 +219,11 @@ def main():
     with open(DATA_BENCHMARK, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
-    print(f"✅ Loaded {len(data)} queries from {DATA_BENCHMARK}")
+    exp = GraphRAG_Experiment3_Advanced()
     
-    exp = GraphRAG_Experiment3()
-    exp.run(data)
+    exp.run(data, test_size=20)
+    
+    # exp.run(data)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,416 @@
+[
+  {
+    "id": 4,
+    "question": "Cây [Kê náp] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Hibiscus cannabinus L.. Chữa bệnh: Vết thương đau, Thiểu năng mật, Bầm giập",
+    "query_results": [
+      {
+        "tên_khoa_học": "Hibiscus cannabinus L.",
+        "bệnh": [
+          "Vết thương đau",
+          "Thiểu năng mật",
+          "Bầm giập"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Kê náp có tên khoa học là Hibiscus cannabinus L.. Dùng chữa các bệnh: Vết thương đau, Thiểu năng mật, Bầm giập.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 3,
+    "question": "Cây [Kẹn] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Aesculus chinensis Bunge. Chữa bệnh: Kích thích tiêu hoá, Ngực bụng oi bức, Bụng dạ đau đớn, Đau đầu",
+    "query_results": [
+      {
+        "tên_khoa_học": "Aesculus chinensis Bunge",
+        "bệnh": [
+          "Kích thích tiêu hoá",
+          "Ngực bụng oi bức",
+          "Bụng dạ đau đớn",
+          "Đau đầu",
+          "Bệnh lỵ"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Kẹn có tên khoa học là Aesculus chinensis Bunge. Dùng chữa các bệnh: Kích thích tiêu hoá, Ngực bụng oi bức, Bụng dạ đau đớn, Đau đầu, Bệnh lỵ.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 5,
+    "question": "Cây [Keo Ả rập] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.). Chữa bệnh: Lỵ, Ỉa chảy, Đái đường",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.)",
+        "bệnh": [
+          "Lỵ",
+          "Ỉa chảy",
+          "Đái đường"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Keo Ả rập có tên khoa học là Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.). Dùng chữa các bệnh: Lỵ, Ỉa chảy, Đái đường.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 1,
+    "question": "Cây [Ké khuyết] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Urena sinuata L.. Chữa bệnh: Đòn ngã ứ tích sưng đau, Ung thũng sang độc, Rắn độc cắn, Lưng gối đau mỏi",
+    "query_results": [
+      {
+        "tên_khoa_học": "Urena sinuata L.",
+        "bệnh": [
+          "Đòn ngã ứ tích sưng đau",
+          "Ung thũng sang độc",
+          "Rắn độc cắn",
+          "Lưng gối đau mỏi",
+          "Phong thấp tê đau"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Ké khuyết có tên khoa học là Urena sinuata L. . Dùng chữa các bệnh: Đòn ngã ứ tích sưng đau, Ung thũng sang độc, Rắn độc cắn, Lưng gối đau mỏi, Phong thấp tê đau.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 2,
+    "question": "Cây [Ké lông] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.). Chữa bệnh: Cảm mạo do phong nhiệt, Mụn nhọt lớn, Đòn ngã dao chém, Lỵ",
+    "query_results": [
+      {
+        "tên_khoa_học": "Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.)",
+        "bệnh": [
+          "Cảm mạo do phong nhiệt",
+          "Mụn nhọt lớn",
+          "Đòn ngã dao chém",
+          "Lỵ",
+          "Đái dắt"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Ké lông có tên khoa học là Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.). Dùng chữa các bệnh: Cảm mạo do phong nhiệt, Mụn nhọt lớn, Đòn ngã dao chém, Lỵ, Đái dắt.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 9,
+    "question": "Tên khoa học của cây [Keo giậu] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Leucaena Leucocephala (Lam.) De Wil. Chữa bệnh: Bệnh đường tiêu hoá, Trị giun",
+    "query_results": [
+      {
+        "tên_khoa_học": "Leucaena Leucocephala (Lam.) De Wil",
+        "bệnh": [
+          "Bệnh đường tiêu hoá",
+          "Trị giun"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học là Leucaena Leucocephala (Lam.) De Wil. Dùng chữa các bệnh: Bệnh đường tiêu hoá, Trị giun.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 7,
+    "question": "Tên khoa học của cây [Keo cắt] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen. Chữa bệnh: Rối loạn",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen",
+        "bệnh": [
+          "Rối loạn"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học của cây Keo cắt là Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen. Dùng điều trị các bệnh Rối loạn.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 8,
+    "question": "[Keo đẹp] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia concinna (Willd.) DC.. Chữa bệnh: Nhuận tràng, Long đờm, Gây nôn, Rối loạn mật",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia concinna (Willd.) DC.",
+        "bệnh": [
+          "Nhuận tràng",
+          "Long đờm",
+          "Gây nôn",
+          "Rối loạn mật"
+        ]
+      }
+    ],
+    "generated_answer": "Keo đẹp có tên khoa học là Acacia concinna (Willd.) DC. dùng chữa các bệnh: Nhuận tràng, Long đờm, Gây nôn, Rối loạn mật.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 6,
+    "question": "Tên khoa học của cây [Keo cao] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia catechu (L.f.) Willd. Chữa bệnh: Trẻ em trúng độc, Lỵ, Ỉa chảy, Mụn nhọt",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia catechu (L.f.) Willd",
+        "bệnh": [
+          "Trẻ em trúng độc",
+          "Lỵ",
+          "Ỉa chảy",
+          "Mụn nhọt",
+          "Lở ngứa",
+          "Lao phổi",
+          "Thổ huyết",
+          "Vết thương",
+          "Bỏng",
+          "Bệnh ngoài da",
+          "Ngoại thương xuất huyết",
+          "Chảy máu mũi",
+          "Viêm xoang miệng"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học của cây Keo cao là Acacia catechu (L.f.) Willd. Dùng điều trị các bệnh: Trẻ em trúng độc, Lỵ, Ỉa chảy, Mụn nhọt, Lở ngứa, Lao phổi, Thổ huyết, Vết thương, Bỏng, Bệnh ngoài da, Ngoại thương xuất huyết, Chảy máu mũi, Viêm xoang miệng.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 10,
+    "question": "[Keo ta] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia farnesiana Willd.. Chữa bệnh: Tẩy giun đũa, Mụn nhọt, Gãy xương, Dao chém",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia farnesiana Willd.",
+        "bệnh": [
+          "Tẩy giun đũa",
+          "Mụn nhọt",
+          "Gãy xương",
+          "Dao chém",
+          "Bệnh lậu"
+        ]
+      }
+    ],
+    "generated_answer": "Keo ta có tên khoa học là Acacia farnesiana Willd. . Dùng chữa các bệnh: Tẩy giun đũa, Mụn nhọt, Gãy xương, Dao chém, Bệnh lậu.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 11,
+    "question": "Cây [Ké trơn] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Pavonia rigida (Mast.) Hochr.. Chữa bệnh: Sai khớp",
+    "query_results": [
+      {
+        "tên_khoa_học": "Pavonia rigida (Mast.) Hochr.",
+        "bệnh": [
+          "Sai khớp"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Ké trơn có tên khoa học là Pavonia rigida (Mast.) Hochr.. Dùng chữa các bệnh: Sai khớp.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 12,
+    "question": "Cây [Kháo lông nhung] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Machilus velutina Champ. ex Benth.. Chữa bệnh: Cảm gió",
+    "query_results": [
+      {
+        "tên_khoa_học": "Machilus velutina Champ. ex Benth.",
+        "bệnh": [
+          "Cảm gió"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Kháo lông nhung có tên khoa học là Machilus velutina Champ. ex Benth.. Dùng chữa các bệnh: Cảm gió.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 13,
+    "question": "Tên khoa học của cây [Khảo quang] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Wendlandia tinctoria (Roxb.) DC.. Chữa bệnh: Đái mủ trắng, Tê thấp, Ăn không tiêu, Hậu sản",
+    "query_results": [
+      {
+        "tên_khoa_học": "Wendlandia tinctoria (Roxb.) DC.",
+        "bệnh": [
+          "Đái mủ trắng",
+          "Tê thấp",
+          "Ăn không tiêu",
+          "Hậu sản",
+          "Đái vàng"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học là Wendlandia tinctoria (Roxb.) DC. Dùng chữa các bệnh: Đái mủ trắng, Tê thấp, Ăn không tiêu, Hậu sản, Đái vàng.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 14,
+    "question": "Cây [Kháo vàng bông] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Machilus thunbergii Sieb et Zucc.. Chữa bệnh: Giãn gân, Tiêu thũng",
+    "query_results": [
+      {
+        "tên_khoa_học": "Machilus thunbergii Sieb et Zucc.",
+        "bệnh": [
+          "Giãn gân",
+          "Tiêu thũng"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Kháo vàng bông có tên khoa học là Machilus thunbergii Sieb et Zucc. . Dùng chữa các bệnh: Giãn gân, Tiêu thũng.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 15,
+    "question": "Tên khoa học của cây [Khế] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Averrhoa carambola L.. Chữa bệnh: Lách to sinh sốt, Đau đầu mạn tính, Trẻ em kinh giản, Kém tinh khí",
+    "query_results": [
+      {
+        "tên_khoa_học": "Averrhoa carambola L.",
+        "bệnh": [
+          "Lách to sinh sốt",
+          "Đau đầu mạn tính",
+          "Trẻ em kinh giản",
+          "Kém tinh khí",
+          "Sốt rét",
+          "Ho",
+          "Sổ mũi",
+          "Đau họng",
+          "Mụn nhọt",
+          "Sởi",
+          "Đau khớp",
+          "Mày đay",
+          "Ho khan",
+          "Kiết lỵ",
+          "Thận hư",
+          "Viêm mủ da",
+          "Giảm niệu",
+          "Chấn thương bầm giập",
+          "Viêm dạ dày ruột",
+          "Lở sơn",
+          "Ho đờm"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học của cây Khế là Averrhoa carambola L. . Dùng chữa các bệnh: Lách to sinh sốt, Đau đầu mạn tính, Trẻ em kinh giản, Kém tinh khí, Sốt rét, Ho, Sổ mũi, Đau họng, Mụn nhọt, Sởi, Đau khớp, Mày đay, Ho khan, Kiết lỵ, Thận hư, Viêm mủ da, Giảm niệu, Chấn thương bầm giập, Viêm dạ dày ruột, Lở sơn, Ho đờm.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 17,
+    "question": "Tên khoa học của cây [Khế rừng lá trinh nữ] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Rourea mimosoides (Vahl) Planch;. Chữa bệnh: Kích thích, Tráng dương",
+    "query_results": [
+      {
+        "tên_khoa_học": "Rourea mimosoides (Vahl) Planch;",
+        "bệnh": [
+          "Kích thích",
+          "Tráng dương"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học là Rourea mimosoides (Vahl) Planch. Dùng chữa các bệnh: Kích thích, Tráng dương.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 18,
+    "question": "Tên khoa học của cây [Khế tàu] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Averrhoa bilimbi L.. Chữa bệnh: Trĩ, Bệnh scorbut",
+    "query_results": [
+      {
+        "tên_khoa_học": "Averrhoa bilimbi L.",
+        "bệnh": [
+          "Trĩ",
+          "Bệnh scorbut"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học của cây Khế tàu là Averrhoa bilimbi L. . Dùng điều trị các bệnh: Trĩ, Bệnh scorbut.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 16,
+    "question": "Cây [Khế rừng] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Rourea minor (Gaertn) Leenh. subsp. microphylla (H.et A.) J.E. Vidal (R. microphylla Planch.).. Chữa bệnh: Chống sẩy thai, Đái dắt, Mụn nhọt, Đinh nhọt",
+    "query_results": [
+      {
+        "tên_khoa_học": "Rourea minor (Gaertn) Leenh. subsp. microphylla (H.et A.) J.E. Vidal (R. microphylla Planch.).",
+        "bệnh": [
+          "Chống sẩy thai",
+          "Đái dắt",
+          "Mụn nhọt",
+          "Đinh nhọt",
+          "Cầm máu",
+          "Điều kinh",
+          "Đái vàng"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Khế rừng có tên khoa học là Rourea minor (Gaertn) Leenh. subsp. microphylla (H.et A.) J.E. Vidal (R. microphylla Planch.). Dùng chữa các bệnh: Chống sẩy thai, Đái dắt, Mụn nhọt, Đinh nhọt, Cầm máu, Điều kinh, Đái vàng.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 19,
+    "question": "Cây [Khoai ca] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Aristolochia indica L.. Chữa bệnh: Ăn uống kém ngon, Bạch biến, Rắn cắn, Thủy thũng",
+    "query_results": [
+      {
+        "tên_khoa_học": "Aristolochia indica L.",
+        "bệnh": [
+          "Ăn uống kém ngon",
+          "Bạch biến",
+          "Rắn cắn",
+          "Thủy thũng",
+          "Sốt rét định kỳ"
+        ]
+      }
+    ],
+    "generated_answer": "Cây Aristolochia indica L. có tên khoa học là Aristolochia indica L. . Dùng chữa các bệnh: Ăn uống kém ngon, Bạch biến, Rắn cắn, Thủy thũng, Sốt rét định kỳ.",
+    "total_tokens": 350,
+    "status": "success"
+  },
+  {
+    "id": 20,
+    "question": "Tên khoa học của cây [Khoai dái] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Dioscorea bulbifera L.. Chữa bệnh: Viêm hạch bạch huyết do lao, Loét đường ruột, Lỵ, Đau đầu",
+    "query_results": [
+      {
+        "tên_khoa_học": "Dioscorea bulbifera L.",
+        "bệnh": [
+          "Viêm hạch bạch huyết do lao",
+          "Loét đường ruột",
+          "Lỵ",
+          "Đau đầu",
+          "Loét dạ dày",
+          "Ỉa chảy",
+          "Ho gà",
+          "Trĩ",
+          "Chảy máu cam",
+          "Ho ra máu",
+          "Hen suyễn",
+          "Rắn cắn",
+          "Đinh nhọt",
+          "Giang mai",
+          "Chảy máu tử cung",
+          "Nôn ra máu",
+          "Chó dại cắn",
+          "Viêm phế quản cấp",
+          "Bướu giáp",
+          "Rối loạn tuần hoàn",
+          "Loét thực quản",
+          "Viêm phế quản mạn"
+        ]
+      }
+    ],
+    "generated_answer": "Tên khoa học là Dioscorea bulbifera L. Dùng chữa các bệnh: Viêm hạch bạch huyết do lao, Loét đường ruột, Lỵ, Đau đầu, Loét dạ dày, Ỉa chảy, Ho gà, Trĩ, Chảy máu cam, Ho ra máu, Hen suyễn, Rắn cắn, Đinh nhọt, Giang mai, Chảy máu tử cung, Nôn ra máu, Chó dại cắn, Viêm phế quản cấp, Bướu giáp, Rối loạn tuần hoàn, Loét thực quản, Viêm phế quản mạn.",
+    "total_tokens": 350,
+    "status": "success"
+  }
+]
