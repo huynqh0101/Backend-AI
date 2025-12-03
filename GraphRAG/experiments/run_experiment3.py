@@ -7,7 +7,14 @@ from dotenv import load_dotenv
 from tqdm import tqdm
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from query_Llama_v3 import fpt_generate_cypher, run_query, llm_generate_answer, classify_question_type, KG_SCHEMA
+from query_Llama_v3 import (
+    fpt_generate_cypher, 
+    run_query, 
+    llm_generate_answer, 
+    fallback_llm_answer,
+    classify_question_type, 
+    KG_SCHEMA
+)
 
 load_dotenv()
 
@@ -77,51 +84,59 @@ class GraphRAG_Experiment3_Advanced:
             'query_results': [],
             'generated_answer': '',
             'total_tokens': 0,
-            'status': 'processing',
-            'timestamp': time.strftime("%Y-%m-%d %H:%M:%S")
+            'status': 'processing'
         }
         
         qtype, sub_type = classify_question_type(question)
         log_entry['question_type'] = f"{qtype}_{sub_type}"
         
+        # === BƯỚC 1: Sinh Cypher ===
         try:
             cypher = fpt_generate_cypher(question, KG_SCHEMA, qtype, sub_type)
             cypher_tokens = 150
             log_entry['cypher_query'] = cypher
             log_entry['cypher_tokens'] = cypher_tokens
-        except Exception as e:
-            log_entry['status'] = 'cypher_error'
-            log_entry['error'] = str(e)
-            cypher = ""
+        except Exception:
+            cypher = None
             cypher_tokens = 0
         
+        # === BƯỚC 2: Thực thi query ===
         if cypher:
-            try:
-                results = run_query(cypher)
-                log_entry['query_results'] = results[:5] if results else []
+            results = run_query(cypher)
+            if results:
+                log_entry['query_results'] = results[:5]
                 log_entry['total_results'] = len(results)
-            except Exception as e:
-                log_entry['query_error'] = str(e)
-                results = []
         else:
-            results = []
+            results = None
+        
+        # === BƯỚC 3: Sinh câu trả lời ===
+        answer = None
+        answer_tokens = 0
         
         if results:
-            try:
-                answer = llm_generate_answer(question, results, qtype)
+            # Thử trả lời từ KG
+            answer = llm_generate_answer(question, results, qtype)
+            
+            if answer:
+                # Thành công từ KG
                 answer_tokens = 200
                 log_entry['generated_answer'] = answer
                 log_entry['answer_tokens'] = answer_tokens
                 log_entry['status'] = 'success'
-            except Exception as e:
-                log_entry['status'] = 'answer_error'
-                log_entry['error'] = str(e)
-                answer = ""
-                answer_tokens = 0
+            else:
+                # LLM sinh answer thất bại → Fallback
+                answer = fallback_llm_answer(question)
+                answer_tokens = 150
+                log_entry['generated_answer'] = answer
+                log_entry['answer_tokens'] = answer_tokens
+                log_entry['status'] = 'fallback'
         else:
-            answer = ""
-            answer_tokens = 0
-            log_entry['status'] = 'no_results'
+            # Không có kết quả từ KG → Fallback
+            answer = fallback_llm_answer(question)
+            answer_tokens = 150
+            log_entry['generated_answer'] = answer
+            log_entry['answer_tokens'] = answer_tokens
+            log_entry['status'] = 'fallback'
         
         log_entry['total_tokens'] = cypher_tokens + answer_tokens
         
@@ -186,13 +201,16 @@ class GraphRAG_Experiment3_Advanced:
             json.dump(self.results, f, ensure_ascii=False, indent=2)
         
         total_tokens = sum(r['total_tokens'] for r in self.results)
-        success_count = sum(1 for r in self.results if r['generated_answer'])
+        success_count = sum(1 for r in self.results if r['status'] == 'success')
+        fallback_count = sum(1 for r in self.results if r['status'] == 'fallback')
         
         summary = {
             "status": "COMPLETED",
             "total_queries": len(self.results),
-            "success": success_count,
-            "failed": len(self.results) - success_count,
+            "success_from_kg": success_count,
+            "fallback_to_llm": fallback_count,
+            "total_answered": success_count + fallback_count,
+            "failed": len(self.results) - success_count - fallback_count,
             "total_tokens": total_tokens,
             "avg_tokens_per_query": round(total_tokens / len(self.results), 2) if self.results else 0,
             "test_date": time.strftime("%Y-%m-%d %H:%M:%S")
@@ -203,7 +221,9 @@ class GraphRAG_Experiment3_Advanced:
             json.dump(summary, f, ensure_ascii=False, indent=2)
         
         print(f"\n✅ Done: {len(self.results)} queries")
-        print(f"   Success: {success_count} ({success_count/len(self.results)*100:.1f}%)")
+        print(f"   Success (KG): {success_count} ({success_count/len(self.results)*100:.1f}%)")
+        print(f"   Fallback (LLM): {fallback_count} ({fallback_count/len(self.results)*100:.1f}%)")
+        print(f"   Total Answered: {success_count + fallback_count}")
         print(f"   Tokens: {total_tokens:,}")
         print(f"   → {results_file}")
         
@@ -221,9 +241,7 @@ def main():
     
     exp = GraphRAG_Experiment3_Advanced()
     
-    exp.run(data, test_size=20)
-    
-    # exp.run(data)
+    exp.run(data, test_size=10)
 
 
 if __name__ == "__main__":

@@ -121,7 +121,6 @@ def fpt_generate_cypher(question, schema, question_type='1hop', sub_type='simple
     Sinh câu lệnh Cypher - TỐI ƯU HÓA theo benchmark
     """
     
-    # Trích xuất entity nếu có
     entity = extract_entity_from_brackets(question)
     
     base_system = f"""
@@ -130,9 +129,13 @@ Bạn là chuyên gia Neo4j Cypher cho hệ thống Đông y.
 QUY TẮC TUYỆT ĐỐI:
 1. CHỈ trả về code Cypher trong block ```cypher ... ```
 2. LUÔN dùng toLower() cho so sánh chuỗi
-3. Dùng toán tử = (bằng) khi có tên entity cụ thể
-4. Trả về collect(DISTINCT ...) cho list kết quả
-5. KHÔNG giải thích, KHÔNG thêm comment
+3. MŨI TÊN RELATIONSHIP - THEO CHUẨN BENCHMARK:
+   - (a)<-[:REL]-(b)  OK (incoming)
+   - (a)-[:REL]->(b)  OK (outgoing)
+   - (a)-[:REL]<-(b)  SAI TUYỆT ĐỐI
+4. 2 MATCH riêng biệt khi cần 2 relationship
+5. collect(DISTINCT ...)[0..N] để giới hạn kết quả
+6. KHÔNG giải thích, KHÔNG comment
 
 SCHEMA:
 {schema}
@@ -140,126 +143,186 @@ SCHEMA:
 
     if question_type == 'mixed':
         examples = """
-VÍ DỤ MIXED (PROPERTY + RELATIONSHIP):
+VÍ DỤ MIXED (PROPERTY + RELATIONSHIP) - CHUẨN THEO BENCHMARK:
 
-Q: "Cây [Đại] có tên khoa học là gì và dùng chữa bệnh nào?"
-A: ```cypher
+NGUYÊN TẮC MIXED:
+- RETURN vừa PROPERTY (tên_khoa_học, công_dụng...) vừa RELATIONSHIP (collect bệnh...)
+- Dùng 2 MATCH riêng nếu cần 2 relationship khác nhau
+- Luôn có [0..N] để giới hạn list
+
+1. CÂY_THUỐC → Tên khoa học + Bệnh:
+Q: "[Đại] có tên khoa học gì và chữa bệnh nào?"
+CHUẨN:
+```cypher
 MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
 WHERE toLower(c.tên_chính) = toLower('đại')
 RETURN c.tên_khoa_học as tên_khoa_học, 
-       collect(DISTINCT b.tên_bệnh) as bệnh
+       collect(DISTINCT b.tên_bệnh)[0..4] as bệnh
 ```
 
-Q: "Cây [Cam thảo] có công dụng gì và dùng với liều lượng như thế nào?"
-A: ```cypher
+2. CÂY_THUỐC → Công dụng + Liều dùng (CHỈ PROPERTY):
+Q: "[Cam thảo] có công dụng gì và liều dùng thế nào?"
+CHUẨN:
+```cypher
 MATCH (c:CÂY_THUỐC)
 WHERE toLower(c.tên_chính) = toLower('cam thảo')
 RETURN c.công_dụng as công_dụng, 
        c.liều_dùng as liều_dùng
 ```
 
-Q: "Bài thuốc [Thanh nhiệt giải độc] gồm nguyên liệu gì và chữa bệnh nào?"
-A: ```cypher
+3. BÀI_THUỐC → Nguyên liệu + Bệnh (2 RELATIONSHIP):
+Q: "Bài thuốc [Thanh nhiệt] gồm nguyên liệu gì và chữa bệnh nào?"
+CHUẨN - 2 MATCH RIÊNG:
+```cypher
 MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 MATCH (bt)-[:ĐIỀU_TRỊ]->(b:BỆNH)
-WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt giải độc')
-RETURN collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu,
-       collect(DISTINCT b.tên_bệnh) as bệnh
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..6] as nguyên_liệu,
+       collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
 ```
 
-Q: "Bệnh [Cảm lạnh] có triệu chứng gì và dùng cây thuốc nào chữa?"
-A: ```cypher
+4. BÀI_THUỐC → Nguyên liệu + Cách dùng (PROPERTY + RELATIONSHIP):
+Q: "Bài thuốc [Mạch Môn Đông Thang] gồm gì và dùng thế nào?"
+CHUẨN:
+```cypher
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('mạch môn đông thang')
+RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..6] as nguyên_liệu,
+       bt.liều_lượng_cách_dùng as cách_dùng
+```
+
+5. BỆNH → Triệu chứng + Cây thuốc (2 MATCH RIÊNG):
+Q: "Bệnh [Cảm lạnh] có triệu chứng gì và dùng cây nào?"
+CHUẨN:
+```cypher
 MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)
 MATCH (b)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
 WHERE toLower(b.tên_bệnh) = toLower('cảm lạnh')
-RETURN collect(DISTINCT t.mô_tả) as triệu_chứng,
-       collect(DISTINCT c.tên_chính) as cây_thuốc
+RETURN collect(DISTINCT t.mô_tả)[0..5] as triệu_chứng,
+       collect(DISTINCT c.tên_chính)[0..5] as cây_thuốc
 ```
+CHÚ Ý: (b)<-[:ĐIỀU_TRỊ]-(c) KHÔNG PHẢI (b)-[:ĐIỀU_TRỊ]<-(c)
 """
     
     elif question_type == '2hop':
         examples = """
-VÍ DỤ 2-HOP (RELATIONSHIP CHAIN):
+VÍ DỤ 2-HOP (RELATIONSHIP CHAIN) - CHUẨN THEO TRIPLES:
 
-Q: "Sốt cao là triệu chứng của bệnh gì và dùng cây thuốc nào chữa?"
-A: ```cypher
+NGUYÊN TẮC 2-HOP:
+- Chain qua 2 relationship: HEAD → INTERMEDIATE → TAIL
+- Mũi tên PHẢI ĐÚNG CHIỀU theo schema
+- Dùng [0..N] để giới hạn tail
+
+1. TRIỆU_CHỨNG → BỆNH → CÂY_THUỐC:
+Q: "Sốt cao là triệu chứng của bệnh gì và dùng cây nào?"
+CHUẨN:
+```cypher
 MATCH (t:TRIỆU_CHỨNG)<-[:CÓ_TRIỆU_CHỨNG]-(b:BỆNH)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
 WHERE toLower(t.mô_tả) = toLower('sốt cao')
 RETURN b.tên_bệnh as bệnh,
        collect(DISTINCT c.tên_chính)[0..5] as cây_thuốc
 ```
+Pattern: (t)<-[:]-(b)<-[:]-(c)
 
-Q: "Đi lại loạng choạng là triệu chứng của bệnh gì và dùng cây thuốc nào chữa?"
-A: ```cypher
-MATCH (t:TRIỆU_CHỨNG)<-[:CÓ_TRIỆU_CHỨNG]-(b:BỆNH)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
-WHERE toLower(t.mô_tả) CONTAINS toLower('loạng choạng')
+2. TRIỆU_CHỨNG → BỆNH → BÀI_THUỐC:
+Q: "Đau đầu là triệu chứng của bệnh gì và dùng bài thuốc nào?"
+CHUẨN:
+```cypher
+MATCH (t:TRIỆU_CHỨNG)<-[:CÓ_TRIỆU_CHỨNG]-(b:BỆNH)<-[:ĐIỀU_TRỊ]-(bt:BÀI_THUỐC)
+WHERE toLower(t.mô_tả) = toLower('đau đầu')
 RETURN b.tên_bệnh as bệnh,
-       collect(DISTINCT c.tên_chính)[0..5] as cây_thuốc
-```
-
-Q: "Bệnh [Cao huyết áp] có triệu chứng gì và dùng bài thuốc nào?"
-A: ```cypher
-MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)
-MATCH (b)<-[:ĐIỀU_TRỊ]-(bt:BÀI_THUỐC)
-WHERE toLower(b.tên_bệnh) = toLower('cao huyết áp')
-RETURN collect(DISTINCT t.mô_tả)[0..5] as triệu_chứng,
        collect(DISTINCT bt.tên_bài_thuốc)[0..5] as bài_thuốc
 ```
 
-Q: "Để chữa bệnh [Cảm lạnh], bài thuốc [Mạch Môn Đông Thang] cần nguyên liệu gì?"
-A: ```cypher
+3. BỆNH → BÀI_THUỐC → NGUYÊN_LIỆU:
+Q: "Để chữa [Cảm lạnh], bài thuốc [Thanh Nhiệt] cần nguyên liệu gì?"
+CHUẨN:
+```cypher
 MATCH (b:BỆNH)<-[:ĐIỀU_TRỊ]-(bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 WHERE toLower(b.tên_bệnh) = toLower('cảm lạnh')
-  AND toLower(bt.tên_bài_thuốc) = toLower('mạch môn đông thang')
+  AND toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
 RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..8] as nguyên_liệu
 ```
+Pattern: (b)<-[:]-(bt)-[:]->(nl)
 
-Q: "Cây [Gừng] thuộc họ gì, còn cây nào khác cùng họ?"
-A: ```cypher
+4. CÂY → HỌ → CÂY_KHÁC:
+Q: "Cây [Gừng] thuộc họ gì, còn cây nào cùng họ?"
+CHUẨN:
+```cypher
 MATCH (c1:CÂY_THUỐC)-[:THUỘC_HỌ]->(h:HỌ_THỰC_VẬT)<-[:THUỘC_HỌ]-(c2:CÂY_THUỐC)
 WHERE toLower(c1.tên_chính) = toLower('gừng')
   AND c1.tên_chính <> c2.tên_chính
 RETURN h.tên_họ as họ,
        collect(DISTINCT c2.tên_chính)[0..5] as cây_khác
 ```
+Pattern: (c1)-[:]->(h)<-[:]-(c2)
 
-Q: "Bài thuốc [Thanh Nhiệt] có công hiệu gì, bài nào khác cũng có?"
-A: ```cypher
+5. BÀI_THUỐC → NGUYÊN_LIỆU → CÂY:
+Q: "Bài [Thanh Nhiệt] có nguyên liệu [Cam thảo] từ cây gì?"
+CHUẨN:
+```cypher
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(c:CÂY_THUỐC)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+  AND toLower(nl.tên_nguyên_liệu) = toLower('cam thảo')
+RETURN collect(DISTINCT c.tên_chính) as cây_thuốc
+```
+
+6. BỆNH → TRIỆU_CHỨNG → BÀI_THUỐC (CÁCH 1 - 1 MATCH):
+Q: "Bệnh [Cao huyết áp] có triệu chứng gì và dùng bài thuốc nào?"
+CHUẨN:
+```cypher
+MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)<-[:TRỊ_TRIỆU_CHỨNG]-(bt:BÀI_THUỐC)
+WHERE toLower(b.tên_bệnh) = toLower('cao huyết áp')
+RETURN collect(DISTINCT t.mô_tả)[0..5] as triệu_chứng,
+       collect(DISTINCT bt.tên_bài_thuốc)[0..5] as bài_thuốc
+```
+Pattern: (b)-[:]->(t)<-[:]-(bt)
+
+7. BỆNH → TRIỆU_CHỨNG → CÂY_THUỐC (CÁCH 2 - 2 MATCH):
+Q: "Bệnh [Tiểu đường] có triệu chứng gì và dùng cây nào?"
+CHUẨN - 2 MATCH RIÊNG:
+```cypher
+MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)
+MATCH (b)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
+WHERE toLower(b.tên_bệnh) = toLower('tiểu đường')
+RETURN collect(DISTINCT t.mô_tả)[0..6] as triệu_chứng,
+       collect(DISTINCT c.tên_chính)[0..6] as cây_thuốc
+```
+Dùng 2 MATCH vì không có relationship trực tiếp TRIỆU_CHỨNG → CÂY_THUỐC
+
+8. BÀI_THUỐC → CÔNG_HIỆU → BÀI_KHÁC:
+Q: "Bài [Thanh Nhiệt] có công hiệu gì và bài nào khác cũng có?"
+CHUẨN:
+```cypher
 MATCH (bt1:BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(ch:CÔNG_HIỆU)<-[:CÓ_CÔNG_HIỆU]-(bt2:BÀI_THUỐC)
 WHERE toLower(bt1.tên_bài_thuốc) = toLower('thanh nhiệt')
   AND bt1.tên_bài_thuốc <> bt2.tên_bài_thuốc
 RETURN collect(DISTINCT ch.tên_công_hiệu) as công_hiệu,
        collect(DISTINCT bt2.tên_bài_thuốc)[0..5] as bài_khác
 ```
+Pattern: (bt1)-[:]->(ch)<-[:]-(bt2)
 """
     
     else:  # 1-hop
         examples = """
 VÍ DỤ 1-HOP (SIMPLE):
 
-Q: "Cây [Tre] còn gọi là gì?"
-A: ```cypher
+Q: "[Tre] còn gọi là gì?"
+```cypher
 MATCH (c:CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(t:TÊN_KHÁC)
 WHERE toLower(c.tên_chính) = toLower('tre')
 RETURN collect(DISTINCT t.tên) as tên_khác
 ```
 
-Q: "Cây [Cam thảo] thuộc họ nào?"
-A: ```cypher
-MATCH (c:CÂY_THUỐC)-[:THUỘC_HỌ]->(h:HỌ_THỰC_VẬT)
-WHERE toLower(c.tên_chính) = toLower('cam thảo')
-RETURN h.tên_họ as họ
-```
-
-Q: "Bài thuốc [Thanh nhiệt giải độc] gồm những nguyên liệu nào?"
-A: ```cypher
+Q: "Bài thuốc [Thanh nhiệt] gồm nguyên liệu gì?"
+```cypher
 MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
-WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt giải độc')
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
 RETURN collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu
 ```
 
-Q: "Cây [Đại] dùng để điều trị bệnh gì?"
-A: ```cypher
+Q: "[Đại] chữa bệnh gì?"
+```cypher
 MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
 WHERE toLower(c.tên_chính) = toLower('đại')
 RETURN collect(DISTINCT b.tên_bệnh) as bệnh
@@ -268,7 +331,6 @@ RETURN collect(DISTINCT b.tên_bệnh) as bệnh
 
     system_prompt = base_system + examples
     
-    # Gợi ý entity nếu có
     if entity:
         user_prompt = f"Câu hỏi: {question}\n\nEntity chính: {entity}"
     else:
@@ -302,28 +364,61 @@ RETURN collect(DISTINCT b.tên_bệnh) as bệnh
         return cypher_query
 
     except Exception as e:
-        print(f"❌ Lỗi gọi API FPT: {e}")
+        print(f"Lỗi gọi API: {e}")
         return ""
 
 
+def fallback_llm_answer(question):
+    """
+    Fallback: Gọi trực tiếp LLM khi Cypher query thất bại
+    """
+    prompt = f"""
+Bạn là chuyên gia Đông y Việt Nam.
+
+Hãy trả lời câu hỏi sau dựa trên kiến thức chung về y học cổ truyền:
+
+CÂU HỎI: {question}
+
+YÊU CẦU:
+- Trả lời ngắn gọn, chính xác
+- Nếu không chắc chắn, hãy nói rõ
+- KHÔNG dùng ký hiệu đặc biệt như **, #
+- KHÔNG xuống dòng
+- Trả lời văn xuôi tự nhiên
+
+TRẢ LỜI:
+"""
+    
+    try:
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=[{"role": "system", "content": prompt}],
+            temperature=0.7,
+            max_tokens=500
+        )
+        return response.choices[0].message.content.strip()
+    except Exception as e:
+        return "Xin lỗi, tôi không thể trả lời câu hỏi này lúc này."
+
+
 def run_query(cypher, database="dongyi"):
-    """Thực thi Cypher query"""
+    """Thực thi Cypher query với xử lý lỗi im lặng"""
     if not cypher: 
-        return []
+        return None  # Trả về None thay vì []
     try:
         with driver.session(database=database) as session:
             result = session.run(cypher)
-            return [dict(record) for record in result]
-    except Exception as e:
-        print(f"❌ Lỗi thực thi Cypher: {e}")
-        print(f"   Query: {cypher}")
-        return []
+            data = [dict(record) for record in result]
+            return data if data else None  # Trả về None nếu rỗng
+    except Exception:
+        # Im lặng, không log lỗi
+        return None
 
 
 def llm_generate_answer(question, results, question_type='1hop'):
     """Sinh câu trả lời tự nhiên"""
     if not results:
-        return "Không tìm thấy thông tin phù hợp trong cơ sở dữ liệu."
+        return None  # Trả về None để kích hoạt fallback
     
     context = "\n".join([str(r) for r in results])
     
@@ -382,56 +477,68 @@ TRẢ LỜI:
             max_tokens=800
         )
         return response.choices[0].message.content.strip()
-    except Exception as e:
-        print(f"❌ Lỗi sinh câu trả lời: {e}")
-        return f"Dữ liệu: {context}"
+    except Exception:
+        return None
 
 
 def main():
     """Main loop"""
-    print(f"\n🚀 HỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
-    print("   Hỗ trợ: 1-hop, 2-hop, Mixed questions")
-    print("   Gõ 'exit' để thoát.")
+    print(f"\nHỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
+    print("Hỗ trợ: 1-hop, 2-hop, Mixed questions")
+    print("Gõ 'exit' để thoát.")
     print("-" * 60)
     
     try:
         while True:
-            question = input("\n💬 Câu hỏi của bạn: ").strip()
+            question = input("\nCâu hỏi của bạn: ").strip()
             if not question: 
                 continue
             if question.lower() in ["exit", "quit", "thoát"]:
-                print("👋 Tạm biệt!")
+                print("Tạm biệt!")
                 break
             
             # 1. Phân loại
             qtype, sub_type = classify_question_type(question)
-            print(f"🔍 Loại: {qtype} ({sub_type})")
+            print(f"Loại: {qtype} ({sub_type})")
             
             # 2. Sinh Cypher
-            print("⏳ Đang sinh query...")
+            print("Đang sinh query...")
             cypher = fpt_generate_cypher(question, KG_SCHEMA, qtype, sub_type)
             
             if cypher:
-                print(f"\n🔹 Cypher:\n{cypher}\n{'-'*60}")
+                print(f"\nCypher:\n{cypher}\n{'-'*60}")
                 
                 # 3. Thực thi
                 results = run_query(cypher)
                 
                 if results:
-                    print(f"✅ {len(results)} kết quả:")
+                    print(f"Có {len(results)} kết quả:")
                     for idx, res in enumerate(results, 1):
                         print(f"  {idx}. {res}")
                     
-                    # 4. Trả lời
+                    # 4. Trả lời từ KG
                     answer = llm_generate_answer(question, results, qtype)
-                    print(f"\n📝 Trả lời:\n{answer}")
+                    
+                    if answer:
+                        print(f"\nTrả lời (từ KG):\n{answer}")
+                    else:
+                        # Fallback
+                        print("\nFallback to LLM...")
+                        answer = fallback_llm_answer(question)
+                        print(f"\nTrả lời (LLM):\n{answer}")
                 else:
-                    print("⚠️  Không tìm thấy dữ liệu.")
+                    # Không có kết quả → Fallback
+                    print("Không có kết quả từ KG. Fallback to LLM...")
+                    answer = fallback_llm_answer(question)
+                    print(f"\nTrả lời (LLM):\n{answer}")
             else:
-                print("⚠️  Không thể sinh query.")
+                # Không sinh được query → Fallback
+                print("Không thể sinh query. Fallback to LLM...")
+                answer = fallback_llm_answer(question)
+                print(f"\nTrả lời (LLM):\n{answer}")
                 
     except KeyboardInterrupt:
-        print("\n👋 Đã dừng.")
+        print("\nĐã dừng.")
     finally:
         driver.close()
 
