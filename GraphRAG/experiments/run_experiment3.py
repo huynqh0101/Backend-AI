@@ -241,7 +241,7 @@ def main():
     
     exp = GraphRAG_Experiment3_Advanced()
     
-    exp.run(data, test_size=10)
+    exp.run(data)
 
 
 if __name__ == "__main__":

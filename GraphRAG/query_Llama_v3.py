@@ -24,30 +24,134 @@ client = OpenAI(
 driver = GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH)
 
 KG_SCHEMA = """
-NODES:
-- CÂY_THUỐC {tên_chính, tên_khoa_học, mô_tả, tính_vị_tác_dụng, công_dụng, liều_dùng, nơi_sống_thu_hái, thành_phần_hóa_học, đơn_thuốc}
-- TÊN_KHÁC {tên}
-- HỌ_THỰC_VẬT {tên_họ}
-- BỘ_PHẬN_DÙNG {tên_bộ_phận}
-- BÀI_THUỐC {tên_bài_thuốc, liều_lượng_cách_dùng, chú_ý, ghi_chú, đối_tượng_phù_hợp, lưu_ý, công_dụng_khác}
-- NGUYÊN_LIỆU {tên_nguyên_liệu}
-- BỆNH {tên_bệnh, mô_tả, mã_bệnh}
-- TRIỆU_CHỨNG {mô_tả}
-- CÔNG_HIỆU {tên_công_hiệu}
-- CÔNG_DỤNG {tên_công_dụng}
+=== CẤU TRÚC KNOWLEDGE GRAPH - DONGYI ===
 
-RELATIONSHIPS:
-- (CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(TÊN_KHÁC)
-- (CÂY_THUỐC)-[:THUỘC_HỌ]->(HỌ_THỰC_VẬT)
-- (CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(BỘ_PHẬN_DÙNG)
-- (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-- (CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG)
-- (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-- (BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
-- (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
-- (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)
-- (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
-- (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
+📌 NODES & PROPERTIES (ĐẦY ĐỦ):
+
+1. CÂY_THUỐC:
+   Properties: tên_chính, tên_khoa_học, mô_tả, tính_vị_tác_dụng,
+               công_dụng, liều_dùng, nơi_sống_thu_hái,
+               thành_phần_hóa_học, đơn_thuốc
+
+2. TÊN_KHÁC:
+   Properties: tên
+
+3. HỌ_THỰC_VẬT:
+   Properties: tên_họ
+
+4. BỘ_PHẬN_DÙNG:
+   Properties: tên_bộ_phận
+
+5. BỆNH:
+   Properties: tên_bệnh, mô_tả, mã_bệnh
+
+6. TRIỆU_CHỨNG:
+   Properties: mô_tả
+
+7. BÀI_THUỐC:
+   Properties: tên_bài_thuốc, liều_lượng_cách_dùng, chú_ý, ghi_chú,
+               đối_tượng_phù_hợp, lưu_ý, công_dụng_khác
+   ⚠️ KHÔNG CÓ property "nguyên_liệu" - phải dùng relationship!
+
+8. NGUYÊN_LIỆU:
+   Properties: tên_nguyên_liệu
+
+9. CÔNG_HIỆU:
+   Properties: tên_công_hiệu
+
+10. CÔNG_DỤNG:
+    Properties: mô_tả  ⚠️ KHÔNG PHẢI "tên_công_dụng"!
+
+📌 RELATIONSHIPS (ĐẦY ĐỦ):
+(CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(TÊN_KHÁC)
+(CÂY_THUỐC)-[:THUỘC_HỌ]->(HỌ_THỰC_VẬT)
+(CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(BỘ_PHẬN_DÙNG)
+(CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
+(CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG)
+(BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
+(BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
+(BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
+(BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)  ⚠️ Dùng nl.tên_nguyên_liệu
+(BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
+(NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
+
+⛔ PROPERTIES TUYỆT ĐỐI KHÔNG TỒN TẠI:
+BÀI_THUỐC.nguyên_liệu        ❌ Dùng -[:CHỨA_NGUYÊN_LIỆU]->(nl)
+CÔNG_DỤNG.tên_công_dụng      ❌ Dùng cd.mô_tả
+TRIỆU_CHỨNG.tên              ❌ Dùng t.mô_tả
+CÔNG_HIỆU.mô_tả              ❌ Dùng ch.tên_công_hiệu
+
+⛔ RELATIONSHIPS TUYỆT ĐỐI KHÔNG TỒN TẠI:
+-[:THÀNH_PHẦN_HÓA_HỌC]->     ❌ Dùng c.thành_phần_hóa_học (property)
+-[:TÊN_KHOA_HỌC]->           ❌ Dùng c.tên_khoa_học (property)
+-[:CÔNG_DỤNG]->              ❌ Dùng c.công_dụng (property) hoặc -[:CÓ_CÔNG_DỤNG]->
+-[:LIỀU_DÙNG]->              ❌ Dùng c.liều_dùng (property)
+-[:TÍNH_VỊ]->                ❌ Dùng c.tính_vị_tác_dụng (property)
+-[:MÔ_TẢ]->                  ❌ Dùng c.mô_tả (property)
+-[:NGUYÊN_LIỆU]->            ❌ Dùng -[:CHỨA_NGUYÊN_LIỆU]->
+
+📋 BẢNG SO SÁNH - HỌC THUỘC LÒNG:
+┌─────────────────────────────┬──────────────────────────────────┬─────────────────────────┐
+│ Thông tin                   │ ✅ CÁCH ĐÚNG                      │ ❌ CÁCH SAI             │
+├─────────────────────────────┼──────────────────────────────────┼─────────────────────────┤
+│ Thành phần hóa học          │ c.thành_phần_hóa_học             │ -[:THÀNH_PHẦN_HÓA_HỌC]->│
+│ Tên khoa học                │ c.tên_khoa_học                   │ -[:TÊN_KHOA_HỌC]->      │
+│ Tính vị                     │ c.tính_vị_tác_dụng               │ -[:TÍNH_VỊ]->           │
+│ Công dụng (property)        │ c.công_dụng                      │ -[:CÔNG_DỤNG]->         │
+│ Công dụng (node)            │ cd.mô_tả                         │ cd.tên_công_dụng ❌     │
+│ Liều dùng (cây thuốc)       │ c.liều_dùng                      │ -[:LIỀU_DÙNG]->         │
+│ Liều dùng (bài thuốc)       │ bt.liều_lượng_cách_dùng          │ bt.liều_dùng ❌         │
+│ Nguyên liệu (bài thuốc)     │ -[:CHỨA_NGUYÊN_LIỆU]->(nl)       │ bt.nguyên_liệu ❌       │
+│ Mô tả bệnh                  │ b.mô_tả                          │ -[:MÔ_TẢ]->             │
+│ Mô tả triệu chứng           │ t.mô_tả                          │ t.tên ❌                │
+│ Công hiệu                   │ ch.tên_công_hiệu                 │ ch.mô_tả ❌             │
+└─────────────────────────────┴──────────────────────────────────┴─────────────────────────┘
+
+📌 VÍ DỤ ĐÚNG VÀ SAI:
+
+✅ ĐÚNG:
+```cypher
+// Lấy nguyên liệu của bài thuốc
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+RETURN collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu
+
+// Lấy cả liều dùng và nguyên liệu
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+RETURN bt.liều_lượng_cách_dùng as liều_dùng,
+       collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu
+
+// Lấy công dụng từ property
+MATCH (c:CÂY_THUỐC)
+RETURN c.công_dụng
+
+// Lấy công dụng từ node CÔNG_DỤNG
+MATCH (c:CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(cd:CÔNG_DỤNG)
+RETURN collect(DISTINCT cd.mô_tả)[0..5]
+```
+
+❌ SAI:
+```cypher
+// SAI - Property không tồn tại
+RETURN bt.nguyên_liệu          ← Dùng -[:CHỨA_NGUYÊN_LIỆU]->(nl)
+RETURN bt.liều_dùng            ← Dùng bt.liều_lượng_cách_dùng
+RETURN cd.tên_công_dụng        ← Dùng cd.mô_tả
+RETURN ch.mô_tả                ← Dùng ch.tên_công_hiệu
+RETURN t.tên                   ← Dùng t.mô_tả
+
+// SAI - Relationship không tồn tại
+MATCH (bt)-[:NGUYÊN_LIỆU]->(nl)        ← Dùng -[:CHỨA_NGUYÊN_LIỆU]->
+MATCH (c)-[:THÀNH_PHẦN_HÓA_HỌC]->(tp)  ← Dùng c.thành_phần_hóa_học
+```
+
+⚠️ QUY TẮC VÀNG:
+1. BÀI_THUỐC KHÔNG CÓ property "nguyên_liệu" → Dùng -[:CHỨA_NGUYÊN_LIỆU]->
+2. BÀI_THUỐC.liều_lượng_cách_dùng (KHÔNG PHẢI bt.liều_dùng)
+3. TRIỆU_CHỨNG.mô_tả (KHÔNG PHẢI .tên)
+4. CÔNG_DỤNG.mô_tả (KHÔNG PHẢI .tên_công_dụng)
+5. CÔNG_HIỆU.tên_công_hiệu (KHÔNG PHẢI .mô_tả)
+6. NGUYÊN_LIỆU.tên_nguyên_liệu (lấy từ relationship)
 """
 
 def extract_entity_from_brackets(question):
@@ -126,43 +230,90 @@ def fpt_generate_cypher(question, schema, question_type='1hop', sub_type='simple
     base_system = f"""
 Bạn là chuyên gia Neo4j Cypher cho hệ thống Đông y.
 
-QUY TẮC TUYỆT ĐỐI:
-1. CHỈ trả về code Cypher trong block ```cypher ... ```
-2. LUÔN dùng toLower() cho so sánh chuỗi
-3. MŨI TÊN RELATIONSHIP - THEO CHUẨN BENCHMARK:
-   - (a)<-[:REL]-(b)  OK (incoming)
-   - (a)-[:REL]->(b)  OK (outgoing)
-   - (a)-[:REL]<-(b)  SAI TUYỆT ĐỐI
-4. 2 MATCH riêng biệt khi cần 2 relationship
-5. collect(DISTINCT ...)[0..N] để giới hạn kết quả
-6. KHÔNG giải thích, KHÔNG comment
+🚨 CẢNH BÁO: VI PHẠM CÁC QUY TẮC SAU = LỖI NGHIÊM TRỌNG
 
-SCHEMA:
+⛔ QUY TẮC 1: CHỈ TRẢ VỀ CODE CYPHER
+- Chỉ trả về code Cypher trong block ```cypher ... ```
+- KHÔNG giải thích, KHÔNG comment
+- KHÔNG thêm text ngoài code
+
+⛔ QUY TẮC 2: SO SÁNH CHUỖI
+- LUÔN LUÔN dùng toLower() cho mọi so sánh chuỗi
+- VD: WHERE toLower(c.tên_chính) = toLower('gừng')
+
+⛔ QUY TẮC 3: HƯỚNG MŨI TÊN
+- (a)<-[:REL]-(b)  ✅ OK (incoming)
+- (a)-[:REL]->(b)  ✅ OK (outgoing)  
+- (a)-[:REL]<-(b)  ❌ SAI TUYỆT ĐỐI
+
+⛔ QUY TẮC 4: GIỚI HẠN KẾT QUẢ
+- Dùng collect(DISTINCT ...)[0..N] để giới hạn
+- VD: collect(DISTINCT b.tên_bệnh)[0..5]
+
+🔥 QUY TẮC 5: RELATIONSHIP KHÔNG TỒN TẠI - TUYỆT ĐỐI CẤM
+DANH SÁCH CÁC RELATIONSHIP **KHÔNG TỒN TẠI** TRONG HỆ THỐNG:
+
+❌ -[:THÀNH_PHẦN_HÓA_HỌC]->     CẤM! Dùng c.thành_phần_hóa_học (property)
+❌ -[:TÊN_KHOA_HỌC]->           CẤM! Dùng c.tên_khoa_học (property)
+❌ -[:CÔNG_DỤNG]->              CẤM! Dùng c.công_dụng (property) hoặc -[:CÓ_CÔNG_DỤNG]->(cd:CÔNG_DỤNG)
+❌ -[:LIỀU_DÙNG]->              CẤM! Dùng c.liều_dùng (property)
+❌ -[:TÍNH_VỊ]->                CẤM! Dùng c.tính_vị_tác_dụng (property)
+❌ -[:MÔ_TẢ]->                  CẤM! Dùng c.mô_tả (property)
+❌ -[:NGUYÊN_LIỆU]->            CẤM! Dùng -[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+
+NẾU CÂU HỎI HỎI VỀ CÁC THÔNG TIN TRÊN → TUYỆT ĐỐI DÙNG PROPERTY, KHÔNG DÙNG RELATIONSHIP!
+
+🔥 QUY TẮC 6: PROPERTY KHÔNG TỒN TẠI - TUYỆT ĐỐI CẤM
+
+❌ bt.nguyên_liệu          CẤM! Dùng -[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+❌ bt.liều_dùng            CẤM! Dùng bt.liều_lượng_cách_dùng
+❌ cd.tên_công_dụng        CẤM! Dùng cd.mô_tả
+❌ ch.mô_tả                CẤM! Dùng ch.tên_công_hiệu
+❌ t.tên                   CẤM! Dùng t.mô_tả (TRIỆU_CHỨNG)
+
+📋 BẢNG TRA CỨU NHANH - HỌC THUỘC LÒNG:
+┌─────────────────────────────┬─────────────────────────┬──────────────────────────┐
+│ Câu hỏi về                  │ ✅ CÁCH ĐÚNG            │ ❌ CÁCH SAI (CẤM!)       │
+├─────────────────────────────┼─────────────────────────┼──────────────────────────┤
+│ Thành phần hóa học          │ c.thành_phần_hóa_học    │ -[:THÀNH_PHẦN_HÓA_HỌC]-> │
+│ Tên khoa học                │ c.tên_khoa_học          │ -[:TÊN_KHOA_HỌC]->       │
+│ Tính vị                     │ c.tính_vị_tác_dụng      │ -[:TÍNH_VỊ]->            │
+│ Công dụng (property)        │ c.công_dụng             │ -[:CÔNG_DỤNG]->          │
+│ Công dụng (node)            │ cd.mô_tả                │ cd.tên_công_dụng         │
+│ Liều dùng (cây)             │ c.liều_dùng             │ -[:LIỀU_DÙNG]->          │
+│ Liều dùng (bài thuốc)       │ bt.liều_lượng_cách_dùng │ bt.liều_dùng             │
+│ Nguyên liệu (bài thuốc)     │ -[:CHỨA_NGUYÊN_LIỆU]->  │ bt.nguyên_liệu           │
+│ Mô tả bệnh                  │ b.mô_tả                 │ -[:MÔ_TẢ]->              │
+│ Triệu chứng                 │ t.mô_tả                 │ t.tên                    │
+│ Công hiệu                   │ ch.tên_công_hiệu        │ ch.mô_tả                 │
+└─────────────────────────────┴─────────────────────────┴──────────────────────────┘
+
 {schema}
 """
 
     if question_type == 'mixed':
         examples = """
-VÍ DỤ MIXED (PROPERTY + RELATIONSHIP) - CHUẨN THEO BENCHMARK:
+VÍ DỤ MIXED - HỌC THEO CÁC MẪU NÀY:
 
-NGUYÊN TẮC MIXED:
-- RETURN vừa PROPERTY (tên_khoa_học, công_dụng...) vừa RELATIONSHIP (collect bệnh...)
-- Dùng 2 MATCH riêng nếu cần 2 relationship khác nhau
-- Luôn có [0..N] để giới hạn list
-
-1. CÂY_THUỐC → Tên khoa học + Bệnh:
-Q: "[Đại] có tên khoa học gì và chữa bệnh nào?"
-CHUẨN:
+1️⃣ Thành phần hóa học + Bệnh:
+Q: "[Gà đen] có thành phần hóa học gì và chữa bệnh nào?"
+✅ ĐÚNG:
 ```cypher
 MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
-WHERE toLower(c.tên_chính) = toLower('đại')
-RETURN c.tên_khoa_học as tên_khoa_học, 
-       collect(DISTINCT b.tên_bệnh)[0..4] as bệnh
+WHERE toLower(c.tên_chính) = toLower('gà đen')
+RETURN c.thành_phần_hóa_học as thành_phần_hóa_học,
+       collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
+```
+⚠️ c.thành_phần_hóa_học là PROPERTY, KHÔNG DÙNG relationship!
+
+❌ SAI - CẤM LÀM NHƯ NÀY:
+```cypher
+MATCH (c:CÂY_THUỐC)-[:THÀNH_PHẦN_HÓA_HỌC]->(tp)  ← RELATIONSHIP KHÔNG TỒN TẠI!
 ```
 
-2. CÂY_THUỐC → Công dụng + Liều dùng (CHỈ PROPERTY):
+2️⃣ Công dụng (property) + Liều dùng:
 Q: "[Cam thảo] có công dụng gì và liều dùng thế nào?"
-CHUẨN:
+✅ CÁCH 1 - Dùng PROPERTY:
 ```cypher
 MATCH (c:CÂY_THUỐC)
 WHERE toLower(c.tên_chính) = toLower('cam thảo')
@@ -170,9 +321,71 @@ RETURN c.công_dụng as công_dụng,
        c.liều_dùng as liều_dùng
 ```
 
-3. BÀI_THUỐC → Nguyên liệu + Bệnh (2 RELATIONSHIP):
-Q: "Bài thuốc [Thanh nhiệt] gồm nguyên liệu gì và chữa bệnh nào?"
-CHUẨN - 2 MATCH RIÊNG:
+✅ CÁCH 2 - Dùng NODE CÔNG_DỤNG:
+```cypher
+MATCH (c:CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(cd:CÔNG_DỤNG)
+WHERE toLower(c.tên_chính) = toLower('cam thảo')
+RETURN collect(DISTINCT cd.mô_tả)[0..5] as công_dụng,
+       c.liều_dùng as liều_dùng
+```
+
+❌ SAI - CẤM:
+```cypher
+MATCH (c)-[:CÔNG_DỤNG]->(cd)        ← Relationship không tồn tại!
+MATCH (c)-[:LIỀU_DÙNG]->(ld)        ← Relationship không tồn tại!
+RETURN cd.tên_công_dụng             ← Property không tồn tại!
+```
+
+3️⃣ Tên khoa học + Bệnh:
+Q: "[Đại] có tên khoa học gì và chữa bệnh nào?"
+✅ ĐÚNG:
+```cypher
+MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(c.tên_chính) = toLower('đại')
+RETURN c.tên_khoa_học as tên_khoa_học, 
+       collect(DISTINCT b.tên_bệnh)[0..4] as bệnh
+```
+
+❌ SAI - CẤM:
+```cypher
+MATCH (c)-[:TÊN_KHOA_HỌC]->(tkh)   ← Relationship không tồn tại!
+```
+
+4️⃣ Tính vị + Bệnh:
+Q: "[Gừng] có tính vị gì và chữa bệnh nào?"
+✅ ĐÚNG:
+```cypher
+MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(c.tên_chính) = toLower('gừng')
+RETURN c.tính_vị_tác_dụng as tính_vị,
+       collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
+```
+
+❌ SAI - CẤM:
+```cypher
+MATCH (c)-[:TÍNH_VỊ]->(tv)         ← Relationship không tồn tại!
+```
+
+5️⃣ Nguyên liệu + Liều dùng (BÀI_THUỐC):
+Q: "Bài thuốc [Thanh nhiệt] gồm gì và dùng thế nào?"
+✅ ĐÚNG:
+```cypher
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..6] as nguyên_liệu,
+       bt.liều_lượng_cách_dùng as liều_dùng
+```
+
+❌ SAI - CẤM:
+```cypher
+RETURN bt.nguyên_liệu              ← Property không tồn tại!
+RETURN bt.liều_dùng                ← Phải dùng bt.liều_lượng_cách_dùng
+MATCH (bt)-[:NGUYÊN_LIỆU]->(nl)    ← Relationship không tồn tại!
+```
+
+6️⃣ Nguyên liệu + Bệnh (BÀI_THUỐC):
+Q: "Bài thuốc [Thanh nhiệt] gồm gì và chữa bệnh nào?"
+✅ ĐÚNG - 2 MATCH RIÊNG:
 ```cypher
 MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 MATCH (bt)-[:ĐIỀU_TRỊ]->(b:BỆNH)
@@ -181,73 +394,73 @@ RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..6] as nguyên_liệu,
        collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
 ```
 
-4. BÀI_THUỐC → Nguyên liệu + Cách dùng (PROPERTY + RELATIONSHIP):
-Q: "Bài thuốc [Mạch Môn Đông Thang] gồm gì và dùng thế nào?"
-CHUẨN:
+7️⃣ Tên khoa học + Liều dùng (CÂY_THUỐC):
+Q: "[Gừng] có tên khoa học gì và liều dùng thế nào?"
+✅ ĐÚNG:
 ```cypher
-MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
-WHERE toLower(bt.tên_bài_thuốc) = toLower('mạch môn đông thang')
-RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..6] as nguyên_liệu,
-       bt.liều_lượng_cách_dùng as cách_dùng
+MATCH (c:CÂY_THUỐC)
+WHERE toLower(c.tên_chính) = toLower('gừng')
+RETURN c.tên_khoa_học as tên_khoa_học,
+       c.liều_dùng as liều_dùng
 ```
 
-5. BỆNH → Triệu chứng + Cây thuốc (2 MATCH RIÊNG):
-Q: "Bệnh [Cảm lạnh] có triệu chứng gì và dùng cây nào?"
-CHUẨN:
+8️⃣ QUAN TRỌNG - Khi có TÊN_KHÁC:
+Q: "[Tiết rùa] hoặc [Rượu ngọt] có thành phần hóa học gì và chữa bệnh gì?"
+✅ ĐÚNG:
 ```cypher
-MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)
-MATCH (b)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
-WHERE toLower(b.tên_bệnh) = toLower('cảm lạnh')
-RETURN collect(DISTINCT t.mô_tả)[0..5] as triệu_chứng,
-       collect(DISTINCT c.tên_chính)[0..5] as cây_thuốc
+MATCH (c:CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(t:TÊN_KHÁC)
+WHERE toLower(t.tên) = toLower('tiết rùa') OR toLower(t.tên) = toLower('rượu ngọt')
+WITH c
+MATCH (c)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+RETURN c.tên_chính as tên_thực_vật,
+       c.thành_phần_hóa_học as thành_phần_hóa_học,
+       collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
 ```
-CHÚ Ý: (b)<-[:ĐIỀU_TRỊ]-(c) KHÔNG PHẢI (b)-[:ĐIỀU_TRỊ]<-(c)
+
+❌ SAI - CẤM:
+```cypher
+OPTIONAL MATCH (c)-[:THÀNH_PHẦN_HÓA_HỌC]->()  ← Relationship không tồn tại!
+```
 """
-    
+
     elif question_type == '2hop':
         examples = """
-VÍ DỤ 2-HOP (RELATIONSHIP CHAIN) - CHUẨN THEO TRIPLES:
+VÍ DỤ 2-HOP - CHAIN QUA 2 RELATIONSHIPS:
 
-NGUYÊN TẮC 2-HOP:
-- Chain qua 2 relationship: HEAD → INTERMEDIATE → TAIL
-- Mũi tên PHẢI ĐÚNG CHIỀU theo schema
-- Dùng [0..N] để giới hạn tail
-
-1. TRIỆU_CHỨNG → BỆNH → CÂY_THUỐC:
+1️⃣ TRIỆU_CHỨNG → BỆNH → CÂY_THUỐC:
 Q: "Sốt cao là triệu chứng của bệnh gì và dùng cây nào?"
-CHUẨN:
+✅ ĐÚNG:
 ```cypher
 MATCH (t:TRIỆU_CHỨNG)<-[:CÓ_TRIỆU_CHỨNG]-(b:BỆNH)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
 WHERE toLower(t.mô_tả) = toLower('sốt cao')
 RETURN b.tên_bệnh as bệnh,
        collect(DISTINCT c.tên_chính)[0..5] as cây_thuốc
 ```
-Pattern: (t)<-[:]-(b)<-[:]-(c)
 
-2. TRIỆU_CHỨNG → BỆNH → BÀI_THUỐC:
-Q: "Đau đầu là triệu chứng của bệnh gì và dùng bài thuốc nào?"
-CHUẨN:
+❌ SAI - CẤM:
 ```cypher
-MATCH (t:TRIỆU_CHỨNG)<-[:CÓ_TRIỆU_CHỨNG]-(b:BỆNH)<-[:ĐIỀU_TRỊ]-(bt:BÀI_THUỐC)
-WHERE toLower(t.mô_tả) = toLower('đau đầu')
-RETURN b.tên_bệnh as bệnh,
-       collect(DISTINCT bt.tên_bài_thuốc)[0..5] as bài_thuốc
+WHERE toLower(t.tên) = ...         ← Property không tồn tại! Dùng t.mô_tả
 ```
 
-3. BỆNH → BÀI_THUỐC → NGUYÊN_LIỆU:
-Q: "Để chữa [Cảm lạnh], bài thuốc [Thanh Nhiệt] cần nguyên liệu gì?"
-CHUẨN:
+2️⃣ BỆNH → BÀI_THUỐC → NGUYÊN_LIỆU:
+Q: "Chữa [Cảm lạnh], bài [Thanh Nhiệt] cần nguyên liệu gì?"
+✅ ĐÚNG:
 ```cypher
 MATCH (b:BỆNH)<-[:ĐIỀU_TRỊ]-(bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 WHERE toLower(b.tên_bệnh) = toLower('cảm lạnh')
   AND toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
 RETURN collect(DISTINCT nl.tên_nguyên_liệu)[0..8] as nguyên_liệu
 ```
-Pattern: (b)<-[:]-(bt)-[:]->(nl)
 
-4. CÂY → HỌ → CÂY_KHÁC:
+❌ SAI - CẤM:
+```cypher
+MATCH (bt)-[:NGUYÊN_LIỆU]->(nl)    ← Relationship không tồn tại!
+RETURN bt.nguyên_liệu              ← Property không tồn tại!
+```
+
+3️⃣ CÂY → HỌ → CÂY_KHÁC:
 Q: "Cây [Gừng] thuộc họ gì, còn cây nào cùng họ?"
-CHUẨN:
+✅ ĐÚNG:
 ```cypher
 MATCH (c1:CÂY_THUỐC)-[:THUỘC_HỌ]->(h:HỌ_THỰC_VẬT)<-[:THUỘC_HỌ]-(c2:CÂY_THUỐC)
 WHERE toLower(c1.tên_chính) = toLower('gừng')
@@ -255,57 +468,21 @@ WHERE toLower(c1.tên_chính) = toLower('gừng')
 RETURN h.tên_họ as họ,
        collect(DISTINCT c2.tên_chính)[0..5] as cây_khác
 ```
-Pattern: (c1)-[:]->(h)<-[:]-(c2)
 
-5. BÀI_THUỐC → NGUYÊN_LIỆU → CÂY:
+4️⃣ BÀI_THUỐC → NGUYÊN_LIỆU → CÂY:
 Q: "Bài [Thanh Nhiệt] có nguyên liệu [Cam thảo] từ cây gì?"
-CHUẨN:
+✅ ĐÚNG:
 ```cypher
 MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(c:CÂY_THUỐC)
 WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
   AND toLower(nl.tên_nguyên_liệu) = toLower('cam thảo')
 RETURN collect(DISTINCT c.tên_chính) as cây_thuốc
 ```
-
-6. BỆNH → TRIỆU_CHỨNG → BÀI_THUỐC (CÁCH 1 - 1 MATCH):
-Q: "Bệnh [Cao huyết áp] có triệu chứng gì và dùng bài thuốc nào?"
-CHUẨN:
-```cypher
-MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)<-[:TRỊ_TRIỆU_CHỨNG]-(bt:BÀI_THUỐC)
-WHERE toLower(b.tên_bệnh) = toLower('cao huyết áp')
-RETURN collect(DISTINCT t.mô_tả)[0..5] as triệu_chứng,
-       collect(DISTINCT bt.tên_bài_thuốc)[0..5] as bài_thuốc
-```
-Pattern: (b)-[:]->(t)<-[:]-(bt)
-
-7. BỆNH → TRIỆU_CHỨNG → CÂY_THUỐC (CÁCH 2 - 2 MATCH):
-Q: "Bệnh [Tiểu đường] có triệu chứng gì và dùng cây nào?"
-CHUẨN - 2 MATCH RIÊNG:
-```cypher
-MATCH (b:BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(t:TRIỆU_CHỨNG)
-MATCH (b)<-[:ĐIỀU_TRỊ]-(c:CÂY_THUỐC)
-WHERE toLower(b.tên_bệnh) = toLower('tiểu đường')
-RETURN collect(DISTINCT t.mô_tả)[0..6] as triệu_chứng,
-       collect(DISTINCT c.tên_chính)[0..6] as cây_thuốc
-```
-Dùng 2 MATCH vì không có relationship trực tiếp TRIỆU_CHỨNG → CÂY_THUỐC
-
-8. BÀI_THUỐC → CÔNG_HIỆU → BÀI_KHÁC:
-Q: "Bài [Thanh Nhiệt] có công hiệu gì và bài nào khác cũng có?"
-CHUẨN:
-```cypher
-MATCH (bt1:BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(ch:CÔNG_HIỆU)<-[:CÓ_CÔNG_HIỆU]-(bt2:BÀI_THUỐC)
-WHERE toLower(bt1.tên_bài_thuốc) = toLower('thanh nhiệt')
-  AND bt1.tên_bài_thuốc <> bt2.tên_bài_thuốc
-RETURN collect(DISTINCT ch.tên_công_hiệu) as công_hiệu,
-       collect(DISTINCT bt2.tên_bài_thuốc)[0..5] as bài_khác
-```
-Pattern: (bt1)-[:]->(ch)<-[:]-(bt2)
 """
     
     else:  # 1-hop
         examples = """
-VÍ DỤ 1-HOP (SIMPLE):
+VÍ DỤ 1-HOP - CÂU HỎI ĐƠN GIẢN:
 
 Q: "[Tre] còn gọi là gì?"
 ```cypher
@@ -314,11 +491,16 @@ WHERE toLower(c.tên_chính) = toLower('tre')
 RETURN collect(DISTINCT t.tên) as tên_khác
 ```
 
-Q: "Bài thuốc [Thanh nhiệt] gồm nguyên liệu gì?"
+Q: "[Đại] có tên khoa học gì?"
 ```cypher
-MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
-WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
-RETURN collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu
+MATCH (c:CÂY_THUỐC)
+WHERE toLower(c.tên_chính) = toLower('đại')
+RETURN c.tên_khoa_học as tên_khoa_học
+```
+
+❌ SAI - CẤM:
+```cypher
+MATCH (c)-[:TÊN_KHOA_HỌC]->(tkh)   ← Relationship không tồn tại!
 ```
 
 Q: "[Đại] chữa bệnh gì?"
@@ -326,6 +508,19 @@ Q: "[Đại] chữa bệnh gì?"
 MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
 WHERE toLower(c.tên_chính) = toLower('đại')
 RETURN collect(DISTINCT b.tên_bệnh) as bệnh
+```
+
+Q: "Bài thuốc [Thanh nhiệt] gồm gì?"
+```cypher
+MATCH (bt:BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
+WHERE toLower(bt.tên_bài_thuốc) = toLower('thanh nhiệt')
+RETURN collect(DISTINCT nl.tên_nguyên_liệu) as nguyên_liệu
+```
+
+❌ SAI - CẤM:
+```cypher
+RETURN bt.nguyên_liệu              ← Property không tồn tại!
+MATCH (bt)-[:NGUYÊN_LIỆU]->(nl)    ← Relationship không tồn tại!
 ```
 """
 
@@ -343,7 +538,7 @@ RETURN collect(DISTINCT b.tên_bệnh) as bệnh
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            temperature=0.1,
+            temperature=0.1,  # Giảm temperature để chính xác hơn
             max_tokens=1024
         )
         

@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETED",
+  "model": "Llama-3.3-70B-Instruct",
+  "total_queries": 11548,
+  "success": 11548,
+  "failed": 0,
+  "total_tokens": 1627887,
+  "avg_tokens_per_query": 140.97
+}
