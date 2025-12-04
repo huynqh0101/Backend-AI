@@ -282,7 +282,7 @@
     "judgment": {
       "winner": "A",
       "reason": "Câu trả lời A giống hệt đáp án chuẩn về tên khoa học và công dụng của cây Khế rừng lá trinh nữ, trong khi câu trả lời B cung cấp thông tin hoàn toàn khác biệt.",
-      "score_graphrag": 1,
+      "score_graphrag": 10,
       "score_llm": 1,
       "tokens": 701,
       "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về tên khoa học và công dụng của cây Khế rừng lá trinh nữ, trong khi câu trả lời B cung cấp thông tin hoàn toàn khác biệt.\nSCORE_A: 10\nSCORE_B: 1"

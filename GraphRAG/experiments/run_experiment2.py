@@ -28,11 +28,11 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hopv2.json')
-OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_llm_generation')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_deepseek_generation')
 
 BASE_URL = "https://mkp-api.fptcloud.com"
 API_KEY = os.getenv("FPT_API_KEY")
-MODEL_NAME = "Llama-3.3-70B-Instruct"
+MODEL_NAME = "DeepSeek-V3"
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 

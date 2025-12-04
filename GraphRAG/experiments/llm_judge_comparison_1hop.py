@@ -22,7 +22,7 @@ RESULTS_B = os.path.join(BASE_DIR, 'output_experiment2/deepseek_zero_shot_v2.jso
 
 OUTPUT_DIR = os.path.join(BASE_DIR, 'output_experiment2/judge')
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results.json')
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results2.json')
 
 JUDGE_PROMPT_TEMPLATE = """Bạn là chuyên gia đánh giá câu trả lời cho bài toán hỏi đáp tự động. 
 Nhiệm vụ của bạn là so sánh hai câu trả lời với đáp án chuẩn (reference answer) và xác định câu nào giống hoặc gần giống đáp án chuẩn hơn.
@@ -39,22 +39,22 @@ Câu trả lời B: {answer_b}
 
 **Tiêu chí đánh giá:**
 1. Đối chiếu từng thông tin, ý chính, số liệu, tên riêng, liệt kê... giữa mỗi câu trả lời và đáp án chuẩn.
-2. Nếu hai câu trả lời đều đúng về ý nghĩa, dù diễn đạt khác nhau hoặc dùng từ khác, hãy chọn "TIE".
-3. Nếu một câu trả lời đúng hơn, đầy đủ hơn, sát đáp án chuẩn hơn thì chọn câu đó là WINNER.
-4. Nếu một câu trả lời sai hoặc thiếu ý quan trọng, điểm thấp hơn.
-5. Không quan tâm cách diễn đạt, chỉ quan tâm nội dung và độ chính xác.
+2. Nếu hai câu trả lời đều đúng về ý nghĩa, dù dùng từ khác, diễn đạt khác, hoặc thứ tự khác, hãy chọn "TIE".
+3. Không thiên vị cách diễn đạt, không ưu tiên câu trả lời dài/ngắn, chỉ quan tâm ý nghĩa và độ chính xác.
+4. Nếu một câu trả lời đúng hơn, đầy đủ hơn, sát đáp án chuẩn hơn thì chọn câu đó là WINNER.
+5. Nếu một câu trả lời sai hoặc thiếu ý quan trọng, điểm thấp hơn.
 
 **Chấm điểm từng câu trả lời (1-10):**
-- 10: Giống hệt hoặc rất gần về ý nghĩa so với đáp án chuẩn.
+- 10: Giống hệt hoặc rất gần về ý nghĩa so với đáp án chuẩn, kể cả khi diễn đạt khác mà ý nghĩa giống hoặc gần giống với đáp án chuẩn.
 - 7-9: Gần giống, chỉ thiếu hoặc thừa chi tiết nhỏ, không ảnh hưởng ý chính.
 - 4-6: Đúng một phần, thiếu hoặc sai một số ý quan trọng.
 - 1-3: Khác hoàn toàn, sai ý chính hoặc không liên quan.
 
 **Yêu cầu:**
-- Nếu cả hai đều đúng hoặc gần đúng về ý nghĩa, chọn "TIE".
+- Nếu cả hai đều đúng hoặc gần đúng về ý nghĩa, chọn "TIE" (kể cả khi cách diễn đạt khác nhau).
 - Nếu một câu đúng hơn, chọn "A" hoặc "B".
 - Giải thích rõ ràng (1-2 câu) vì sao chọn đáp án đó, chỉ ra điểm giống/khác chính.
-- Đánh giá công bằng, không thiên vị cách diễn đạt.
+- Đánh giá công bằng, không thiên vị cách diễn đạt, không thiên vị độ dài câu trả lời.
 
 **Định dạng trả lời (BẮT BUỘC):**
 ```
@@ -94,8 +94,8 @@ def call_judge(question, reference, answer_a, answer_b, retry=2):
             tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
             winner = "UNKNOWN"
             reason = ""
-            score_a = 0
-            score_b = 0
+            score_graphrag = 0
+            score_llm = 0
             winner_match = re.search(r'WINNER:\s*([ABT][A-Z]*)', result, re.IGNORECASE)
             if winner_match:
                 winner = winner_match.group(1).upper()
@@ -104,17 +104,20 @@ def call_judge(question, reference, answer_a, answer_b, retry=2):
             reason_match = re.search(r'REASON:\s*(.+?)(?=SCORE_|$)', result, re.DOTALL | re.IGNORECASE)
             if reason_match:
                 reason = reason_match.group(1).strip()
-            score_a_match = re.search(r'SCORE_A:\s*([1-9]|10)', result, re.IGNORECASE)
+            score_a_match = re.search(r'SCORE_A:\s*(10|[0-9])', result, re.IGNORECASE)
             if score_a_match:
-                score_a = int(score_a_match.group(1))
-            score_b_match = re.search(r'SCORE_B:\s*([1-9]|10)', result, re.IGNORECASE)
+                score_graphrag = int(score_a_match.group(1))
+            score_b_match = re.search(r'SCORE_B:\s*(10|[0-9])', result, re.IGNORECASE)
             if score_b_match:
-                score_b = int(score_b_match.group(1))
+                score_llm = int(score_b_match.group(1))
+            if score_graphrag >= 7 and score_llm >= 7 and winner in ["A", "B"]:
+                winner = "TIE"
+                reason += " (Cả hai đều gần giống đáp án chuẩn, chỉ khác điểm số nhỏ)"
             return {
                 'winner': winner,
                 'reason': reason,
-                'score_a': score_a,
-                'score_b': score_b,
+                'score_graphrag': score_graphrag,
+                'score_llm': score_llm,
                 'tokens': tokens,
                 'raw_response': result
             }
@@ -125,8 +128,8 @@ def call_judge(question, reference, answer_a, answer_b, retry=2):
             return {
                 'winner': 'ERROR',
                 'reason': str(e),
-                'score_a': 0,
-                'score_b': 0,
+                'score_graphrag': 0,
+                'score_llm': 0,
                 'tokens': 0,
                 'raw_response': ''
             }
@@ -206,25 +209,25 @@ def run_evaluation(data, sample_size=None, max_workers=5):
     save_results(results, a_wins, b_wins, ties, errors, total_tokens, is_final=True)
     return results
 
-def save_results(results, a_wins, b_wins, ties, errors, total_tokens, is_final=False):
+def save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=False):
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
     total = len(results)
-    avg_score_a = sum(r['judgment']['score_a'] for r in results) / total if total > 0 else 0
-    avg_score_b = sum(r['judgment']['score_b'] for r in results) / total if total > 0 else 0
+    avg_score_graphrag = sum(r['judgment']['score_graphrag'] for r in results) / total if total > 0 else 0
+    avg_score_llm = sum(r['judgment']['score_llm'] for r in results) / total if total > 0 else 0
     summary = {
         "status": "COMPLETED" if is_final else "IN_PROGRESS",
         "judge_model": JUDGE_MODEL,
         "total_evaluated": total,
-        "a_wins": a_wins,
-        "b_wins": b_wins,
+        "graphrag_wins": graphrag_wins,
+        "llm_wins": llm_wins,
         "ties": ties,
         "errors": errors,
-        "a_win_rate": round(a_wins / total * 100, 2) if total > 0 else 0,
-        "b_win_rate": round(b_wins / total * 100, 2) if total > 0 else 0,
+        "graphrag_win_rate": round(graphrag_wins / total * 100, 2) if total > 0 else 0,
+        "llm_win_rate": round(llm_wins / total * 100, 2) if total > 0 else 0,
         "tie_rate": round(ties / total * 100, 2) if total > 0 else 0,
-        "avg_score_a": round(avg_score_a, 2),
-        "avg_score_b": round(avg_score_b, 2),
+        "avg_score_graphrag": round(avg_score_graphrag, 2),
+        "avg_score_llm": round(avg_score_llm, 2),
         "total_tokens": total_tokens
     }
     summary_file = os.path.join(OUTPUT_DIR, 'summary.json')
@@ -236,14 +239,14 @@ def save_results(results, a_wins, b_wins, ties, errors, total_tokens, is_final=F
         print(f"{'='*60}")
         print(f"Total evaluated: {total}")
         print(f"\n📊 Win Rate:")
-        print(f"   A wins: {a_wins} ({summary['a_win_rate']}%)")
-        print(f"   B wins: {b_wins} ({summary['b_win_rate']}%)")
+        print(f"   GraphRAG wins: {graphrag_wins} ({summary['graphrag_win_rate']}%)")
+        print(f"   LLM wins: {llm_wins} ({summary['llm_win_rate']}%)")
         print(f"   Ties: {ties} ({summary['tie_rate']}%)")
         print(f"\n⭐ Average Scores (1-10):")
-        print(f"   A: {avg_score_a:.2f}")
-        print(f"   B: {avg_score_b:.2f}")
+        print(f"   GraphRAG: {avg_score_graphrag:.2f}")
+        print(f"   LLM: {avg_score_llm:.2f}")
         print(f"\n💰 Total tokens: {total_tokens:,}")
-        print(f"\n📁 Results saved to: {OUTPUT_DIR}")
+        print(f"\n📁 Results saved to: {OUTPUT_FILE}")
         print(f"{'='*60}")
 
 def main():
@@ -255,8 +258,7 @@ def main():
         return
     print("📥 Loading results...")
     paired_data = load_results()
-    print(f"✅ Loaded {len(paired_data)} question pairs")
-    run_evaluation(paired_data, sample_size=10)
+    run_evaluation(paired_data)
 
 if __name__ == "__main__":
     main()

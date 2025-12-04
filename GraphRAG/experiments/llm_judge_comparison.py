@@ -19,11 +19,11 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 # ============= PATHS =============
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 GRAPHRAG_RESULTS = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed/results.json')
-LLAMA_RESULTS = os.path.join(BASE_DIR, 'results/exp_deepseek/results.json')
+LLAMA_RESULTS = os.path.join(BASE_DIR, 'results/exp_llama/results.json')
 
-OUTPUT_DIR = os.path.join(BASE_DIR, 'results/judge')  # ← THÊM DÒNG NÀY
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/judge2') 
 
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results.json')
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results2.json')
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -44,22 +44,25 @@ Câu trả lời B: {answer_llm}
 
 **Tiêu chí đánh giá:**
 1. Đối chiếu từng thông tin, ý chính, số liệu, tên riêng, liệt kê... giữa mỗi câu trả lời và đáp án chuẩn.
-2. Đánh giá mức độ đầy đủ, chính xác, đúng thứ tự, đúng ngữ nghĩa so với đáp án chuẩn.
-3. Nếu cả hai đều đúng hoặc đều sai như nhau, chọn "TIE".
-4. Nếu một câu trả lời có thông tin thừa nhưng không làm sai ý, vẫn có thể coi là gần giống.
-5. Nếu một câu trả lời thiếu ý quan trọng hoặc có thông tin sai lệch, điểm thấp hơn.
-6. Không quan tâm cách diễn đạt, chỉ quan tâm nội dung và độ chính xác.
+2. Nếu hai câu trả lời đều đúng về ý nghĩa, dù dùng từ khác, diễn đạt khác, hoặc thứ tự khác, hãy chọn "TIE".
+3. Không thiên vị cách diễn đạt, không ưu tiên câu trả lời dài/ngắn, chỉ quan tâm ý nghĩa và độ chính xác.
+4. Nếu một câu trả lời đúng hơn, đầy đủ hơn, sát đáp án chuẩn hơn thì chọn câu đó là WINNER.
+5. Nếu một câu trả lời sai hoặc thiếu ý quan trọng, điểm thấp hơn.
 
 **Chấm điểm từng câu trả lời (1-10):**
-- 10: Giống hệt đáp án chuẩn, không thiếu ý nào.
-- 7-9: Gần giống, chỉ thiếu hoặc thừa chi tiết nhỏ, không ảnh hưởng ý chính.
+- 10: Giống hệt hoặc rất gần về ý nghĩa so với đáp án chuẩn, kể cả khi diễn đạt khác mà ý nghĩa giống hoặc gần giống với đáp án chuẩn.
+- 7-9: Gần giống nghĩa ý chính, chỉ thiếu hoặc thừa chi tiết nhỏ, không ảnh hưởng ý chính.
 - 4-6: Đúng một phần, thiếu hoặc sai một số ý quan trọng.
 - 1-3: Khác hoàn toàn, sai ý chính hoặc không liên quan.
 
 **Yêu cầu:**
-- Chọn câu trả lời GIỐNG đáp án chuẩn HƠN: "A", "B", hoặc "TIE" (ngang nhau).
+- Nếu cả hai đều đúng hoặc gần đúng về ý nghĩa, chọn "TIE" (kể cả khi cách diễn đạt khác nhau).
+- Nếu một câu đúng hơn, chọn "A" hoặc "B".
 - Giải thích rõ ràng (1-2 câu) vì sao chọn đáp án đó, chỉ ra điểm giống/khác chính.
-- Đánh giá công bằng, không thiên vị cách diễn đạt.
+- Đánh giá công bằng, không thiên vị cách diễn đạt, không thiên vị độ dài câu trả lời.
+- Tuyệt đối phải dựa vào đáp án chuẩn (reference): {reference} để đánh giá.
+- Không được tự bổ sung, suy diễn, hoặc sáng tạo thông tin ngoài đáp án chuẩn.
+- Nếu đáp án chuẩn không đủ rõ, chỉ đánh giá dựa trên những gì có sẵn, không phán đoán thêm.
 
 **Định dạng trả lời (BẮT BUỘC):**
 ```
@@ -97,7 +100,7 @@ def call_judge(question, reference, answer_graphrag, answer_llm, retry=2):
             response = client.chat.completions.create(
                 model=JUDGE_MODEL,
                 messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,  # ← Giảm xuống 0.2 để đánh giá nhất quán hơn
+                temperature=0.2,
                 max_tokens=300
             )
             
@@ -122,15 +125,19 @@ def call_judge(question, reference, answer_graphrag, answer_llm, retry=2):
                 reason = reason_match.group(1).strip()
             
             # Tìm SCORE_A (1-10)
-            score_a_match = re.search(r'SCORE_A:\s*([0-9]|10)', result, re.IGNORECASE)
+            score_a_match = re.search(r'SCORE_A:\s*(10|[0-9])', result, re.IGNORECASE)
             if score_a_match:
                 score_a = int(score_a_match.group(1))
-            
-            # Tìm SCORE_B (1-10)
-            score_b_match = re.search(r'SCORE_B:\s*([0-9]|10)', result, re.IGNORECASE)
+
+            score_b_match = re.search(r'SCORE_B:\s*(10|[0-9])', result, re.IGNORECASE)
             if score_b_match:
                 score_b = int(score_b_match.group(1))
             
+            # Nếu cả hai đều đúng (điểm >=7) và khác điểm, cho là hòa
+            if score_a >= 7 and score_b >= 7 and winner in ["A", "B"]:
+                winner = "TIE"
+                reason += " (Cả hai đều gần giống đáp án chuẩn, chỉ khác điểm số nhỏ)"
+
             return {
                 'winner': winner,
                 'reason': reason,
