@@ -1,0 +1,172 @@
+[
+  {
+    "id": "0",
+    "question": "Phần nào của cây Đề được dùng làm thuốc?",
+    "reference_answer": "Lá - cortex, Ficus et folium fici religiosae., Quả, Vỏ cây",
+    "answer_a": "Lá - cortex, Ficus et folium fici religiosae., Quả, Vỏ cây",
+    "answer_b": "Vỏ cây và lá cây Đề được dùng làm thuốc trong y học cổ truyền.",
+    "token_usage_a": 623,
+    "token_usage_b": 100,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn, bao gồm cả lá, quả và vỏ cây, trong khi câu trả lời B chỉ đề cập đến vỏ cây và lá cây.",
+      "score_a": 1,
+      "score_b": 7,
+      "tokens": 624,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn, bao gồm cả lá, quả và vỏ cây, trong khi câu trả lời B chỉ đề cập đến vỏ cây và lá cây.\nSCORE_A: 10\nSCORE_B: 7"
+    }
+  },
+  {
+    "id": "2",
+    "question": "Húng lũi dùng phần nào của cây?",
+    "reference_answer": "Cành lá - ramulus menthae aquaticae",
+    "answer_a": "Cành lá - ramulus menthae aquaticae",
+    "answer_b": "Húng lũi thường dùng **lá và ngọn non** để làm thuốc hoặc gia vị.",
+    "token_usage_a": 601,
+    "token_usage_b": 98,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn, trong khi câu trả lời B dù đúng về ý nghĩa nhưng không cung cấp thông tin đầy đủ và chính xác như đáp án chuẩn.",
+      "score_a": 1,
+      "score_b": 8,
+      "tokens": 604,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn, trong khi câu trả lời B dù đúng về ý nghĩa nhưng không cung cấp thông tin đầy đủ và chính xác như đáp án chuẩn.\nSCORE_A: 10\nSCORE_B: 8"
+    }
+  },
+  {
+    "id": "1",
+    "question": "Huyết rồng có tính vị gì?",
+    "reference_answer": "Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt.",
+    "answer_a": "Huyết rồng có vị đắng ngọt, tính ấm, có tác dụng bổ khí huyết, thông kinh lạc, mạnh gân cốt.",
+    "answer_b": "Huyết rồng (máu rồng) có vị ngọt, mặn, tính bình, không độc. Công dụng chính là hoạt huyết, chỉ huyết, sinh cơ.",
+    "token_usage_a": 637,
+    "token_usage_b": 124,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn về vị, tính và tác dụng của huyết rồng, trong khi câu trả lời B khác biệt hoàn toàn về vị, tính và công dụng.",
+      "score_a": 1,
+      "score_b": 1,
+      "tokens": 659,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về vị, tính và tác dụng của huyết rồng, trong khi câu trả lời B khác biệt hoàn toàn về vị, tính và công dụng.\nSCORE_A: 10\nSCORE_B: 1"
+    }
+  },
+  {
+    "id": "4",
+    "question": "Cây Nấm sò dùng để điều trị bệnh gì?",
+    "reference_answer": "Hạ cholesterol, Trừ u bướu, Lưng đùi lạnh đau, Tay chân yếu mỏi, Lỵ, Ỉa chảy, Xuất huyết, Hạ huyết áp",
+    "answer_a": "Hạ cholesterol, Trừ u bướu, Lưng đùi lạnh đau, Tay chân yếu mỏi, Lỵ, Ỉa chảy, Xuất huyết, Hạ huyết áp",
+    "answer_b": "Nấm sò có tác dụng hỗ trợ giảm cholesterol, tăng cường miễn dịch và chống oxy hóa, thường dùng trong phòng ngừa tim mạch, tiểu đường.",
+    "token_usage_a": 703,
+    "token_usage_b": 132,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn về các bệnh mà cây Nấm sò dùng để điều trị, trong khi Câu trả lời B chỉ đề cập đến một số tác dụng hỗ trợ và phòng ngừa chung.",
+      "score_a": 1,
+      "score_b": 4,
+      "tokens": 693,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về các bệnh mà cây Nấm sò dùng để điều trị, trong khi Câu trả lời B chỉ đề cập đến một số tác dụng hỗ trợ và phòng ngừa chung.\nSCORE_A: 10\nSCORE_B: 4"
+    }
+  },
+  {
+    "id": "3",
+    "question": "Bộ phận dùng của Dền leo là gì?",
+    "reference_answer": "Rễ - folium et radix deeringiae., Lá",
+    "answer_a": "Rễ - folium et radix deeringiae, Lá",
+    "answer_b": "Bộ phận dùng của Dền leo (Amaranthus viridis) thường là **toàn cây** (thân, lá, rễ), chủ yếu dùng lá và ngọn non làm thuốc hoặc rau ăn.",
+    "token_usage_a": 605,
+    "token_usage_b": 132,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn về bộ phận dùng của Dền leo, bao gồm cả rễ và lá, trong khi câu trả lời B mặc dù đúng nhưng cung cấp thông tin rộng hơn và không hoàn toàn trùng khớp với đáp án chuẩn.",
+      "score_a": 1,
+      "score_b": 8,
+      "tokens": 649,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về bộ phận dùng của Dền leo, bao gồm cả rễ và lá, trong khi câu trả lời B mặc dù đúng nhưng cung cấp thông tin rộng hơn và không hoàn toàn trùng khớp với đáp án chuẩn.\nSCORE_A: 10\nSCORE_B: 8"
+    }
+  },
+  {
+    "id": "7",
+    "question": "Cây thuốc Chuối cô đơn điều trị bệnh nào?",
+    "reference_answer": "Phụ nữ có thai bị phù thũng, Phù",
+    "answer_a": "Phụ nữ có thai bị phù thũng, Phù",
+    "answer_b": "Cây chuối cô đơn (Helicteres hirsuta) thường được dùng trong y học cổ truyền để **điều trị viêm gan, vàng da** và **giải độc gan**. Lá và rễ có tác dụng mát gan, lợi mật.",
+    "token_usage_a": 605,
+    "token_usage_b": 148,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn, trong khi Câu trả lời B cung cấp thông tin không liên quan đến đáp án chuẩn.",
+      "score_a": 1,
+      "score_b": 1,
+      "tokens": 631,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn, trong khi Câu trả lời B cung cấp thông tin không liên quan đến đáp án chuẩn.\nSCORE_A: 10\nSCORE_B: 1"
+    }
+  },
+  {
+    "id": "5",
+    "question": "Cây Mai chiếu thuỷ có công dụng gì?",
+    "reference_answer": "Ở Campuchia, hoa của Mai chiến thuỷ có mùi thơm của hoa nhài,được dùng để ướp thơm nước phép.",
+    "answer_a": "Ở Campuchia, hoa của Mai chiến thuỷ có mùi thơm của hoa nhài,được dùng để ướp thơm nước phép.",
+    "answer_b": "Cây mai chiếu thủy trong y học cổ truyền thường được dùng để **giải độc, tiêu viêm, hỗ trợ điều trị mụn nhọt và các bệnh ngoài da**. Lá và rễ có thể sắc uống hoặc đắp ngoài.",
+    "token_usage_a": 641,
+    "token_usage_b": 149,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn về công dụng của hoa Mai chiếu thuỷ, trong khi Câu trả lời B cung cấp thông tin khác về công dụng của cây trong y học cổ truyền.",
+      "score_a": 1,
+      "score_b": 1,
+      "tokens": 675,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về công dụng của hoa Mai chiếu thuỷ, trong khi Câu trả lời B cung cấp thông tin khác về công dụng của cây trong y học cổ truyền.\nSCORE_A: 10\nSCORE_B: 1"
+    }
+  },
+  {
+    "id": "6",
+    "question": "Khúng khéng dùng liều lượng như thế nào?",
+    "reference_answer": "Ngày dùng 3-5g ngâm rượu uống.",
+    "answer_a": "Ngày dùng 3-5g ngâm rượu uống.",
+    "answer_b": "Khúng khéng (Hovenia dulcis) thường dùng 10-15g khô/ngày, sắc uống. Liều tươi có thể dùng 30-60g.",
+    "token_usage_a": 606,
+    "token_usage_b": 119,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A giống hệt đáp án chuẩn về liều lượng và cách sử dụng, trong khi Câu trả lời B cung cấp thông tin khác biệt về liều lượng và phương pháp sử dụng.",
+      "score_a": 1,
+      "score_b": 2,
+      "tokens": 635,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A giống hệt đáp án chuẩn về liều lượng và cách sử dụng, trong khi Câu trả lời B cung cấp thông tin khác biệt về liều lượng và phương pháp sử dụng.\nSCORE_A: 10\nSCORE_B: 2"
+    }
+  },
+  {
+    "id": "8",
+    "question": "Họ Dứa mỹ - agavaceae có những cây thuốc nào?",
+    "reference_answer": "Dứa Mỹ, Dứa Mỹ lá nhỏ, Dứa sợi, Dứa sợi gai nhỏ, Huệ",
+    "answer_a": "Dứa Mỹ, Dứa Mỹ lá nhỏ, Dứa sợi, Dứa sợi gai nhỏ, Huệ, Thùa",
+    "answer_b": "Họ Dứa Mỹ (Agavaceae) có một số cây thuốc như **cây Nha đam (Aloe vera)** (dưỡng da, nhuận tràng) và **cây Thùa (Agave spp.)** (kháng viêm, lợi tiểu).",
+    "token_usage_a": 639,
+    "token_usage_b": 152,
+    "judgment": {
+      "winner": "A",
+      "reason": "Câu trả lời A gần giống với đáp án chuẩn, chỉ thừa thêm thông tin về \"Thùa\" nhưng vẫn bao gồm tất cả các cây thuốc được liệt kê trong đáp án chuẩn, trong khi Câu trả lời B đưa ra thông tin không liên quan đến đáp án chuẩn.",
+      "score_a": 8,
+      "score_b": 2,
+      "tokens": 690,
+      "raw_response": "WINNER: A\nREASON: Câu trả lời A gần giống với đáp án chuẩn, chỉ thừa thêm thông tin về \"Thùa\" nhưng vẫn bao gồm tất cả các cây thuốc được liệt kê trong đáp án chuẩn, trong khi Câu trả lời B đưa ra thông tin không liên quan đến đáp án chuẩn.\nSCORE_A: 8\nSCORE_B: 2"
+    }
+  },
+  {
+    "id": "9",
+    "question": "Cây Cỏ xạ hương thuộc họ thực vật nào?",
+    "reference_answer": "Hoa môi -lamiaceae",
+    "answer_a": "Hoa môi -lamiaceae",
+    "answer_b": "Cây Cỏ xạ hương (thyme) thuộc họ Hoa môi (Lamiaceae).",
+    "token_usage_a": 596,
+    "token_usage_b": 102,
+    "judgment": {
+      "winner": "TIE",
+      "reason": "Cả hai câu trả lời đều đúng về ý nghĩa, chỉ khác nhau về cách diễn đạt, với Câu trả lời A giống hệt đáp án chuẩn và Câu trả lời B cung cấp thêm thông tin về tên gọi khác của cây Cỏ xạ hương.",
+      "score_a": 1,
+      "score_b": 1,
+      "tokens": 616,
+      "raw_response": "WINNER: TIE\nREASON: Cả hai câu trả lời đều đúng về ý nghĩa, chỉ khác nhau về cách diễn đạt, với Câu trả lời A giống hệt đáp án chuẩn và Câu trả lời B cung cấp thêm thông tin về tên gọi khác của cây Cỏ xạ hương.\nSCORE_A: 10\nSCORE_B: 10"
+    }
+  }
+]

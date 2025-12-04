@@ -5,6 +5,7 @@ from openai import OpenAI
 from dotenv import load_dotenv
 from tqdm import tqdm
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 load_dotenv()
 
@@ -19,41 +20,53 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 GRAPHRAG_RESULTS = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed/results.json')
 LLAMA_RESULTS = os.path.join(BASE_DIR, 'results/exp_deepseek/results.json')
+
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/judge')  # ← THÊM DÒNG NÀY
+
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results.json')
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
 # ============= LLM JUDGE PROMPT =============
-JUDGE_PROMPT_TEMPLATE = """Bạn là chuyên gia y học cổ truyền, nhiệm vụ đánh giá chất lượng câu trả lời.
+JUDGE_PROMPT_TEMPLATE = """Bạn là chuyên gia đánh giá câu trả lời cho bài toán hỏi đáp tự động. 
+Nhiệm vụ của bạn là so sánh hai câu trả lời với đáp án chuẩn (reference answer) và xác định câu nào giống hoặc gần giống đáp án chuẩn hơn.
 
-**Câu hỏi:** {question}
+--------------------
+Câu hỏi: {question}
 
-**Câu trả lời tham khảo (Reference):** {reference}
+Đáp án chuẩn (reference): {reference}
 
-**Câu trả lời A (GraphRAG):** {answer_graphrag}
+Câu trả lời A: {answer_graphrag}
 
-**Câu trả lời B (LLM thuần):** {answer_llm}
+Câu trả lời B: {answer_llm}
+--------------------
 
----
+**Tiêu chí đánh giá:**
+1. Đối chiếu từng thông tin, ý chính, số liệu, tên riêng, liệt kê... giữa mỗi câu trả lời và đáp án chuẩn.
+2. Đánh giá mức độ đầy đủ, chính xác, đúng thứ tự, đúng ngữ nghĩa so với đáp án chuẩn.
+3. Nếu cả hai đều đúng hoặc đều sai như nhau, chọn "TIE".
+4. Nếu một câu trả lời có thông tin thừa nhưng không làm sai ý, vẫn có thể coi là gần giống.
+5. Nếu một câu trả lời thiếu ý quan trọng hoặc có thông tin sai lệch, điểm thấp hơn.
+6. Không quan tâm cách diễn đạt, chỉ quan tâm nội dung và độ chính xác.
 
-**Tiêu chí đánh giá (thang điểm 1-5):**
-1. **Độ chính xác**: Thông tin có đúng với y học cổ truyền không?
-2. **Độ đầy đủ**: Trả lời có bao quát các khía cạnh trong câu hỏi không?
-3. **Độ cụ thể**: Có đưa ra thông tin chi tiết (tên cây, bệnh, liều dùng...) không?
-4. **Tính liên quan**: Có trả lời đúng trọng tâm câu hỏi không?
+**Chấm điểm từng câu trả lời (1-10):**
+- 10: Giống hệt đáp án chuẩn, không thiếu ý nào.
+- 7-9: Gần giống, chỉ thiếu hoặc thừa chi tiết nhỏ, không ảnh hưởng ý chính.
+- 4-6: Đúng một phần, thiếu hoặc sai một số ý quan trọng.
+- 1-3: Khác hoàn toàn, sai ý chính hoặc không liên quan.
 
 **Yêu cầu:**
-- So sánh 2 câu trả lời A và B
-- Chọn câu trả lời TốT HƠN: "A", "B", hoặc "TIE" (ngang nhau)
-- Giải thích ngắn gọn lý do (1-2 câu)
+- Chọn câu trả lời GIỐNG đáp án chuẩn HƠN: "A", "B", hoặc "TIE" (ngang nhau).
+- Giải thích rõ ràng (1-2 câu) vì sao chọn đáp án đó, chỉ ra điểm giống/khác chính.
+- Đánh giá công bằng, không thiên vị cách diễn đạt.
 
 **Định dạng trả lời (BẮT BUỘC):**
 ```
 WINNER: [A/B/TIE]
-REASON: [Lý do ngắn gọn]
-SCORE_A: [1-5]
-SCORE_B: [1-5]
+REASON: [Giải thích ngắn gọn, chỉ ra điểm giống/khác chính]
+SCORE_A: [1-10]
+SCORE_B: [1-10]
 ```
 
 Trả lời:"""
@@ -84,14 +97,13 @@ def call_judge(question, reference, answer_graphrag, answer_llm, retry=2):
             response = client.chat.completions.create(
                 model=JUDGE_MODEL,
                 messages=[{"role": "user", "content": prompt}],
-                temperature=0.3,  # Thấp để đánh giá ổn định
+                temperature=0.2,  # ← Giảm xuống 0.2 để đánh giá nhất quán hơn
                 max_tokens=300
             )
             
             result = response.choices[0].message.content.strip()
             tokens = response.usage.total_tokens if hasattr(response, 'usage') else 0
             
-            # Parse kết quả
             winner = "UNKNOWN"
             reason = ""
             score_a = 0
@@ -109,13 +121,13 @@ def call_judge(question, reference, answer_graphrag, answer_llm, retry=2):
             if reason_match:
                 reason = reason_match.group(1).strip()
             
-            # Tìm SCORE_A
-            score_a_match = re.search(r'SCORE_A:\s*([0-5])', result, re.IGNORECASE)
+            # Tìm SCORE_A (1-10)
+            score_a_match = re.search(r'SCORE_A:\s*([0-9]|10)', result, re.IGNORECASE)
             if score_a_match:
                 score_a = int(score_a_match.group(1))
             
-            # Tìm SCORE_B
-            score_b_match = re.search(r'SCORE_B:\s*([0-5])', result, re.IGNORECASE)
+            # Tìm SCORE_B (1-10)
+            score_b_match = re.search(r'SCORE_B:\s*([0-9]|10)', result, re.IGNORECASE)
             if score_b_match:
                 score_b = int(score_b_match.group(1))
             
@@ -143,38 +155,36 @@ def call_judge(question, reference, answer_graphrag, answer_llm, retry=2):
 
 
 def load_results():
-    """Load kết quả từ 2 experiments"""
+    """Load kết quả từ 2 experiments, ghép theo id"""
     with open(GRAPHRAG_RESULTS, 'r', encoding='utf-8') as f:
         graphrag_data = json.load(f)
-    
     with open(LLAMA_RESULTS, 'r', encoding='utf-8') as f:
         llama_data = json.load(f)
-    
-    # Tạo dict để map theo question
-    graphrag_dict = {item['question']: item for item in graphrag_data}
-    llama_dict = {item['question']: item for item in llama_data}
-    
-    # Chỉ lấy những câu có trong cả 2
-    common_questions = set(graphrag_dict.keys()) & set(llama_dict.keys())
-    
+
+    # Tạo dict theo id (chuyển về str cho chắc)
+    graphrag_dict = {str(item['id']): item for item in graphrag_data if 'id' in item}
+    llama_dict = {str(item['id']): item for item in llama_data if 'id' in item}
+
+    # Lấy giao các id có ở cả 2 file
+    common_ids = set(graphrag_dict.keys()) & set(llama_dict.keys())
+
     paired_data = []
-    for question in common_questions:
-        g_item = graphrag_dict[question]
-        l_item = llama_dict[question]
-        
+    for id_ in sorted(common_ids, key=int):
+        g_item = graphrag_dict[id_]
+        l_item = llama_dict[id_]
         paired_data.append({
-            'question': question,
+            'id': id_,
+            'question': g_item.get('question', ''),
             'reference_answer': g_item.get('reference_answer', ''),
             'graphrag_answer': g_item.get('generated_answer', ''),
             'graphrag_status': g_item.get('status', 'unknown'),
             'llm_answer': l_item.get('generated_answer', ''),
             'question_type': g_item.get('question_type', 'unknown')
         })
-    
     return paired_data
 
 
-def run_evaluation(data, sample_size=None):
+def run_evaluation(data, sample_size=None, max_workers=5):
     """Chạy đánh giá"""
     if sample_size:
         data = data[:sample_size]
@@ -189,51 +199,47 @@ def run_evaluation(data, sample_size=None):
     
     print(f"🔍 Evaluating {len(data)} question pairs...")
     
-    for idx, item in enumerate(tqdm(data, desc="Judging")):
+    def judge_one(item):
         question = item['question']
         reference = item['reference_answer']
         answer_graphrag = item['graphrag_answer']
         answer_llm = item['llm_answer']
-        
-        # Gọi judge
         judgment = call_judge(question, reference, answer_graphrag, answer_llm)
-        
-        # Cập nhật thống kê
-        winner = judgment['winner']
-        if winner == 'A':
-            graphrag_wins += 1
-        elif winner == 'B':
-            llm_wins += 1
-        elif winner == 'TIE':
-            ties += 1
-        else:
-            errors += 1
-        
-        total_tokens += judgment['tokens']
-        
-        # Lưu kết quả
-        result_entry = {
-            'id': idx + 1,
-            'question': question,
-            'question_type': item['question_type'],
-            'reference_answer': reference,
-            'graphrag_answer': answer_graphrag,
-            'graphrag_status': item['graphrag_status'],
-            'llm_answer': answer_llm,
+        return {
+            'item': item,
             'judgment': judgment
         }
-        
-        results.append(result_entry)
-        
-        # Checkpoint mỗi 50 câu
-        if (idx + 1) % 50 == 0:
-            save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=False)
-        
-        time.sleep(0.5)  # Tránh rate limit
-    
-    # Lưu kết quả cuối cùng
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = [executor.submit(judge_one, item) for item in data]
+        for idx, future in enumerate(tqdm(as_completed(futures), total=len(futures), desc="Judging")):
+            res = future.result()
+            item = res['item']
+            judgment = res['judgment']
+            winner = judgment['winner']
+            if winner == 'A':
+                graphrag_wins += 1
+            elif winner == 'B':
+                llm_wins += 1
+            elif winner == 'TIE':
+                ties += 1
+            else:
+                errors += 1
+            total_tokens += judgment['tokens']
+            result_entry = {
+                'id': idx + 1,
+                'question': item['question'],
+                'question_type': item['question_type'],
+                'reference_answer': item['reference_answer'],
+                'graphrag_answer': item['graphrag_answer'],
+                'graphrag_status': item['graphrag_status'],
+                'llm_answer': item['llm_answer'],
+                'judgment': judgment
+            }
+            results.append(result_entry)
+            if (idx + 1) % 50 == 0:
+                save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=False)
     save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=True)
-    
     return results
 
 
@@ -319,9 +325,7 @@ def main():
     
     print(f"✅ Loaded {len(paired_data)} question pairs")
     
-    # ✅ TEST VỚI 10 CÂU TRƯỚC
-    print("\n⚠️  Running TEST mode with 10 samples...")
-    run_evaluation(paired_data, sample_size=10)  # ← THÊM DÒNG NÀY
+    run_evaluation(paired_data)
 
 if __name__ == "__main__":
     main()

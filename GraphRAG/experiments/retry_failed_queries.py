@@ -5,7 +5,7 @@ import time
 from tqdm import tqdm
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from GraphRAG.experiments.run_experiment2 import GraphRAG_Experiment3
+from GraphRAG.experiments.exp2.run_experiment2 import GraphRAG_Experiment3
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RESULTS_FILE = os.path.join(BASE_DIR, 'results/experiment3_llm_generation/results.json')
