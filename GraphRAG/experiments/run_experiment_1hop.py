@@ -28,11 +28,11 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hopv2.json')
-OUTPUT_DIR = os.path.join(BASE_DIR, 'Result_1hop/experiment3_deepseek_generation_debug')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'Result_1hop/experiment3_deepseek_generation')
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-3fpPielnLmiq9jcFgKJTJw"
-MODEL_NAME = "DeepSeek-V3"
+API_KEY = "sk-lbEdGojFCOlncv-o0NFbuA"
+MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 
@@ -382,7 +382,7 @@ def main():
     print(f"✅ Loaded {len(data)} queries from {DATA_BENCHMARK}")
     
     exp = GraphRAG_Experiment3()
-    exp.run(data, test_size= 1)
+    exp.run(data)
 
 
 if __name__ == "__main__":

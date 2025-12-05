@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = os.getenv("FPT_API_KEY")
+API_KEY = "sk-C0_lCU7AVwURXqM4KNH3Vw"
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")

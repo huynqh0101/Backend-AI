@@ -18,12 +18,12 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 
 # ============= PATHS =============
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-GRAPHRAG_RESULTS = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed/results.json')
-LLAMA_RESULTS = os.path.join(BASE_DIR, 'results/exp_llama/results.json')
 
-OUTPUT_DIR = os.path.join(BASE_DIR, 'results/judge2') 
+GRAPHRAG_RESULTS = os.path.join(BASE_DIR, "results", "exp_deepseek", "results_2hop.json")
+LLAMA_RESULTS = os.path.join(BASE_DIR, "results", "experiment3_2hop_mixed_deepseek", "results.json")
 
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results2.json')
+OUTPUT_DIR = os.path.join(BASE_DIR, "results", "judge2")
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "judge_results2.json")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -191,7 +191,7 @@ def load_results():
     return paired_data
 
 
-def run_evaluation(data, sample_size=None, max_workers=5):
+def run_evaluation(data, sample_size=None, max_workers=2):
     """Chạy đánh giá"""
     if sample_size:
         data = data[:sample_size]
@@ -244,7 +244,7 @@ def run_evaluation(data, sample_size=None, max_workers=5):
                 'judgment': judgment
             }
             results.append(result_entry)
-            if (idx + 1) % 50 == 0:
+            if (idx + 1) % 10 == 0:
                 save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=False)
     save_results(results, graphrag_wins, llm_wins, ties, errors, total_tokens, is_final=True)
     return results

@@ -1,8 +1,8 @@
 {
   "status": "COMPLETED",
   "total_queries": 11548,
-  "success_from_kg": 8660,
-  "fallback_to_llm": 2888,
+  "success_from_kg": 9486,
+  "fallback_to_llm": 2062,
   "total_answered": 11548,
   "failed": 0,
   "total_tokens": 3897400,

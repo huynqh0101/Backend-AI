@@ -10,19 +10,20 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = os.getenv("FPT_API_KEY")
+API_KEY = "sk-lbEdGojFCOlncv-o0NFbuA"
 JUDGE_MODEL = "Llama-3.3-70B-Instruct"
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 
 # ============= PATHS =============
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RESULTS_A = os.path.join(BASE_DIR, 'Result_1hop/experiment3_llama_generation/results.json')
-RESULTS_B = os.path.join(BASE_DIR, 'Result_1hop/llama_zero_shot_v2.json')
+
+RESULTS_A = os.path.join(BASE_DIR, "Result_1hop", "experiment3_deepseek_generation", "results.json")
+RESULTS_B = os.path.join(BASE_DIR, "Result_1hop", "deepseek_zero_shot_v2.json")
 
 OUTPUT_DIR = os.path.join(BASE_DIR, 'Result_1hop')
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results_1hop_llama.json')
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'judge_results_1hop_deepseek.json')
 
 JUDGE_PROMPT_TEMPLATE = """Bạn là chuyên gia đánh giá câu trả lời cho bài toán hỏi đáp tự động. 
 Nhiệm vụ của bạn là so sánh hai câu trả lời với đáp án chuẩn (reference answer) và xác định câu nào giống hoặc gần giống đáp án chuẩn hơn.
@@ -157,7 +158,7 @@ def load_results():
         })
     return paired_data
 
-def run_evaluation(data, sample_size=None, max_workers=5):
+def run_evaluation(data, sample_size=None, max_workers=3):
     if sample_size:
         data = data[:sample_size]
     results = []

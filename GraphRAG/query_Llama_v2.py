@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = os.getenv("FPT_API_KEY")
+API_KEY = "sk-lbEdGojFCOlncv-o0NFbuA"
 MODEL_NAME = "DeepSeek-V3"
 
 NEO4J_URI = os.getenv("NEO4J_URI")

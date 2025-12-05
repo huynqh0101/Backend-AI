@@ -3,6 +3,7 @@ import os
 import sys
 from tqdm import tqdm
 from dotenv import load_dotenv
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from query_Llama_v3 import (
@@ -136,24 +137,16 @@ def main():
     success_count = 0
     still_failed_count = 0
     
-    for item in tqdm(failed_queries, desc="Retrying"):
-        try:
-            log = retry_query(item)
+    max_workers = 5  # hoặc cao hơn nếu quota tốt
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = [executor.submit(retry_query, item) for item in failed_queries]
+        for future in tqdm(as_completed(futures), total=len(futures), desc="Retrying", unit="sample"):
+            log = future.result()
             retry_logs.append(log)
-            
             if log['retry_status'] == 'success':
                 success_count += 1
             else:
                 still_failed_count += 1
-                
-        except Exception as e:
-            print(f"\n❌ Error at ID {item['id']}: {e}")
-            retry_logs.append({
-                'id': item['id'],
-                'question': item['question'],
-                'error': str(e),
-                'retry_status': 'error'
-            })
     
     # 4. Tạo dict để tra cứu nhanh
     retry_dict = {log['id']: log for log in retry_logs}
