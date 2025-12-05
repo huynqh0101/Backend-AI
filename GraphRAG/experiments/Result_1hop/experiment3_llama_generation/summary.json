@@ -8,9 +8,9 @@
   },
   "total_tokens": 7747419,
   "retry_stats": {
-    "total_retried": 8,
+    "total_retried": 0,
     "retry_success": 0,
-    "llm_fallback_used": 0,
-    "still_failed": 8
+    "llm_fallback_used": 8,
+    "still_failed": 0
   }
 }

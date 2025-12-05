@@ -8,7 +8,7 @@ load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
 API_KEY = os.getenv("FPT_API_KEY")
-MODEL_NAME = "Llama-3.3-70B-Instruct"
+MODEL_NAME = "DeepSeek-V3"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USER = os.getenv("NEO4J_USER")

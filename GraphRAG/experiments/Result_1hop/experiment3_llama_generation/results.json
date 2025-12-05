@@ -16196,10 +16196,10 @@
     "cypher_query": "MATCH (c:CÂY_THUỐC) WHERE toLower(c.tên_chính) = toLower('gáo') RETURN c.liều_dùng",
     "query_results": [
       {
-        "c.liều_dùng": ""
+        "c.liều_dùng": "Dùng rễ 15-30g, hoa và quả 10-15g, sắc nước uống."
       }
     ],
-    "generated_answer": "",
+    "generated_answer": "Dùng rễ 15-30g, hoa và quả 10-15g, sắc nước uống.",
     "reference_answer": "Dùng rễ 15-30g, hoa và quả 10-15g, sắc nước uống.",
     "BLEU": 0.0,
     "ROUGE": 0.0,
@@ -39299,7 +39299,7 @@
     "question": "Liều lượng thích hợp cho Cơm cháy là gì?",
     "cypher_query": "MATCH (bt:BÀI_THUỐC) WHERE toLower(bt.tên_bài_thuốc) = toLower('Cơm cháy') RETURN bt.liều_lượng_cách_dùng",
     "query_results": [],
-    "generated_answer": "",
+    "generated_answer": "Liều dùng 30-60g, dạng thuốc sắc.",
     "reference_answer": "Liều dùng 30-60g, dạng thuốc sắc.",
     "BLEU": 0.0,
     "ROUGE": 0.0,
@@ -65567,7 +65567,7 @@
     "question": "Nấm độc xanh đen dùng để chữa bệnh gì?",
     "cypher_query": "MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH) \nWHERE toLower(c.tên_chính) = toLower('Nấm độc xanh đen') \nRETURN b.tên_bệnh",
     "query_results": [],
-    "generated_answer": "",
+    "generated_answer": "Nấm rất độc, chỉ ăn phải vài mg (0,001-0,005g) hoặc một miếng thể quả nấm to bằng đầu ngón tay là có thể làm chết một người lớn.",
     "reference_answer": "Nấm rất độc, chỉ ăn phải vài mg (0,001-0,005g) hoặc một miếng thể quả nấm to bằng đầu ngón tay là có thể làm chết một người lớn. Triệu chứng ngộ độc xuất hiện sau khi ăn nấm 5-12 giờ: nôn mửa, đau quặn ở bụng, đi ỉa ra máu và mũi, nhiều mồ hôi, các triệu chứng mất Cl, K, Na, hạ đường huyết, thoái hoá mỡ ở gan, ức chế vài enzym và vòng Krebs. Để cấp cứu, người ta truyền huyết thanh mặn có natribicarbonat, tăng cường chức năng của thận, uống kháng sinh để tránh bội nhiễm. Điều trị tiếp vitamin C, acid thioctic và coenzym A, NAD và vitamin B1. Ghi chú: Còn có một loài Nấm độc trắng – Amanita verna Fr.. ex Bull.., có mũ, chân đều màu trắng cũng là loài nấm rất độc.",
     "BLEU": 0.0,
     "ROUGE": 0.0,

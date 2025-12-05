@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETED",
+  "judge_model": "Llama-3.3-70B-Instruct",
+  "total_evaluated": 11934,
+  "graphrag_wins": 10052,
+  "llm_wins": 301,
+  "ties": 1581,
+  "errors": 0,
+  "graphrag_win_rate": 84.23,
+  "llm_win_rate": 2.52,
+  "tie_rate": 13.25,
+  "avg_score_graphrag": 9.64,
+  "avg_score_llm": 2.85,
+  "total_tokens": 8909090
+}

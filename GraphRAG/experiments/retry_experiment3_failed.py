@@ -17,7 +17,7 @@ from query_Llama_v3 import (
 load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RESULTS_FILE = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed/results.json')
+RESULTS_FILE = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed_deepseek/results.json')
 OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_retry')
 RETRY_LOG_FILE = os.path.join(OUTPUT_DIR, 'retry_log.json')
 

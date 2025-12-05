@@ -20,11 +20,11 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/dongyi_all_questions.json')
-OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'results/experiment3_2hop_mixed_deepseek')
 CHECKPOINT_FILE = os.path.join(OUTPUT_DIR, 'checkpoint.json')
 DETAILED_LOG_FILE = os.path.join(OUTPUT_DIR, 'detailed_log.json')
 
-MODEL_NAME = "Llama-3.3-70B-Instruct"
+MODEL_NAME = "DeepSeek-V3"
 
 
 class GraphRAG_Experiment3_Advanced:
