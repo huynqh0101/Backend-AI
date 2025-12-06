@@ -1,6 +1,5 @@
 {
   "status": "COMPLETED",
-  "judge_model": "Llama-3.3-70B-Instruct",
   "total_evaluated": 11548,
   "graphrag_wins": 6817,
   "llm_wins": 2976,

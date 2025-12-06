@@ -1,5 +1,7 @@
 import os
 import re
+import time
+import json
 from openai import OpenAI
 from neo4j import GraphDatabase
 from dotenv import load_dotenv
@@ -7,15 +9,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-lbEdGojFCOlncv-o0NFbuA"
-MODEL_NAME = "DeepSeek-V3"
+API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
+MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USER = os.getenv("NEO4J_USER")
 NEO4J_PASS = os.getenv("NEO4J_PASS")
 NEO4J_AUTH = (NEO4J_USER, NEO4J_PASS)
 
-# Khởi tạo Client
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 driver = GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH)
 
@@ -131,6 +132,7 @@ A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHE
     user_prompt = f"Câu hỏi: {question}"
     
     try:
+        start = time.time()
         response = client.chat.completions.create(
             model=MODEL_NAME,
             messages=[
@@ -140,7 +142,8 @@ A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHE
             temperature=0.1,
             max_tokens=1024
         )
-        
+        end = time.time()
+        print(f"⏱️ Thời gian phản hồi API sinh Cypher: {end - start:.2f} giây")
         raw_content = response.choices[0].message.content.strip()
         
         # --- XỬ LÝ OUTPUT CỦA Llama-3.3-70B-Instruct ---
@@ -196,6 +199,7 @@ Thông tin truy vấn:
 
 Chỉ trả lời, không giải thích cách truy vấn.
 """
+    start = time.time()
     response = client.chat.completions.create(
         model=MODEL_NAME,
         messages=[
@@ -204,7 +208,47 @@ Chỉ trả lời, không giải thích cách truy vấn.
         temperature=0.5,
         max_tokens=700
     )
+    end = time.time()
+    print(f"⏱️ Thời gian phản hồi API sinh câu trả lời: {end - start:.2f} giây")
     return response.choices[0].message.content.strip()
+
+def run_benchmark(json_path, num_questions=100):
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    questions = [item["question"] for item in data[:num_questions]]
+
+    cypher_times = []
+    answer_times = []
+
+    for idx, question in enumerate(questions):
+        print(f"\n[{idx+1}/{num_questions}] 💬 Câu hỏi: {question}")
+        start_cypher = time.time()
+        cypher = fpt_generate_cypher(question, KG_SCHEMA)
+        end_cypher = time.time()
+        cypher_time = end_cypher - start_cypher
+        print(f"⏱️ Thời gian sinh Cypher: {cypher_time:.2f} giây")
+        cypher_times.append(cypher_time)
+
+        if cypher:
+            results = run_query(cypher)
+            start_answer = time.time()
+            answer = llm_generate_answer(question, results)
+            end_answer = time.time()
+            answer_time = end_answer - start_answer
+            print(f"⏱️ Thời gian sinh câu trả lời: {answer_time:.2f} giây")
+            answer_times.append(answer_time)
+            print("📝 Trả lời:", answer)
+        else:
+            answer_times.append(0)
+            print("⚠️ Không thể sinh câu lệnh truy vấn.")
+
+    avg_cypher = sum(cypher_times) / len(cypher_times) if cypher_times else 0
+    avg_answer = sum(answer_times) / len(answer_times) if answer_times else 0
+
+    print("\n====== THỐNG KÊ THỜI GIAN ======")
+    print(f"Trung bình thời gian sinh Cypher: {avg_cypher:.2f} giây")
+    print(f"Trung bình thời gian sinh câu trả lời: {avg_answer:.2f} giây")
+    print(f"Trung bình tổng thời gian (Cypher + Answer): {(avg_cypher + avg_answer):.2f} giây")
 
 def main():
     print(f"\n🚀 HỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
@@ -247,4 +291,6 @@ def main():
         driver.close()
 
 if __name__ == "__main__":
-    main()
+    # main()  # Nếu muốn chạy chế độ nhập tay
+    run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\1hopv2.json", num_questions=100)
+    driver.close()

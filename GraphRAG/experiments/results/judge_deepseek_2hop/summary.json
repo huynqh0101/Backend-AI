@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETED",
+  "total_evaluated": 11548,
+  "graphrag_wins": 6033,
+  "llm_wins": 3057,
+  "ties": 2458,
+  "errors": 0,
+  "graphrag_win_rate": 52.24,
+  "llm_win_rate": 26.47,
+  "tie_rate": 21.29,
+  "avg_score_graphrag": 5.78,
+  "avg_score_llm": 3.02,
+  "total_tokens": 10902518,
+  "type_breakdown": {
+    "unknown": {
+      "graphrag": 6033,
+      "llm": 3057,
+      "tie": 2458,
+      "total": 11548
+    }
+  }
+}

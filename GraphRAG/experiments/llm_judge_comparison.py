@@ -11,7 +11,7 @@ load_dotenv()
 
 # ============= CONFIG =============
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = os.getenv("FPT_API_KEY")
+API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
 JUDGE_MODEL = "Llama-3.3-70B-Instruct"
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
@@ -19,8 +19,9 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=60.0)
 # ============= PATHS =============
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-GRAPHRAG_RESULTS = os.path.join(BASE_DIR, "results", "exp_deepseek", "results_2hop.json")
-LLAMA_RESULTS = os.path.join(BASE_DIR, "results", "experiment3_2hop_mixed_deepseek", "results.json")
+# Đúng thứ tự: GraphRAG là A, LLM là B
+LLAMA_RESULTS = os.path.join(BASE_DIR, "results", "exp_deepseek", "results_2hop.json")
+GRAPHRAG_RESULTS = os.path.join(BASE_DIR, "results", "experiment3_2hop_mixed_deepseek", "results.json")
 
 OUTPUT_DIR = os.path.join(BASE_DIR, "results", "judge2")
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "judge_results2.json")
@@ -191,7 +192,7 @@ def load_results():
     return paired_data
 
 
-def run_evaluation(data, sample_size=None, max_workers=2):
+def run_evaluation(data, sample_size=None, max_workers=2, start_idx=0):
     """Chạy đánh giá"""
     if sample_size:
         data = data[:sample_size]
@@ -233,8 +234,9 @@ def run_evaluation(data, sample_size=None, max_workers=2):
             else:
                 errors += 1
             total_tokens += judgment['tokens']
+            # Sửa dòng này để id tiếp tục từ start_idx + 1
             result_entry = {
-                'id': idx + 1,
+                'id': start_idx + idx + 1,
                 'question': item['question'],
                 'question_type': item['question_type'],
                 'reference_answer': item['reference_answer'],
@@ -329,10 +331,17 @@ def main():
     
     print("📥 Loading results...")
     paired_data = load_results()
-    
     print(f"✅ Loaded {len(paired_data)} question pairs")
     
-    run_evaluation(paired_data)
+    # --- Chạy 3000 câu tiếp theo ---
+    part = 2
+    start_idx = 2000
+    end_idx = 11548
+    part_results = run_evaluation(paired_data[start_idx:end_idx], start_idx=start_idx)
+    part_file = os.path.join(OUTPUT_DIR, f"judge_results2_part{part}.json")
+    with open(part_file, "w", encoding="utf-8") as f:
+        json.dump(part_results, f, ensure_ascii=False, indent=2)
+    print(f"Đã lưu kết quả phần {part} vào {part_file}")
 
 if __name__ == "__main__":
     main()

@@ -6,7 +6,7 @@
     "ROUGE": 0.8692,
     "METEOR": 0.8875
   },
-  "total_tokens": 8748425,
+  "total_tokens": 6748425,
   "retry_stats": {
     "total_retried": 0,
     "retry_success": 0,

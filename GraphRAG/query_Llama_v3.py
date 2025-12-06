@@ -1,5 +1,7 @@
 import os
 import re
+import json
+import time
 from openai import OpenAI
 from neo4j import GraphDatabase
 from dotenv import load_dotenv
@@ -7,8 +9,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = os.getenv("FPT_API_KEY")
-MODEL_NAME = "DeepSeek-V3"
+API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
+MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USER = os.getenv("NEO4J_USER")
@@ -676,6 +678,45 @@ TRẢ LỜI:
         return None
 
 
+def run_benchmark(json_path, num_questions=50):
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    questions = [item["question"] for item in data[:num_questions]]
+
+    cypher_times = []
+    answer_times = []
+
+    for idx, question in enumerate(questions):
+        print(f"\n[{idx+1}/{num_questions}] 💬 Câu hỏi: {question}")
+        qtype, sub_type = classify_question_type(question)
+        start_cypher = time.time()
+        cypher = fpt_generate_cypher(question, KG_SCHEMA, qtype, sub_type)
+        end_cypher = time.time()
+        cypher_time = end_cypher - start_cypher
+        print(f"⏱️ Thời gian sinh Cypher: {cypher_time:.2f} giây")
+        cypher_times.append(cypher_time)
+
+        if cypher:
+            results = run_query(cypher)
+            start_answer = time.time()
+            answer = llm_generate_answer(question, results, qtype)
+            end_answer = time.time()
+            answer_time = end_answer - start_answer
+            print(f"⏱️ Thời gian sinh câu trả lời: {answer_time:.2f} giây")
+            answer_times.append(answer_time)
+            print("📝 Trả lời:", answer)
+        else:
+            answer_times.append(0)
+            print("⚠️ Không thể sinh câu lệnh truy vấn.")
+
+    avg_cypher = sum(cypher_times) / len(cypher_times) if cypher_times else 0
+    avg_answer = sum(answer_times) / len(answer_times) if answer_times else 0
+
+    print("\n====== THỐNG KÊ THỜI GIAN ======")
+    print(f"Trung bình thời gian sinh Cypher: {avg_cypher:.2f} giây")
+    print(f"Trung bình thời gian sinh câu trả lời: {avg_answer:.2f} giây")
+    print(f"Trung bình tổng thời gian (Cypher + Answer): {(avg_cypher + avg_answer):.2f} giây")
+
 def main():
     """Main loop"""
     print(f"\nHỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
@@ -739,4 +780,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    #main()
+    run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\dongyi_all_questions.json", num_questions=50)
+    driver.close()
