@@ -8,20 +8,20 @@ from matplotlib.patches import Patch
 raw_data = [
     # NHÓM DEEPSEEK (Vẽ từ dưới lên)
     # 2-hop: Win 52.24 - Lose 26.47 = Net +25.77%
-    ["GraphRAG (Deepseek)\n2-hop", "Deepseek-V3", 52.24, 21.29, 26.47],
+    ["GraphRAG + Deepseek-V3\n2-hop", "Deepseek-V3", 52.24, 21.29, 26.47],
     
     # 1-hop: Win 72.53 - Lose 4.28 = Net +68.25%
-    ["GraphRAG (Deepseek)\n1-hop", "Deepseek-V3", 72.53, 23.19, 4.28],
+    ["GraphRAG + Deepseek-V3\n1-hop", "Deepseek-V3", 72.53, 23.19, 4.28],
     
     # Khoảng trắng để tách nhóm
     ["SPACE", "", 0, 0, 0], 
 
     # NHÓM LLAMA
     # 2-hop: Win 59.03 - Lose 25.77 = Net +33.26%
-    ["GraphRAG (Llama)\n2-hop", "Llama-3.3-70B", 59.03, 15.20, 25.77],
+    ["GraphRAG + Llama\n2-hop", "Llama-3.3-70B", 59.03, 15.20, 25.77],
     
     # 1-hop: Win 84.23 - Lose 2.52 = Net +81.71%
-    ["GraphRAG (Llama)\n1-hop", "Llama-3.3-70B", 84.23, 13.25, 2.52],
+    ["GraphRAG + Llama\n1-hop", "Llama-3.3-70B", 84.23, 13.25, 2.52],
 ]
 
 df = pd.DataFrame(raw_data, columns=['Model_Left', 'Model_Right', 'Win', 'Tie', 'Lose'])
@@ -69,7 +69,7 @@ ax2.set_ylim(ax.get_ylim())
 ax2.set_yticks(indices)
 labels_right = df['Model_Right'].copy()
 labels_right[df['Model_Left'] == "SPACE"] = "" 
-ax2.set_yticklabels(labels_right, fontsize=11)
+ax2.set_yticklabels(labels_right, fontsize=11, fontweight='bold')
 
 # Giới hạn trục X và đường kẻ dọc 50%
 ax.set_xlim(0, 100)
