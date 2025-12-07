@@ -1,6 +1,8 @@
 import json
 
-RESULT_FILE = "ket_qua_hybrid_rag_final.json"
+# ...existing code...
+RESULT_FILE = "GraphRAG/experiments/ket_qua_hybrid_rag_finalv2.json"
+# ...existing code...
 
 def calc_metrics(data):
     total = len(data)
