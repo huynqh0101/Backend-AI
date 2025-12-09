@@ -2,7 +2,7 @@ import json
 
 input_files = [
     r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\experiment3_deepseek_generation\results.json",
-    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\experiment3_llama_generation\results2_adjusted.json",
+    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\experiment3_llama_generation\results.json",
     r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\deepseek_zero_shot_v2.json",
     r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\llama_zero_shot_v2.json"
 ]
