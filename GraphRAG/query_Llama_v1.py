@@ -190,19 +190,19 @@ Chỉ trả lời, không giải thích cách truy vấn.
     return response.choices[0].message.content.strip()
 
 def main():
-    print(f"\n🚀 HỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
+    print(f"\nHỆ THỐNG TRA CỨU ĐÔNG Y (Model: {MODEL_NAME})")
     print("   Sẵn sàng! Gõ 'exit' để thoát.")
     print("-" * 60)
     
     try:
         while True:
-            question = input("\n💬 Câu hỏi của bạn: ").strip()
+            question = input("\nCâu hỏi của bạn: ").strip()
             if not question: continue
             if question.lower() in ["exit", "quit"]:
                 print("👋 Tạm biệt!")
                 break
             
-            print("⏳ Đang suy luận và sinh query...")
+            print("Đang suy luận và sinh query...")
             cypher = fpt_generate_cypher(question, KG_SCHEMA)
             
             if cypher:
@@ -212,12 +212,12 @@ def main():
                 results = run_query(cypher)
                 
                 if results:
-                    print(f"✅ Tìm thấy {len(results)} kết quả:")
+                    print(f"Tìm thấy {len(results)} kết quả:")
                     for idx, res in enumerate(results):
                         print(f" {idx+1}. {res}")
                     #Sinh câu trả lời tự nhiên từ LLM
                     answer = llm_generate_answer(question, results)
-                    print("\n📝 Trả lời:")
+                    print("\nTrả lời:")
                     print(answer)
                 else:
                     print("⚠️  Query chạy thành công nhưng không tìm thấy dữ liệu nào phù hợp.")
