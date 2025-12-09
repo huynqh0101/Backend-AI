@@ -1,7 +1,7 @@
 import re
 
-INPUT_FILE = r"D:\Khoaluan\ChatBot\backend-ai\data\cay_thuoc.txt"
-OUTPUT_FILE = r"D:\Khoaluan\ChatBot\backend-ai\data\cay_thuoc_clean.txt"
+INPUT_FILE = r"D:\Code\Khoaluan\Backend-AI\data\cay_thuoc.txt"
+OUTPUT_FILE = r"D:\Code\Khoaluan\Backend-AI\data\cay_thuoc_clean2.txt"
 
 def is_page_number(line):
     return re.match(r'^\s*\d+\s*$', line)
@@ -44,7 +44,7 @@ def join_description_blocks(lines):
         result.append(buffer)
     return result
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     with open(INPUT_FILE, "r", encoding="utf-8") as f:
         lines = f.readlines()
 
