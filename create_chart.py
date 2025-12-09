@@ -20,8 +20,8 @@ raw_data = [
 df = pd.DataFrame(raw_data, columns=['Model_Left', 'Model_Right', 'Win', 'Tie', 'Lose'])
 df['Net_Win'] = df['Win'] - df['Lose']
 
-# --- 2. THIẾT LẬP VỊ TRÍ TRỤC Y ---
-y_positions = [0, 1, 2.2, 3.2] 
+# --- 2. THIẾT LẬP VỊ TRỤC Y ---
+y_positions = [0, 0.5, 1.0, 1.5]  # Các hàng sát nhau hơn
 
 # --- 3. THIẾT LẬP KÍCH THƯỚC KHUNG HÌNH ---
 fig, ax = plt.subplots(figsize=(10, 5)) 
@@ -29,7 +29,7 @@ fig, ax = plt.subplots(figsize=(10, 5))
 colors = ['#69c7be', '#fce08a', '#ff6b6b'] 
 
 # --- 4. VẼ BIỂU ĐỒ ---
-bar_height = 0.7
+bar_height = 0.27 # Có thể giảm nhẹ chiều cao cột cho phù hợp
 p1 = ax.barh(y_positions, df['Win'], color=colors[0], edgecolor='white', height=bar_height)
 p2 = ax.barh(y_positions, df['Tie'], left=df['Win'], color=colors[1], edgecolor='white', height=bar_height)
 p3 = ax.barh(y_positions, df['Lose'], left=df['Win'] + df['Tie'], color=colors[2], edgecolor='white', height=bar_height)
@@ -55,9 +55,9 @@ ax.set_xlim(0, 100)
 ax.axvline(x=50, color='gray', linestyle='--', linewidth=1.5, alpha=0.5)
 
 legend_elements = [
-    Patch(facecolor=colors[0], label='GraphRAG Wins'),
+    Patch(facecolor=colors[0], label='Win'),
     Patch(facecolor=colors[1], label='Tie'),
-    Patch(facecolor=colors[2], label='Base Model Wins')
+    Patch(facecolor=colors[2], label='Lose')
 ]
 
 ax.legend(handles=legend_elements, loc='upper center', bbox_to_anchor=(0.5, 1.15), 
