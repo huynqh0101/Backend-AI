@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
+API_KEY = os.getenv("FPT_API_KEY")
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -20,28 +20,50 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 driver = GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH)
 
 KG_SCHEMA = """
+SCHEMA ĐỒ THỊ TRI THỨC ĐÔNG Y (CHI TIẾT):
+
 NODES:
-- CÂY_THUỐC {tên_chính, tên_khoa_học, mô_tả, tính_vị_tác_dụng, công_dụng, liều_dùng, nơi_sống_thu_hái, thành_phần_hóa_học, đơn_thuốc}
+- CÂY_THUỐC {
+    tên_chính, tên_khoa_học, mô_tả, tính_vị_tác_dụng, công_dụng, liều_dùng, nơi_sống_thu_hái, thành_phần_hóa_học, đơn_thuốc
+}
 - TÊN_KHÁC {tên}
 - HỌ_THỰC_VẬT {tên_họ}
 - BỘ_PHẬN_DÙNG {tên_bộ_phận}
-- BÀI_THUỐC {tên_bài_thuốc, liều_lượng_cách_dùng, chú_ý, ghi_chú, đối_tượng_phù_hợp, lưu_ý, công_dụng_khác}
-- NGUYÊN_LIỆU {tên_nguyên_liệu}
 - BỆNH {tên_bệnh, mô_tả, mã_bệnh}
 - TRIỆU_CHỨNG {mô_tả}
+- BÀI_THUỐC {
+    tên_bài_thuốc, liều_lượng_cách_dùng, chú_ý, ghi_chú, đối_tượng_phù_hợp, lưu_ý, công_dụng_khác
+}
+- NGUYÊN_LIỆU {tên_nguyên_liệu}
 - CÔNG_HIỆU {tên_công_hiệu}
+- CÔNG_DỤNG {mô_tả}
 
 RELATIONSHIPS:
 - (CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(TÊN_KHÁC)
 - (CÂY_THUỐC)-[:THUỘC_HỌ]->(HỌ_THỰC_VẬT)
 - (CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(BỘ_PHẬN_DÙNG)
 - (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
+- (CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG)
+- (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
 - (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
 - (BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 - (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
-- (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)
+- (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU {liều_lượng}]->(NGUYÊN_LIỆU)
 - (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
-- (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
+
+LƯU Ý QUAN TRỌNG:
+- Một số thuộc tính có thể rỗng hoặc thiếu, cần kiểm tra kỹ khi truy vấn.
+- Một node có thể có nhiều quan hệ cùng loại (VD: một cây thuốc có nhiều tên khác, một bài thuốc chứa nhiều nguyên liệu).
+- Quan hệ [:CHỨA_NGUYÊN_LIỆU] có thuộc tính liều_lượng (nếu có).
+- Một NGUYÊN_LIỆU có thể liên kết với nhiều CÂY_THUỐC qua [:LÀ_DƯỢC_LIỆU_TỪ].
+- Một BỆNH có thể có nhiều TRIỆU_CHỨNG.
+- Một BÀI_THUỐC có thể điều trị nhiều BỆNH, trị nhiều TRIỆU_CHỨNG, có nhiều CÔNG_HIỆU.
+- Một số trường hợp tên bệnh, nguyên liệu, bộ phận... là danh sách (phải tách ra từng node riêng biệt).
+- Khi so sánh chuỗi, luôn dùng toLower() để tránh lỗi phân biệt hoa/thường.
+- Một số trường hợp dữ liệu có thể bị trùng lặp tên, cần truy vấn bao quát.
+- Nếu tên bài thuốc hoặc nguyên liệu trong câu hỏi có nhiều thành phần (có thể phân tách bởi dấu phẩy, dấu chấm phẩy, hoặc từ "và"), hãy sinh truy vấn so khớp từng thành phần với tên trong database, dùng nhiều điều kiện CONTAINS hoặc REGEX.
+- Ví dụ: Nếu người dùng hỏi "canh rau hẹ tiết lợn", hãy sinh truy vấn tìm các bài thuốc có tên chứa cả "rau hẹ" và "tiết lợn" (không cần đúng thứ tự, có thể có dấu phẩy hoặc không).
+HÃY LUÔN TUÂN THỦ ĐÚNG CẤU TRÚC VÀ QUAN HỆ TRÊN KHI SINH QUERY CYPHER.
 """
 
 def fpt_generate_cypher(question, schema):
