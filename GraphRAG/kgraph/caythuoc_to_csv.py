@@ -109,7 +109,7 @@ def convert_txt_to_csv(input_file, output_file, num_test_chunks=2):
 # --- Chạy chương trình ---
 if __name__ == "__main__":
     convert_txt_to_csv(INPUT_TXT_FILE, OUTPUT_CSV_FILE, num_test_chunks=2)
-    test_block = "Actisô\n1. Tên thường gọi: Actisô\n2. Tên khoa học: Cynara scolymus L., thuộc họ cúc - Asteraceae"
+    #test_block = "Actisô\n1. Tên thường gọi: Actisô\n2. Tên khoa học: Cynara scolymus L., thuộc họ cúc - Asteraceae"
     response = client.chat.completions.create(
         model=MODEL_NAME,
         messages=[
