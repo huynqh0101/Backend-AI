@@ -173,7 +173,7 @@ Trả lời (1câu):"""
         start_idx = self.last_index + 1 if has_checkpoint else 0
         
         if start_idx >= len(data):
-            print("✅ Hoàn thành")
+            print("Hoàn thành")
             return self.results
         
         print(f"Processing {len(data)} queries (from #{start_idx + 1})...")
@@ -211,7 +211,7 @@ Trả lời (1câu):"""
             print("\n\n⚠️  Stopped by user (Ctrl+C)")
             print(f"Processed: {len(self.results)}/{len(data)} queries")
             self.save_checkpoint()
-            print("✅ Checkpoint saved. Run again to continue.")
+            print("Checkpoint saved. Run again to continue.")
             return self.results
         
         self.save_final_results()
@@ -240,7 +240,7 @@ Trả lời (1câu):"""
             json.dump(summary, f, ensure_ascii=False, indent=2)
         
         # Chỉ in summary ngắn gọn
-        print(f"\n✅ Completed: {len(self.results)} queries | Success: {success_count} | Tokens: {total_tokens:,}")
+        print(f"\n Completed: {len(self.results)} queries | Success: {success_count} | Tokens: {total_tokens:,}")
         
         if os.path.exists(CHECKPOINT_FILE):
             os.remove(CHECKPOINT_FILE)
@@ -258,7 +258,7 @@ def main():
     data = [item for item in data if 'question' in item and item.get('question')]
     
     if len(data) == 0:
-        print("❌ No questions found!")
+        print("No questions found!!!")
         return
     
     print(f"Loaded {len(data)} questions")
