@@ -4,8 +4,6 @@ import os
 import torch
 from tqdm import tqdm
 
-# --- IMPORT THƯ VIỆN ---
-# Đảm bảo bạn đã cài: pip install langchain-community langchain-huggingface faiss-cpu rank-bm25 pandas tqdm sentence-transformers
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.retrievers import BM25Retriever
@@ -16,7 +14,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_BENCHMARK = os.path.join(BASE_DIR, '../../data/benchmark/1hop.json')
 CSV_CAY_THUOC = os.path.join(BASE_DIR, '../../data/cay_thuoc.csv')
 CSV_BAI_THUOC = os.path.join(BASE_DIR, '../../data/bai_thuoc.csv')
-OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_hybrid_rag_finalv2.json')
+OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_hybrid_rag_finalv3.json')
 
 #EMBEDDING_MODEL_NAME = "dangvantuan/vietnamese-embedding"
 EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -29,14 +27,32 @@ def create_smart_chunks(row, type="cay"):
     if type == "cay":
         name = str(row.get('Tên chính', '')).strip()
         if not name or name.lower() == 'nan': return []
-        
+
         # Chunk nhận dạng
         id_parts = [f"Dược liệu: {name}"]
         if pd.notna(row.get('Tên khác')): id_parts.append(f"Tên khác: {row.get('Tên khác')}")
         if pd.notna(row.get('Tên khoa học')): id_parts.append(f"Tên khoa học: {row.get('Tên khoa học')}")
+        if pd.notna(row.get('Họ')): id_parts.append(f"Họ: {row.get('Họ')}")
         chunks.append("\n".join(id_parts))
-        
-        # Chunk công dụng
+
+        # Chunk mô tả & bộ phận dùng
+        desc_parts = [f"Dược liệu: {name}"]
+        if pd.notna(row.get('Mô tả')): desc_parts.append(f"Mô tả: {row.get('Mô tả')}")
+        if pd.notna(row.get('Bộ phận dùng')): desc_parts.append(f"Bộ phận dùng: {row.get('Bộ phận dùng')}")
+        if len(desc_parts) > 1: chunks.append("\n".join(desc_parts))
+
+        # Chunk nơi sống, thành phần hóa học
+        env_parts = [f"Dược liệu: {name}"]
+        if pd.notna(row.get('Nơi sống và thu hái')): env_parts.append(f"Nơi sống và thu hái: {row.get('Nơi sống và thu hái')}")
+        if pd.notna(row.get('Thành phần hoá học')): env_parts.append(f"Thành phần hoá học: {row.get('Thành phần hoá học')}")
+        if len(env_parts) > 1: chunks.append("\n".join(env_parts))
+
+        # Chunk tính vị, tác dụng
+        prop_parts = [f"Dược liệu: {name}"]
+        if pd.notna(row.get('Tính vị, tác dụng')): prop_parts.append(f"Tính vị, tác dụng: {row.get('Tính vị, tác dụng')}")
+        if len(prop_parts) > 1: chunks.append("\n".join(prop_parts))
+
+        # Chunk công dụng, bệnh
         med_parts = [f"Dược liệu: {name}"]
         if pd.notna(row.get('Công dụng, chỉ định và phối hợp')): 
             med_parts.append(f"Công dụng: {row.get('Công dụng, chỉ định và phối hợp')}")
@@ -44,15 +60,46 @@ def create_smart_chunks(row, type="cay"):
             med_parts.append(f"Chữa bệnh: {row.get('Bệnh')}")
         if len(med_parts) > 1: chunks.append("\n".join(med_parts))
 
+        # Chunk liều dùng, đơn thuốc
+        usage_parts = [f"Dược liệu: {name}"]
+        if pd.notna(row.get('Liều dùng')): usage_parts.append(f"Liều dùng: {row.get('Liều dùng')}")
+        if pd.notna(row.get('Đơn thuốc')): usage_parts.append(f"Đơn thuốc: {row.get('Đơn thuốc')}")
+        if len(usage_parts) > 1: chunks.append("\n".join(usage_parts))
+
     elif type == "bai_thuoc":
         name = str(row.get('ten_bai_thuoc', '')).strip()
         if not name or name.lower() == 'nan': return []
-        
-        main_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('ten_benh')): main_parts.append(f"Chủ trị: {row.get('ten_benh')}")
-        if pd.notna(row.get('cong_hieu')): main_parts.append(f"Công hiệu: {row.get('cong_hieu')}")
-        if pd.notna(row.get('nguyen_lieu')): main_parts.append(f"Thành phần: {row.get('nguyen_lieu')}")
-        chunks.append("\n".join(main_parts))
+
+        # Chunk nhận dạng & mô tả
+        id_parts = [f"Bài thuốc: {name}"]
+        if pd.notna(row.get('mo_ta_benh')): id_parts.append(f"Mô tả bệnh: {row.get('mo_ta_benh')}")
+        if pd.notna(row.get('ten_benh')): id_parts.append(f"Chủ trị: {row.get('ten_benh')}")
+        chunks.append("\n".join(id_parts))
+
+        # Chunk triệu chứng & đối tượng phù hợp
+        symptom_parts = [f"Bài thuốc: {name}"]
+        if pd.notna(row.get('trieu_chung')): symptom_parts.append(f"Triệu chứng: {row.get('trieu_chung')}")
+        if pd.notna(row.get('doi_tuong_phu_hop')): symptom_parts.append(f"Đối tượng phù hợp: {row.get('doi_tuong_phu_hop')}")
+        if len(symptom_parts) > 1: chunks.append("\n".join(symptom_parts))
+
+        # Chunk thành phần & liều lượng
+        comp_parts = [f"Bài thuốc: {name}"]
+        if pd.notna(row.get('nguyen_lieu')): comp_parts.append(f"Thành phần: {row.get('nguyen_lieu')}")
+        if pd.notna(row.get('lieu_luong_cach_dung')): comp_parts.append(f"Liều lượng & cách dùng: {row.get('lieu_luong_cach_dung')}")
+        if len(comp_parts) > 1: chunks.append("\n".join(comp_parts))
+
+        # Chunk công hiệu & công dụng khác
+        effect_parts = [f"Bài thuốc: {name}"]
+        if pd.notna(row.get('cong_hieu')): effect_parts.append(f"Công hiệu: {row.get('cong_hieu')}")
+        if pd.notna(row.get('cong_dung_khac')): effect_parts.append(f"Công dụng khác: {row.get('cong_dung_khac')}")
+        if len(effect_parts) > 1: chunks.append("\n".join(effect_parts))
+
+        # Chunk lưu ý, chú ý, ghi chú
+        note_parts = [f"Bài thuốc: {name}"]
+        if pd.notna(row.get('chu_y')): note_parts.append(f"Chú ý: {row.get('chu_y')}")
+        if pd.notna(row.get('luu_y')): note_parts.append(f"Lưu ý: {row.get('luu_y')}")
+        if pd.notna(row.get('ghi_chu')): note_parts.append(f"Ghi chú: {row.get('ghi_chu')}")
+        if len(note_parts) > 1: chunks.append("\n".join(note_parts))
 
     return chunks
 

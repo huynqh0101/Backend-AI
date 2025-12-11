@@ -780,6 +780,6 @@ def main():
 
 
 if __name__ == "__main__":
-    #main()
-    run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\dongyi_all_questions.json", num_questions=50)
-    driver.close()
+    main()
+    # run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\dongyi_all_questions.json", num_questions=50)
+    # driver.close()

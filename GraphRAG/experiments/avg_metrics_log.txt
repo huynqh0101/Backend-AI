@@ -1,0 +1,39 @@
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\experiment3_deepseek_Graphrag\results.json
+Trung bình BLEU: 0.7567
+Trung bình ROUGE: 0.8791
+Trung bình METEOR: 0.8769
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\experiment3_llama_Graphrag\results.json
+Trung bình BLEU: 0.6512
+Trung bình ROUGE: 0.7352
+Trung bình METEOR: 0.7615
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\deepseek_zero_shot_v2.json
+Trung bình BLEU: 0.0610
+Trung bình ROUGE: 0.0854
+Trung bình METEOR: 0.0812
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\llama_zero_shot_v2.json
+Trung bình BLEU: 0.0523
+Trung bình ROUGE: 0.0854
+Trung bình METEOR: 0.0812
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\exp_deepseek\results_2hop_scored.json
+Trung bình BLEU: 0.0167
+Trung bình ROUGE: 0.1334
+Trung bình METEOR: 0.0994
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\exp_llama\results_2hop_scored.json
+Trung bình BLEU: 0.0120
+Trung bình ROUGE: 0.1283
+Trung bình METEOR: 0.0875
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\experiment3_2hop_mixed_deepseekGraphrag\results_scored.json
+Trung bình BLEU: 0.1579
+Trung bình ROUGE: 0.3343
+Trung bình METEOR: 0.3635
+
+File: D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\experiment3_2hop_mixed_llamaGraphrag\results_scored.json
+Trung bình BLEU: 0.1074
+Trung bình ROUGE: 0.3035
+Trung bình METEOR: 0.3535

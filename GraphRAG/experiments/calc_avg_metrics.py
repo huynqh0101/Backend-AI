@@ -1,10 +1,14 @@
 import json
 
 input_files = [
-    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\experiment3_deepseek_generation\results.json",
-    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\experiment3_llama_generation\results.json",
-    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\deepseek_zero_shot_v2.json",
-    r"D:\Code\Khoaluan\Backend-AI\GraphRAG\experiments\Result_1hop\llama_zero_shot_v2.json"
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\experiment3_deepseek_generation\results.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\experiment3_llama_generation\results.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\deepseek_zero_shot_v2.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\Result_1hop\llama_zero_shot_v2.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\exp_deepseek\results_2hop_scored.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\exp_llama\results_2hop_scored.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\experiment3_2hop_mixed_deepseek\results_scored.json",
+    r"D:\Khoaluan\ChatBot\backend-ai\GraphRAG\experiments\results\experiment3_2hop_mixed_llama\results_scored.json"
 ]
 
 def calc_metrics(file_path):
@@ -30,11 +34,19 @@ def calc_metrics(file_path):
     avg_rouge = sum(rouge_list) / len(rouge_list) if rouge_list else 0
     avg_meteor = sum(meteor_list) / len(meteor_list) if meteor_list else 0
 
-    print(f"\nFile: {file_path}")
-    print(f"Trung bình BLEU: {avg_bleu:.4f}")
-    print(f"Trung bình ROUGE: {avg_rouge:.4f}")
-    print(f"Trung bình METEOR: {avg_meteor:.4f}")
+    result = [
+        f"File: {file_path}",
+        f"Trung bình BLEU: {avg_bleu:.4f}",
+        f"Trung bình ROUGE: {avg_rouge:.4f}",
+        f"Trung bình METEOR: {avg_meteor:.4f}",
+        ""
+    ]
+    return "\n".join(result)
 
 if __name__ == "__main__":
+    log_lines = []
     for file_path in input_files:
-        calc_metrics(file_path)
+        log_lines.append(calc_metrics(file_path))
+    with open("avg_metrics_log.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(log_lines))
+    print("Đã ghi kết quả vào avg_metrics_log.txt")
