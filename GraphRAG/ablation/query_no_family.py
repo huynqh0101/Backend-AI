@@ -30,6 +30,7 @@ NODES:
 - BỆNH {tên_bệnh, mô_tả, mã_bệnh}
 - TRIỆU_CHỨNG {mô_tả}
 - CÔNG_HIỆU {tên_công_hiệu}
+- HỌ_THỰC_VẬT {tên_họ}
 
 RELATIONSHIPS:
 - (CÂY_THUỐC)-[:CÒN_GỌI_LÀ]->(TÊN_KHÁC)

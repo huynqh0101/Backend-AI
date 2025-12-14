@@ -1,11 +1,11 @@
 {
   "status": "COMPLETED",
-  "total_queries": 10,
-  "success_from_kg": 10,
-  "fallback_to_llm": 0,
-  "total_answered": 10,
+  "total_queries": 11548,
+  "success_from_kg": 7093,
+  "fallback_to_llm": 4455,
+  "total_answered": 11548,
   "failed": 0,
-  "total_tokens": 1500,
+  "total_tokens": 1732200,
   "avg_tokens_per_query": 150.0,
-  "test_date": "2025-12-14 07:44:25"
+  "test_date": "2025-12-14 10:17:02"
 }

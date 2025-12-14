@@ -223,10 +223,10 @@ def process_cay_thuoc(row):
             alias_node = get_or_create_node("TÊN_KHÁC", "tên", alias)
             graph.create(Relationship(herb_node, "CÒN_GỌI_LÀ", alias_node))
 
-        # HỌ THỰC VẬT
-        # if ho and isinstance(ho, str) and ho.strip():
-        #     family_node = get_or_create_node("HỌ_THỰC_VẬT", "tên_họ", uppercase_first_letter(ho))
-        #     graph.create(Relationship(herb_node, "THUỘC_HỌ", family_node))
+        # HỌ THỰC VẬT (vẫn tạo node nhưng KHÔNG tạo relationship)
+        if ho and isinstance(ho, str) and ho.strip():
+            family_node = get_or_create_node("HỌ_THỰC_VẬT", "tên_họ", uppercase_first_letter(ho))
+            # KHÔNG tạo quan hệ herb_node --THUỘC_HỌ--> family_node
 
         # BỘ PHẬN DÙNG
         bo_phan_list = parse_list_field(bo_phan_dung)
