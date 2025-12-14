@@ -181,9 +181,9 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
     counts_sorted = [x[1] for x in sorted_data]
     
     sns.barplot(x=counts_sorted, y=types_sorted, palette="viridis")
-    plt.title("Question Type Distribution", fontsize=16, weight='bold')
-    plt.xlabel("Count", fontsize=14)
-    plt.ylabel("Question Type", fontsize=14)
+    plt.title("Phân bố loại câu hỏi", fontsize=16, weight='bold')
+    plt.xlabel("Số lượng", fontsize=14)
+    plt.ylabel("Loại câu hỏi", fontsize=14)
     plt.tight_layout()
     chart1_path = os.path.join(output_dir, "question_distribution.png")
     plt.savefig(chart1_path, dpi=300, bbox_inches='tight')
@@ -194,9 +194,9 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
     print("\n📏 Biểu đồ 2: Phân bố độ dài câu hỏi...")
     plt.figure(figsize=(10, 6))
     sns.histplot(q_lengths, kde=True, bins=30, color="skyblue")
-    plt.title("Question Length Distribution (Words per Question)", fontsize=16, weight='bold')
-    plt.xlabel("Number of Words", fontsize=14)
-    plt.ylabel("Number of Questions", fontsize=14)
+    plt.title("Phân bố độ dài câu hỏi (Số từ mỗi câu)", fontsize=16, weight='bold')
+    plt.xlabel("Số từ", fontsize=14)
+    plt.ylabel("Số lượng câu hỏi", fontsize=14)
     plt.tight_layout()
     chart2_path = os.path.join(output_dir, "lexical_statistics.png")
     plt.savefig(chart2_path, dpi=300, bbox_inches='tight')
@@ -209,8 +209,8 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
     q_words = [x[0] for x in q_token_counts]
     q_freqs = [x[1] for x in q_token_counts]
     sns.barplot(x=q_freqs, y=q_words, color="#34495e")  # Xám xanh đậm
-    plt.title("Top-20 Tokens in Questions", fontsize=20, weight='bold')
-    plt.xlabel("Frequency", fontsize=18)
+    plt.title("Top-20 từ xuất hiện nhiều nhất trong câu hỏi", fontsize=20, weight='bold')
+    plt.xlabel("Tần suất", fontsize=18)
     plt.xticks(fontsize=16)
     plt.yticks(fontsize=16)
     plt.tight_layout()
@@ -226,8 +226,8 @@ def plot_charts(type_counts, q_lengths, q_token_counts, a_token_counts, output_d
         a_words = [x[0] for x in a_token_counts]
         a_freqs = [x[1] for x in a_token_counts]
         sns.barplot(x=a_freqs, y=a_words, color="#0E562C")  # Xanh lá đậm
-        plt.title("Top-20 Tokens in Answers", fontsize=20, weight='bold')
-        plt.xlabel("Frequency", fontsize=18)
+        plt.title("Top-20 từ xuất hiện nhiều nhất trong câu trả lời", fontsize=20, weight='bold')
+        plt.xlabel("Tần suất", fontsize=18)
         plt.xticks(fontsize=16)
         plt.yticks(fontsize=16)
         plt.tight_layout()

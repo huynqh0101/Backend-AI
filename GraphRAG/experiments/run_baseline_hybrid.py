@@ -16,8 +16,8 @@ CSV_CAY_THUOC = os.path.join(BASE_DIR, '../../data/cay_thuoc.csv')
 CSV_BAI_THUOC = os.path.join(BASE_DIR, '../../data/bai_thuoc.csv')
 OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_hybrid_rag_finalv3.json')
 
-#EMBEDDING_MODEL_NAME = "dangvantuan/vietnamese-embedding"
-EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+EMBEDDING_MODEL_NAME = "dangvantuan/vietnamese-embedding"
+#EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 # ==============================================================================
 # 1. HÀM XỬ LÝ DỮ LIỆU (CHUNKING)
 # ==============================================================================
