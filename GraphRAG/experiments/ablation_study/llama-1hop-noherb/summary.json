@@ -1,0 +1,7 @@
+{
+  "total_queries": 11934,
+  "successful": 11814,
+  "failed": 120,
+  "total_tokens": 2895847,
+  "correct": 827
+}

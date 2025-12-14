@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
+API_KEY = "sk-wWvOPiZuiG3tH-aLYlh-8g"
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -143,7 +143,7 @@ A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHE
             max_tokens=1024
         )
         end = time.time()
-        print(f"⏱️ Thời gian phản hồi API sinh Cypher: {end - start:.2f} giây")
+        #print(f"⏱️ Thời gian phản hồi API sinh Cypher: {end - start:.2f} giây")
         raw_content = response.choices[0].message.content.strip()
         
         # --- XỬ LÝ OUTPUT CỦA Llama-3.3-70B-Instruct ---
@@ -171,7 +171,7 @@ A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHE
         print(f"❌ Lỗi gọi API FPT: {e}")
         return ""
 
-def run_query(cypher, database="dongyi"):
+def run_query(cypher, database="dongynotree"):
     if not cypher: return []
     try:
         with driver.session(database=database) as session:
@@ -291,6 +291,6 @@ def main():
         driver.close()
 
 if __name__ == "__main__":
-    # main()  # Nếu muốn chạy chế độ nhập tay
-    run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\1hopv2.json", num_questions=100)
-    driver.close()
+    main()  # Nếu muốn chạy chế độ nhập tay
+    # run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\1hopv2.json", num_questions=100)
+    # driver.close()

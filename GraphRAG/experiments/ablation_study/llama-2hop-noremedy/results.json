@@ -1,0 +1,208 @@
+[
+  {
+    "id": 3,
+    "question": "Cây [Kẹn] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Aesculus chinensis Bunge. Chữa bệnh: Kích thích tiêu hoá, Ngực bụng oi bức, Bụng dạ đau đớn, Đau đầu",
+    "query_results": [
+      {
+        "tên_khoa_học": "Aesculus chinensis Bunge",
+        "bệnh": [
+          "Đau đầu",
+          "Bệnh lỵ",
+          "Kích thích tiêu hoá",
+          "Ngực bụng oi bức",
+          "Bụng dạ đau đớn"
+        ]
+      }
+    ],
+    "generated_answer": "Aesculus chinensis Bunge, Đau đầu, Bệnh lỵ, Kích thích tiêu hoá, Ngực bụng oi bức, Bụng dạ đau đớn",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 1,
+    "question": "Cây [Ké khuyết] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Urena sinuata L.. Chữa bệnh: Đòn ngã ứ tích sưng đau, Ung thũng sang độc, Rắn độc cắn, Lưng gối đau mỏi",
+    "query_results": [
+      {
+        "tên_khoa_học": "Urena sinuata L.",
+        "bệnh": [
+          "Rắn độc cắn",
+          "Lưng gối đau mỏi",
+          "Phong thấp tê đau",
+          "Đòn ngã ứ tích sưng đau",
+          "Ung thũng sang độc"
+        ]
+      }
+    ],
+    "generated_answer": "Urena sinuata L., Rắn độc cắn, Lưng gối đau mỏi, Phong thấp tê đau, Đòn ngã ứ tích sưng đau, Ung thũng sang độc",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 2,
+    "question": "Cây [Ké lông] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.). Chữa bệnh: Cảm mạo do phong nhiệt, Mụn nhọt lớn, Đòn ngã dao chém, Lỵ",
+    "query_results": [
+      {
+        "tên_khoa_học": "Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.)",
+        "bệnh": [
+          "Lỵ",
+          "Đái dắt",
+          "Cảm mạo do phong nhiệt",
+          "Mụn nhọt lớn",
+          "Đòn ngã dao chém"
+        ]
+      }
+    ],
+    "generated_answer": "Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.), Lỵ, Đái dắt, Cảm mạo do phong nhiệt, Mụn nhọt lớn, Đòn ngã dao chém",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 4,
+    "question": "Cây [Kê náp] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Hibiscus cannabinus L.. Chữa bệnh: Vết thương đau, Thiểu năng mật, Bầm giập",
+    "query_results": [
+      {
+        "tên_khoa_học": "Hibiscus cannabinus L.",
+        "bệnh": [
+          "Thiểu năng mật",
+          "Bầm giập",
+          "Vết thương đau"
+        ]
+      }
+    ],
+    "generated_answer": "Hibiscus cannabinus L., Thiểu năng mật, Bầm giập, Vết thương đau",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 6,
+    "question": "Tên khoa học của cây [Keo cao] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia catechu (L.f.) Willd. Chữa bệnh: Trẻ em trúng độc, Lỵ, Ỉa chảy, Mụn nhọt",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia catechu (L.f.) Willd",
+        "bệnh": [
+          "Lỵ",
+          "Ỉa chảy",
+          "Mụn nhọt",
+          "Lở ngứa",
+          "Lao phổi",
+          "Thổ huyết",
+          "Vết thương",
+          "Bỏng",
+          "Bệnh ngoài da",
+          "Ngoại thương xuất huyết",
+          "Chảy máu mũi",
+          "Viêm xoang miệng",
+          "Trẻ em trúng độc"
+        ]
+      }
+    ],
+    "generated_answer": "Acacia catechu (L.f.) Willd, Lỵ, Ỉa chảy, Mụn nhọt, Lở ngứa, Lao phổi, Thổ huyết, Vết thương, Bỏng, Bệnh ngoài da, Ngoại thương xuất huyết, Chảy máu mũi, Viêm xoang miệng, Trẻ em trúng độc",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 5,
+    "question": "Cây [Keo Ả rập] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.). Chữa bệnh: Lỵ, Ỉa chảy, Đái đường",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.)",
+        "bệnh": [
+          "Lỵ",
+          "Ỉa chảy",
+          "Đái đường"
+        ]
+      }
+    ],
+    "generated_answer": "Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.), Lỵ, Ỉa chảy, Đái đường",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 7,
+    "question": "Tên khoa học của cây [Keo cắt] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen. Chữa bệnh: Rối loạn",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen",
+        "bệnh": [
+          "Rối loạn"
+        ]
+      }
+    ],
+    "generated_answer": "Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen, Rối loạn",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 8,
+    "question": "[Keo đẹp] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia concinna (Willd.) DC.. Chữa bệnh: Nhuận tràng, Long đờm, Gây nôn, Rối loạn mật",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia concinna (Willd.) DC.",
+        "bệnh": [
+          "Nhuận tràng",
+          "Long đờm",
+          "Gây nôn",
+          "Rối loạn mật"
+        ]
+      }
+    ],
+    "generated_answer": "Acacia concinna (Willd.) DC., Nhuận tràng, Long đờm, Gây nôn, Rối loạn mật",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 9,
+    "question": "Tên khoa học của cây [Keo giậu] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Leucaena Leucocephala (Lam.) De Wil. Chữa bệnh: Bệnh đường tiêu hoá, Trị giun",
+    "query_results": [
+      {
+        "tên_khoa_học": "Leucaena Leucocephala (Lam.) De Wil",
+        "bệnh": [
+          "Trị giun",
+          "Bệnh đường tiêu hoá"
+        ]
+      }
+    ],
+    "generated_answer": "Leucaena Leucocephala (Lam.) De Wil, Trị giun, Bệnh đường tiêu hoá",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  },
+  {
+    "id": 10,
+    "question": "[Keo ta] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia farnesiana Willd.. Chữa bệnh: Tẩy giun đũa, Mụn nhọt, Gãy xương, Dao chém",
+    "query_results": [
+      {
+        "tên_khoa_học": "Acacia farnesiana Willd.",
+        "bệnh": [
+          "Mụn nhọt",
+          "Gãy xương",
+          "Dao chém",
+          "Bệnh lậu",
+          "Tẩy giun đũa"
+        ]
+      }
+    ],
+    "generated_answer": "Acacia farnesiana Willd., Mụn nhọt, Gãy xương, Dao chém, Bệnh lậu, Tẩy giun đũa",
+    "total_tokens": 150,
+    "status": "success",
+    "is_correct": false
+  }
+]
