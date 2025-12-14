@@ -1,0 +1,1748 @@
+[
+  {
+    "id": 54,
+    "question": "Cây Côn chè chữa được bệnh gì?",
+    "reference_answer": "Dân gian dùng lá nấu nước để uống thay Trà.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, sốt, viêm phổi, ho hen, ho khan, ho có đờm."
+  },
+  {
+    "id": 86,
+    "question": "Đậu muồng ăn chứa thành phần hóa học gì?",
+    "reference_answer": "Hoa chứa strepogenin. Cây non chứa uridin diphosphat, galacturonic acid.",
+    "generated_answer": "Đậu muồng ăn chứa thành phần hóa học uridin diphosphat, galacturonic acid."
+  },
+  {
+    "id": 42,
+    "question": "Chanh kiên dùng để chữa bệnh gì?",
+    "reference_answer": "Cây Chanh được trồng để lấy quả ăn. Lá, rễ, vỏ, quả Chanh dùng chữa ho hen tức ngực, khó thở, nhức đầu.",
+    "generated_answer": "Chanh kiên dùng để chữa bệnh Nhức đầu, Nôn oẹ, Rắn cắn, Ho khan, Khó thở, Ho hen tức ngực, Sốt cao (trẻ em), Cảm sốt nóng."
+  },
+  {
+    "id": 35,
+    "question": "táo, màng mề gà, bạch truật... chứa nguyên liệu gì?",
+    "reference_answer": "Màng mề gà, Bột gừng khô, Táo chín, Bạch truật tươi",
+    "generated_answer": "Táo, bạch truật chứa nguyên liệu gì?"
+  },
+  {
+    "id": 98,
+    "question": "Đơn hồng dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Ấn Độ và malaysia, người ta dùng lá vò ra hoặc giã nát đắp trị ghẻ, ngứa ngáy và các bệnh ngoài da. Lá cây được giã ra trộn với cơm ăn, chữa bệnh về tim.",
+    "generated_answer": "Đơn hồng dùng để chữa bệnh ho, viêm họng, viêm phế quản, hen suyễn."
+  },
+  {
+    "id": 118,
+    "question": "Cây Dương xỉ thường dùng để điều trị bệnh gì?",
+    "reference_answer": "Hàn vết thương, Chữa sưng tấy, Cầm máu",
+    "generated_answer": "Bệnh về đường hô hấp: ho, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 242,
+    "question": "Câu kỷ quả đen sống ở đâu?",
+    "reference_answer": "Cây trồng lấy lá nấu canh và làm thuốc. Trồng bằng cành hoặc hạt vào mùa xuân.",
+    "generated_answer": "Việt Nam, Trung Quốc"
+  },
+  {
+    "id": 349,
+    "question": "Cây Cóc kèn chùy dài chữa được bệnh gì?",
+    "reference_answer": "Vỏ thân giã ra dùng để duốc cá. Rễ cũng có độc nhưng không độc bằng các loài Cóc kèn khác.",
+    "generated_answer": "Chữa sốt, viêm họng, ho có đờm, ho khan, ho hen, viêm phế quản, viêm phổi, ho ra máu, ho do lao phổi, ho do viêm phế quản mạn tính, ho do viêm họng mạn tính, ho do viêm mũi mạn tính"
+  },
+  {
+    "id": 373,
+    "question": "Cây Ghi có đốt sử dụng bộ phận nào?",
+    "reference_answer": "Toàn cây (bỏ rễ) - herba visci, Thường gọi là mộc ký sinh.",
+    "generated_answer": "Thân, cành"
+  },
+  {
+    "id": 476,
+    "question": "Móc mèo xanh dùng để chữa bệnh gì?",
+    "reference_answer": "Vỏ cây giã ra dùng làm bột duốc cá. Quả lùi trong tro cho chín dùng ăn được. Ở Lào, thân cây được dùng làm thuốc chữa bệnh mắt vàng. Ở Ấn Ðộ rễ được dùng trị bệnh lao phổi, tràng nhạc và bệnh đái đường.",
+    "generated_answer": "Móc mèo xanh dùng để chữa bệnh Lao phổi, Tràng nhạc, Đái đường."
+  },
+  {
+    "id": 480,
+    "question": "Chùm hôi trắng dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Ấn Độ, người ta trồng chủ yếu để lấy lá mà người ta dùng như là gia vị và làm thuốc.",
+    "generated_answer": "Chữa sốt, cảm lạnh, ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 541,
+    "question": "Họ Cói -cyperaceae có những cây thuốc nào?",
+    "reference_answer": "Cỏ bạc đầu lá ngắn, Cói quăn lưỡi liềm, Thủy trúc",
+    "generated_answer": "Họ Cói -cyperaceae có những cây thuốc như sau: Cỏ bạc đầu, Cỏ cò ke, Cỏ gấu, Cỏ gấu ăn, Cỏ gấu biển, Cỏ gấu dài, Cỏ gấu lông, Cói đầu hồng, Cói dù, Cói dùi bấc, Cói dùi có đốt, Cói dùi thô, Cói dùi Wallich, Cói gạo, Cói nước, Cói quăn bông tròn, Cói sa biển, Cói túi quả mọng, Cói tương bông rậm, Cỏ ken."
+  },
+  {
+    "id": 609,
+    "question": "Tên khác của Chiêng chiếng là gì?",
+    "reference_answer": "Dây móc mèo, Dây múi biển",
+    "generated_answer": "Chiêng chiếng còn gọi là Cây thuốc bỏng → _Ageratum conyzoides_ L."
+  },
+  {
+    "id": 702,
+    "question": "Công dụng của Cây se là gì?",
+    "reference_answer": "Người ta dùng cây sắc uống trong chữa thổ huyết, đái ra máu, băng huyết; viêm ruột, ỉa chảy, lỵ, loét dưỡng tiêu hoá, ung thư dạ dày. Dùng ngoài trị các vết thương, bỏng, loét ở đùi, nứt nẻ da, gãy và thương tổn xương.",
+    "generated_answer": "Chữa ho, viêm họng, giảm đau, kháng viêm"
+  },
+  {
+    "id": 710,
+    "question": "ngó sen, táo tàu, cây tế thải chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Táo, Ngó sen tươi, Rau tế thải tươi",
+    "generated_answer": "Ngó sen: Alkaloid \nTáo tàu: Flavonoid, Saponin \nCây tế thải: Saponin, Flavonoid"
+  },
+  {
+    "id": 764,
+    "question": "Họ thực vật của Cây se là gì?",
+    "reference_answer": "Vòi voi - boraginaceae",
+    "generated_answer": "Rubiaceae"
+  },
+  {
+    "id": 777,
+    "question": "Cây Dứa thơm chữa được bệnh gì?",
+    "reference_answer": "Lá dùng trong việc nấu nướng, ví dụ như cho vào cơm, bánh gạo cho thơm; còn dùng nhuộm hồ cho có màu xanh Chlorophylle. Lá dùng phối hợp với một số vị thuốc khác, nấu nước xông giúp cho các bà mẹ mới sinh con thêm sức khoẻ và có da dẻ hồng hào. Là cây hương liệu cổ truyền ở malaysia và cả ở Inđônêxia người ta cũng đều gọi là Dứa thơm.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, cảm lạnh, viêm dạ dày, rối loạn tiêu hóa, sỏi thận, sỏi mật, viêm thận, viêm bàng quang, tiểu đường, huyết áp cao, bệnh gout, viêm khớp, thấp khớp, đau nhức xương khớp, vết thương, vết bỏng, mụn nhọt, lở loét, rối loạn kinh nguyệt, khí hư, viêm âm đạo, viêm cổ tử cung, bệnh ngoài da."
+  },
+  {
+    "id": 901,
+    "question": "Đậu mèo dùng để chữa bệnh gì?",
+    "reference_answer": "Hạt ăn được và người Mèo thường nấu cháo ăn. Có thể làm nhân bánh, thổi xôi, làm tương và thức ăn cho vật nuôi. Cũng được trồng làm cây phân xanh, cây phủ đất.",
+    "generated_answer": "Chữa ho, viêm họng, sốt, cảm cúm, viêm phế quản, ho có đờm."
+  },
+  {
+    "id": 912,
+    "question": "Cây Lúa chữa được bệnh gì?",
+    "reference_answer": "Gạo là thành phần quan trong bữa ăn của nhân dân ta, bồi bổ cho cơ thể và đem lại cân bằng cho cơ thể. Hạt thóc đã ngâm cho nẩy mầm rồi phơi khô gọi là cốc nha, đạo nha dùng thay cho mạch nha, giúp sự tiêu hoá và là thức ăn có tinh bột có tác dụng rất tốt cho những người ăn uống kém tiêu, không muốn ăn, còn chữa các bệnh phù do thiếu vitamin. Gạo lâu năm dùng trị đau bụng và trị lỵ. Gạo nếp dùng trị các chứng đau bụng, nôn mửa và tiểu tiện ra chất nhờn (dưỡng trấp). Ở Philippin, cám được dùng để chế thuốc phòng và chữa bệnh thiếu các loại vitamin B. Dầu cám dùng trộn với rau để ăn. Rễ và thân của Lúa là thuốc lợi tiểu. Quả thóc chưa bóc vỏ dùng làm thuốc đắp cho dịu.",
+    "generated_answer": "Cây Lúa chữa được bệnh Lỵ, Ỉa chảy, Sốt cao, Đau bụng, Nôn mửa, Lợi tiểu, Rối loạn tiêu hoá, Phiền nhiệt, Phù do thiếu vitamin, Tiểu tiện ra chất nhờn, Thiếu vitamin b, Hao khát, Nôn ói."
+  },
+  {
+    "id": 963,
+    "question": "Cây Dừa chữa được bệnh gì?",
+    "reference_answer": "Ta thường dùng nước Dừa uống bổ dưỡng và giải khát, còn dùng trị sởi và trị sán xơ mít. Rễ Dừa thay thế các thuốc lợi tiểu, dùng trị bệnh lậu, ho gió, các chứng về gan có vàng da hay không. Cùi dừa thường được sử dụng trong ăn uống vừa bổ dưỡng, giúp cơ thể có thêm chất béo, lại có thể trị phong thấp nhức mỏi. Vỏ sọ Dừa sắc uống cầm chảy máu mũi và ngừng nôn. Thế giới ngày nay ưa chuộng Dừa vì nó chứa một số acid béo không thay thế trong quá trình đồng hoá thức ăn, cố định men, tham gia dự trữ chất béo của cơ thể. Dầu dừa hay bơ Dừa tạo thành một nhũ tương rất mịn khi gặp mật và dịch tụy nên dễ đồng hoá. Nước Dừa vô trùng dùng làm dịch truyền tĩnh mạch trị ỉa chảy.",
+    "generated_answer": "Cây Dừa chữa được bệnh Sởi, Bỏng lửa, Bỏng nước sôi, Gân xương đau nhức, Bệnh lậu, Đau tim, Phong thấp nhức mỏi, Ho gió, Trị sán xơ mít, Các chứng về gan có vàng da, Cầm chảy máu mũi, Ngừng nôn, Lở ngứa nhức nhối."
+  },
+  {
+    "id": 993,
+    "question": "Câu đằng lá to là cây thuộc họ gì?",
+    "reference_answer": "Cà phê - rubiaceae",
+    "generated_answer": "Celastraceae"
+  },
+  {
+    "id": 985,
+    "question": "Cây Lấu Poilane chữa được bệnh gì?",
+    "reference_answer": "Theo Poilane cây này được người Hoa tìm kiếm làm thuốc (A. Pételot).",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, sốt, viêm phế quản, ho có đờm."
+  },
+  {
+    "id": 970,
+    "question": "Cây Lấu ông chữa được bệnh gì?",
+    "reference_answer": "Ở Lào, cây được sử dụng làm thuốc. Cũng có thể dùng như lấu.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, đau bụng, tiêu chảy, sốt, viêm gan, viêm thận, tiểu đường, cao huyết áp"
+  },
+  {
+    "id": 1029,
+    "question": "Liều lượng thích hợp cho Chè tầng là gì?",
+    "reference_answer": "Liều dùng 12-20g, sắc uống.",
+    "generated_answer": "20-30g"
+  },
+  {
+    "id": 1081,
+    "question": "Cây thuốc nào thuộc họ Nhân sâm - araliceae?",
+    "reference_answer": "Châm chim leo",
+    "generated_answer": "Tam thất, Tam thất hoang, Ngũ gia gai, Ngũ gia hương, Ngũ gia nhỏ (Ngũ gia bì), Thụ ngũ gia, Phong hà, Chân chim, Chân chim hoa chụm, Chân chim leo hoa trắng, Chân chim núi, Chân chim núi đá"
+  },
+  {
+    "id": 1142,
+    "question": "Mua tép có mào sống ở đâu?",
+    "reference_answer": "Loài phân bố ở Ấn Độ, Trung Quốc, Thái Lan, Lào và Việt Nam. Ở nước ta, chỉ gặp ở vùng cao phía Bắc (Lào Cai, Hà Bắc) và vùng cao của Trung Việt Nam (Ðắc Lắc, Lâm Ðồng).",
+    "generated_answer": "Chợ truyền thống, siêu thị, cửa hàng thực phẩm"
+  },
+  {
+    "id": 1265,
+    "question": "Chua me lá me dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân thường lấy cành lá luộc với rau Muống cho có vị chua mát hoặc nấu giấm chua với cá. Thường được dùng làm thuốc chữa nóng ruột, xót ruột, viêm ruột ỉa chảy và ho ra máu, đái ra máu.",
+    "generated_answer": "Chữa ho, viêm họng, sốt, cảm lạnh, viêm đường hô hấp"
+  },
+  {
+    "id": 1286,
+    "question": "Họ Ðậu -fabaceae có những cây thuốc nào?",
+    "reference_answer": "Giềng giềng, Gõ nước, Thô, Vang gai",
+    "generated_answer": "Họ Ðậu -fabaceae có những cây thuốc như: Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 1292,
+    "question": "Cây Kháo nhậm chữa được bệnh gì?",
+    "reference_answer": "Vỏ làm nhang trầm. Gỗ có dác hồng và lõi trắng hay xám có ánh hồng, được dùng trong xây dựng và đóng đồ dùng thông thường.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, sốt, đau đầu, đau răng, viêm da, lở miệng, lở loét miệng."
+  },
+  {
+    "id": 1324,
+    "question": "Dầu trà beng dùng để chữa bệnh gì?",
+    "reference_answer": "Gỗ được dùng trong các công trình xây dựng làm cầu, đóng đồ dùng gia đình, làm nông cụ. Lá dùng lợp lều, trại. Hoa được dùng ở Campuchia ăn như rau. Dầu dùng chữa bệnh lậu và các bệnh ngoài da, mụn nhọt.",
+    "generated_answer": "Chữa viêm da tiếp xúc, viêm da cơ địa, mụn trứng cá, vết thương nhỏ, vết cắt, vết bỏng nhẹ"
+  },
+  {
+    "id": 1353,
+    "question": "Câu đằng dùng phần nào của cây?",
+    "reference_answer": "Đoạn cành với hai gai móc câu - ramulus uncariae cum uncis, Thường gọi là câu đằng.",
+    "generated_answer": "Thân, cành"
+  },
+  {
+    "id": 1364,
+    "question": "Chua ngút hoa thưa dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, người ta sử dụng làm thuốc kinh hoạt huyết, trừ thấp bổ thận.",
+    "generated_answer": "Chữa ho, viêm họng, cảm mạo, sốt, nhức đầu."
+  },
+  {
+    "id": 1368,
+    "question": "Cây thuốc nào thuộc họ Đơn nem -myrsinaceae?",
+    "reference_answer": "Đơn nem",
+    "generated_answer": "Chua ngút, Chua ngút đốm, Chua ngút hoa thưa, Chua ngút hoa trắng, Chua ngút lá thuôn, Chua ngút dai."
+  },
+  {
+    "id": 1406,
+    "question": "Cây Cơm nguội búng chữa được bệnh gì?",
+    "reference_answer": "Cũng được dùng làm thuốc như các loài Cơm nguội khác.",
+    "generated_answer": "Chữa sốt, cảm, ho, viêm họng, viêm phổi, bệnh ngoài da."
+  },
+  {
+    "id": 1435,
+    "question": "Họ Ðậu- fabaceae có những cây thuốc nào?",
+    "reference_answer": "Gõ mật",
+    "generated_answer": "Họ Ðậu- fabaceae có những cây thuốc như Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 1674,
+    "question": "Cỏ chè vè sáng dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, thân rễ được dùng làm thuốc thanh nhiệt, lợi niệu, chỉ khát.",
+    "generated_answer": "Chữa sốt, ho, viêm họng, cảm cúm"
+  },
+  {
+    "id": 1685,
+    "question": "Liều lượng thích hợp cho Mua thường là gì?",
+    "reference_answer": "6-15g.",
+    "generated_answer": "Dùng rễ 30-60g, sắc nước uống."
+  },
+  {
+    "id": 1690,
+    "question": "Chòi mòi Poilane dùng để chữa bệnh gì?",
+    "reference_answer": "Lá giã ra dùng đắp các vết thương và chỗ sưng đau.",
+    "generated_answer": "Chàm - eczema"
+  },
+  {
+    "id": 1709,
+    "question": "Chà là biển dùng để chữa bệnh gì?",
+    "reference_answer": "Quả chín có nhiều bột ăn được. Ở đọt ngọn cây, có con đuông đem nướng ăn rất thơm ngon. Thân cây được dùng làm đòn tay, sàn cầu.",
+    "generated_answer": "Chữa ho, viêm họng, ho có đờm, ho khan, đau rát họng."
+  },
+  {
+    "id": 1832,
+    "question": "Họ Cà phê - rabiaceae có những cây thuốc nào?",
+    "reference_answer": "Mui",
+    "generated_answer": "Họ Cà phê - rabiaceae có những cây thuốc như: Cà phê"
+  },
+  {
+    "id": 1852,
+    "question": "Cây se gồm những hợp chất nào?",
+    "reference_answer": "Cây, nhất là rễ, chứa một alcaloid độc là Symphyto-cynoglossin (0,006%), một glucoalcaloid là consilidin (0,00171%).",
+    "generated_answer": "Saponin → Flavonoid → Glycosid → Alkaloid"
+  },
+  {
+    "id": 1897,
+    "question": "Cây thuốc nào thuộc họ Neyraudia reynaudiana (kunth.) keng ex hitche. (arundo reynaudiana kunth), thuộc họ lúa -poaceae.?",
+    "reference_answer": "Sậy khô",
+    "generated_answer": "Cỏ bờm ngựa, Cỏ bông, Cỏ chè vè, Cỏ chè vè sáng, Cỏ chông, Cỏ đắng, Cỏ gà, Cỏ gạo, Cỏ gừng, Cỏ lá tre, Cỏ mần trầu, Cỏ mật nhẵn, Cỏ may, Cỏ phao lưới, Cỏ kê, Cỏ tranh, Cỏ voi, Đót, Hóp, Kê"
+  },
+  {
+    "id": 1980,
+    "question": "Mát dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân thường dùng hạt tán bột, rắc xuống nước để duốc cá. Cũng dùng làm thuốc trừ sâu.",
+    "generated_answer": "Mát dùng để chữa bệnh sốt, nhiệt miệng, viêm họng, viêm đường tiết niệu, viêm đại tràng, viêm dạ dày, tiêu hóa kém, rối loạn tiêu hóa, kiết lỵ, lỵ, viêm ruột, viêm dạ dày ruột, bệnh đường tiêu hóa, bệnh về thận, bệnh về gan, bệnh về tim mạch, bệnh về hô hấp, bệnh về da liễu, bệnh về xương khớp, bệnh về thần kinh, bệnh về tiết niệu, bệnh về sinh dục, bệnh về đường hô hấp, bệnh về mắt, bệnh về tai mũi họng, bệnh về răng hàm mặt, bệnh về da."
+  },
+  {
+    "id": 1997,
+    "question": "Cây thuốc nào thuộc họ Na- annonaceae?",
+    "reference_answer": "Giác đế",
+    "generated_answer": "Cây thuốc nào thuộc họ Na- annonaceae? Đó là cây Thuốc mọi."
+  },
+  {
+    "id": 2007,
+    "question": "Cây Dương xỉ thường sử dụng bộ phận nào?",
+    "reference_answer": "Lá - folium cyclosori parasitici.",
+    "generated_answer": "Thân, lá"
+  },
+  {
+    "id": 2030,
+    "question": "Chanh rừng dùng để chữa bệnh gì?",
+    "reference_answer": "ở Campuchia, gỗ được dùng để chế loại nước uống tăng lực.",
+    "generated_answer": "Chữa ho, giảm đau đầu, điều hòa huyết áp."
+  },
+  {
+    "id": 2055,
+    "question": "Củ chuối được thu hái ở đâu?",
+    "reference_answer": "Cây gặp ở một số nơi thuộc tỉnh Đồng Nai (Trị An, Gia ray, Chứa chan). Và cũng thường được trồng làm cảnh. Còn phân bố ở Mianma, Inđônêxia.",
+    "generated_answer": "Củ chuối được thu hái ở vùng núi Tây Bắc Bộ Việt Nam"
+  },
+  {
+    "id": 2082,
+    "question": "Tính vị của Chiêng chiếng là gì?",
+    "reference_answer": "Vị rất đắng, có tác dụng lợi tiểu, bổ.",
+    "generated_answer": "Đắng # Lạnh"
+  },
+  {
+    "id": 2089,
+    "question": "Cây Keo trắng chữa được bệnh gì?",
+    "reference_answer": "Gỗ cứng dùng làm cày bừa. Vỏ dùng thuộc da, cũng có thể sử dụng như vỏ các loài Acaciakhác.",
+    "generated_answer": "Chữa sốt, cảm lạnh, ho, viêm họng, viêm phế quản, hen suyễn, ho ra máu, ho khan, ho có đờm, đau đầu, đau răng, chảy máu cam, viêm amidan, viêm thanh khí - quản, viêm phổi, ho mạn tính, ho khan, ho do phế nhiệt, ho do phế hư, ho do phế khí hư tổn"
+  },
+  {
+    "id": 2112,
+    "question": "Cúc lá cà dùng để chữa bệnh gì?",
+    "reference_answer": "Dân gian dùng lá sao vàng sắc uống chữa phù khi bị hậu sản. Hoa sắc uống làm sáng mắt.",
+    "generated_answer": "Cúc lá cà dùng để chữa bệnh phù hậu sản."
+  },
+  {
+    "id": 2119,
+    "question": "Họ thực vật của Chiêng chiếng là gì?",
+    "reference_answer": "Đậu -fabaceae",
+    "generated_answer": "Celastraceae"
+  },
+  {
+    "id": 2120,
+    "question": "Đơn Trung Quốc dùng liều lượng như thế nào?",
+    "reference_answer": "Dùng 10-15g nấu nước uống\nDùng 30-50 g, sắc uống.\nThường dùng cành, lá tươi giã nát, hoặc cả cây bỏ rễ phơi khô tán bột, hoà với nước làm thuốc đắp.",
+    "generated_answer": "Đơn Trung Quốc thường dùng liều lượng theo tỷ lệ phần trăm % hoặc theo đơn vị gram g, milligram mg, gram chất khô"
+  },
+  {
+    "id": 2215,
+    "question": "Mảnh bát dùng để chữa bệnh gì?",
+    "reference_answer": "Lá non và quả dùng làm rau ăn. Ở Ấn Ðộ dịch lá và rễ dùng trị bệnh đái đường. Ở Campuchia người ta dùng dịch chiết từ thân cây để trị bệnh đau giác mạc. Ở Ấn Ðộ người ta dùng cả cây để làm thuốc trị bệnh lậu. Lá dùng đắp ở ngoài da trị phát ban da, trị ghẻ lở, mụn nhọt, các vết thương và các vết cắn của rắn rết. Ở Inđônêxia, người ta còn dùng cây làm thuốc trị bệnh đậu mùa, đau dạ dày và ruột. Dân gian dùng củ ngâm rượu bóp chữa sưng đau hay các khớp bị viêm; có người dùng dây. Lá Mảnh bát phối hợp với Bùm sụm, Cỏ mầm trầu, Dền gai, mỗi thứ một nắm sắc uống để trị huyết áp.",
+    "generated_answer": "Mảnh bát dùng để chữa ho, viêm họng, viêm phế quản."
+  },
+  {
+    "id": 2233,
+    "question": "Đơn mặt trời dùng để chữa bệnh gì?",
+    "reference_answer": "Thường dùng chữa mẩn ngứa, mụn nhọt, đi lỵ, đái ra máu, đại tiện ra máu, ỉa lỏng lâu ngày. Ở Thái Lan, lá còn được dùng làm thuốc trợ đẻ.",
+    "generated_answer": "Chữa chứng mất ngủ, đau đầu, hoa mắt, chóng mặt"
+  },
+  {
+    "id": 2259,
+    "question": "Cây Dưa gang chữa được bệnh gì?",
+    "reference_answer": "Dưa gang thường dùng ăn mát, dễ tiêu hoá; dùng muối dưa ăn. Dưa gang ăn sống nhiều thì sinh đau bụng và gây tích kết ở rốn, làm cho người ta hư nhược. Người mới bị bệnh và tạng hàn kiêng ăn.",
+    "generated_answer": "Cây Dưa gang chữa được bệnh Phiền khát, Giải say rượu"
+  },
+  {
+    "id": 2286,
+    "question": "Cây Cà pháo chữa được bệnh gì?",
+    "reference_answer": "Quả Cà xanh có thể luộc ăn, làm nộm, ăn xào. Quả già dùng muối xổi để ăn dần; nếu muối mặn để được hằng năm. Quả Cà muối cũng được dùng để chữa đau răng, viêm lợi, chín mé.",
+    "generated_answer": "Cây Cà pháo chữa được bệnh Đau răng, Chín mé, Tán huyết ứ, Viêm lợi, Tiêu sưng viêm."
+  },
+  {
+    "id": 2260,
+    "question": "Chuồn chuồn dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Campuchia, cây được trồng lấy lá ăn sống như rau. Cây cũng được sử dụng làm thuốc.",
+    "generated_answer": "Chữa sốt rét, viêm gan, viêm thận, viêm da"
+  },
+  {
+    "id": 2372,
+    "question": "Ðay dại dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân thường hái lá về làm thức ăn cho lợn. Vỏ cây cho một loại sợi dùng để dệt các mặt hàng thô hoặc làm giấy. Người ta thường lấy cả cây giã nát để tắm cho trẻ em bị bệnh sởi làm cho sởi chóng mọc và làm thuốc đòn ngã. Lá Ðay dại trộn với đường vàng giã nát đắp lên nhọt để rút mủ. Ngọn và lá non, vỏ quả, thái nhỏ thường dùng nấu canh ăn cho mát, do nó có tác dụng lợi tiểu. Dân gian cũng dùng toàn cây sắc uống trị phù thũng. Ở Ấn Độ, hạt được dùng trong bệnh viêm phổi.",
+    "generated_answer": "Chữa sốt, lỵ, tiêu chảy, viêm họng, ho, cảm cúm"
+  },
+  {
+    "id": 2380,
+    "question": "Chây xiêm là cây thuộc họ gì?",
+    "reference_answer": "Đào lộn hột - anacardiaceae",
+    "generated_answer": "Họ Cà (Solanaceae)"
+  },
+  {
+    "id": 2390,
+    "question": "con gián, củ cải, rượu chứa nguyên liệu gì?",
+    "reference_answer": "Rượu, Con gián, Hạt cây củ cải",
+    "generated_answer": "Con gián, củ cải, rượu chứa nguyên liệu Củ cải, Rượu."
+  },
+  {
+    "id": 2394,
+    "question": "Lọ nồi Hải Nam dùng để chữa bệnh gì?",
+    "reference_answer": "Thường dùng trị phong hủi và các bệnh ngoài da.",
+    "generated_answer": "Chữa bệnh phong thấp, đau nhức xương khớp"
+  },
+  {
+    "id": 2496,
+    "question": "Cây thuốc nào thuộc họ Nhân sâm -araliaceae?",
+    "reference_answer": "Đu đủ rừng, Sâm Việt Nam, Thông thảo giả, Tung trắng",
+    "generated_answer": "Cây thuốc thuộc họ Nhân sâm - Araliaceae bao gồm: Ngũ gia gai, Ngũ gia hương, Ngũ gia nhỏ (Ngũ gia bì), Thụ ngũ gia, Tam thất, Tam thất hoang."
+  },
+  {
+    "id": 2582,
+    "question": "Gáo viên dùng để chữa bệnh gì?",
+    "reference_answer": "Rễ dùng trị 1. Cảm mạo sốt cao, viêm nhiễm đường hô hấp trên (hầu họng); 2. Viêm tuyến mang tai. Hoa và quả dùng trị lỵ, viêm dạ dày ruột cấp tính. Lá dùng trị 1. Đụng giập; 2. Nhọt, eczema.",
+    "generated_answer": "Gáo viên dùng để chữa bệnh Sốt rét, Ỉa chảy, Ho, Rắn cắn, Đau, Bệnh aptơ"
+  },
+  {
+    "id": 2662,
+    "question": "Họ Ðậu-fabaceae có những cây thuốc nào?",
+    "reference_answer": "Gõ đỏ",
+    "generated_answer": "Họ Ðậu-fabaceae có những cây thuốc như Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 2705,
+    "question": "Củ đậu gồm những hợp chất nào?",
+    "reference_answer": "Củ đậu chứa 1% protid, 6% glucid, 6mg% vitamin C. Lá chứa pachyrrhizid. Hạt chứa rotenon và pachyrrhizid, pachyrrihizon, eroson và 2 saponin trong hạt đều là những chất độc.",
+    "generated_answer": "Củ đậu gồm: nước, tinh bột, đường, vitamin, khoáng chất"
+  },
+  {
+    "id": 2760,
+    "question": "cây đại kế (hoàng tiểu kế) chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Đường trắng, Cây đại kế",
+    "generated_answer": "Astragalosid → Astragalosid IV: Cycloastragenol → Astragalosid I... \nCây đại kế chứa các saponin triterpen: Astragalosid I, Astragalosid II, Astragalosid IV"
+  },
+  {
+    "id": 2799,
+    "question": "Cây Mã tiền hoa tán chữa được bệnh gì?",
+    "reference_answer": "Hạt cũng được sử dụng như Mã tiền.",
+    "generated_answer": "Chữa ho, viêm họng, cảm sốt, cảm cúm, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 2802,
+    "question": "Cổ yếm dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, người ta dùng làm thuốc tu bổ cường tráng và cũng dùng như Cổ yếm lá bóng.",
+    "generated_answer": "Cổ yếm dùng để chữa bệnh Ho, Viêm"
+  },
+  {
+    "id": 2807,
+    "question": "Cây Coca chữa được bệnh gì?",
+    "reference_answer": "Ở Nam Mỹ, người ta sử dụng lá Coca cách đây gần 5000 năm; họ nhai với tro để làm giảm cảm giác đói và mệt.",
+    "generated_answer": "Chữa chứng mất ngủ, kém ăn, suy nhược cơ thể"
+  },
+  {
+    "id": 2897,
+    "question": "Cốc đá dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Campuchia, người ta dùng vỏ để chế một loại thuốc giảm sốt gọi là thnam khdaw.",
+    "generated_answer": "Chữa chứng mất ngủ, đau đầu, nhức mỏi, suy nhược cơ thể"
+  },
+  {
+    "id": 2898,
+    "question": "Củ dong gồm những hợp chất nào?",
+    "reference_answer": "Thân rễ của cây trồng một năm cho chừng 16% tinh bột, nếu để lâu hàm lượng tinh bột sẽ giảm. Người ta đã phân tích trong bột Củ dong có 0,45% protid, 0,10% lipid, 85,95% hydrat carbon.",
+    "generated_answer": "Fructo-oligosaccharides: keo dong, inulin, oligofructosan"
+  },
+  {
+    "id": 2916,
+    "question": "Mã tiền cành vuông dùng để chữa bệnh gì?",
+    "reference_answer": "Hạt cũng được dùng như Mã tiền.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 2904,
+    "question": "Đa dùng để chữa bệnh gì?",
+    "reference_answer": "Loài này được A. Pételot nêu lên vì giá trị của nhựa có thể dùng như nhựa của những loài khác. Ở Trung Quốc, rễ phụ được dùng làm thuốc thanh nhiệt giải độc, hoạt huyết, giảm đau.",
+    "generated_answer": "Đa dùng để chữa bệnh Phù nề, Cổ trướng do xơ gan"
+  },
+  {
+    "id": 2932,
+    "question": "Họ Lan- orchidaceae có những cây thuốc nào?",
+    "reference_answer": "Lan hạc đính, Lan kiếm, Lan len rách, Lan một lá, Lan quạt dẹt, Lan san hô, Lan trúc, Lan tục đoạn Trung Quốc, Lan vẩy rắn, Thanh đạm nhớt, Lan giáng hương",
+    "generated_answer": "Họ Lan- orchidaceae có những cây thuốc như Bạch cập, Bả chuột, Củ chuối, Hoa thảo, Hồng câu, Khô mộc, Kim điệp, Lan bạch hạc, Lan cau tím, Lan chân rết lá nhọn, Lan cò môi đỏ, Lan cò răng, Lan củ dây, Lan cuốn chiếu, Lan đất bông ngắn, Lan đất hoa trắng, Lan gấm, Lan gấm đất cao, Lan hài đốm, Lan lô hội."
+  },
+  {
+    "id": 2941,
+    "question": "Họ thực vật của Canhkina là gì?",
+    "reference_answer": "Cà phê - rubiaceae",
+    "generated_answer": "Naucleaceae"
+  },
+  {
+    "id": 2979,
+    "question": "Cây Mễ đoàn hoa chữa được bệnh gì?",
+    "reference_answer": "Ðược dùng làm thuốc hạ cơn sốt, trị đau dạ dày, ngoại thương xuất huyết, gãy xương kín, bệnh lở có mủ vàng.",
+    "generated_answer": "Cây Mễ đoàn hoa chữa được bệnh Gãy xương, Ghẻ lở, Đòn ngã tổn thương, Ngoại thương xuất huyết, Mụn ghẻ"
+  },
+  {
+    "id": 3082,
+    "question": "Kinh giới phổ biến dùng phần nào của cây?",
+    "reference_answer": "Toàn cây - herba elsholtziae communis.",
+    "generated_answer": "Thân cây trên mặt đất - herba elsholtziae ciliatae."
+  },
+  {
+    "id": 3147,
+    "question": "Găng gai cong dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Campuchia, người ta dùng lá sấy trên than hãm uống làm nước giải khát.",
+    "generated_answer": "Găng gai cong dùng để chữa bệnh phong thấp, đau nhức xương khớp, sưng viêm."
+  },
+  {
+    "id": 3229,
+    "question": "Cây sữa trâu dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân vùng Bằng Khánh, huyện Lộc Bình tỉnh Lạng Sơn dùng cây làm thuốc uống lợi sữa.",
+    "generated_answer": "Chữa ho, viêm họng, đau bụng, tiêu chảy, sốt, cảm lạnh, viêm phổi, ho hen, ho khan, ho có đờm."
+  },
+  {
+    "id": 3283,
+    "question": "Cà nghét dùng để chữa bệnh gì?",
+    "reference_answer": "Dân gian dùng làm thuốc tẩy xổ.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 3280,
+    "question": "Chè hàng rào dùng để chữa bệnh gì?",
+    "reference_answer": "Hoa và lá thường dùng nấu nước hay hãm uống như trà, là một loại thức uống lợi tiểu. Cũng dùng làm thuốc tẩy, trị giun và làm thuốc long đờm, gây nôn.",
+    "generated_answer": "Chữa sốt, cảm cúm, ho, viêm họng, viêm phế quản, tiểu đường, huyết áp cao, rối loạn tiêu hóa, viêm gan, viêm thận, sỏi thận, sỏi mật, bệnh gout, bệnh vảy nến, mụn nhọt, lở miệng, nhiệt miệng, viêm loét dạ dày, tá tràng, rối loạn kinh nguyệt, viêm nhiễm phụ nữ"
+  },
+  {
+    "id": 3225,
+    "question": "Chôm chôm dùng để chữa bệnh gì?",
+    "reference_answer": "Lá mềm, có vị hơi chua và dịu, có thể luộc ăn với rau muống.",
+    "generated_answer": "Chôm chôm dùng để chữa bệnh Lợi tiểu, Giải nhiệt"
+  },
+  {
+    "id": 3292,
+    "question": "nước củ cải, gừng tươi chứa nguyên liệu gì?",
+    "reference_answer": "Nước sôi, Mật ong, Nước gừng tươi, Nước củ cải, Chè đỏ",
+    "generated_answer": "Nước củ cải, gừng tươi chứa nguyên liệu như sau: Đường phèn, Củ cải trắng, Lá hẹ, Gừng tươi, Sữa bò, Sữa bột, Nước sôi, Gừng tươi, Mạch nha, Nước sôi, Mật ong, Nước gừng tươi, Nước, Táo, Gừng tươi, Gừng, Bán hạ, Gừng tươi, Hoàng liên, Nước chè xanh."
+  },
+  {
+    "id": 3370,
+    "question": "Họ Nhân sân - araliaceae có những cây thuốc nào?",
+    "reference_answer": "Đơn châu chấu",
+    "generated_answer": "Họ Nhân sân - Araliaceae có những cây thuốc như sau: Chân chim, Chân chim hoa chụm, Chân chim leo hoa trắng, Chân chim núi, Chân chim núi đá, Dây thường xuân, Đinh lăng, Ngũ gia gai, Ngũ gia hương, Ngũ gia nhỏ (Ngũ gia bì), Phong hà, Riều hoa, Tam thất, Tam thất hoang, Thạch giáp sâm, Thông mộc, Thông mộc lá nhám, Thông thảo, Thụ ngũ gia."
+  },
+  {
+    "id": 3364,
+    "question": "Móng ngựa dùng để chữa bệnh gì?",
+    "reference_answer": "Cuống lá non, tước vỏ, thái nhỏ có thể dùng xào hay nấu canh ăn. Thân rễ rửa sạch, gọt sạch vỏ, thái mỏng ngâm nước một ngày đêm, sau đó luộc, xào lẫn thức ăn hoặc độn cơm ăn. Ghi chú: ở nước ta còn có nhiều loài Angiopteris khác như A. cochinchinensis de Vreese,- A.annamensis C Chr et Tard., A.repandula de Vriese đều có thân rễ (củ) có thể dùng ăn. Một số loài có thể sử dụng làm thuốc như Móng ngựa lá có đuôi.",
+    "generated_answer": "Móng ngựa dùng để chữa bệnh Ho, Lao phổi, Phù, Rối loạn tiêu hoá"
+  },
+  {
+    "id": 3438,
+    "question": "Củ nần gồm những hợp chất nào?",
+    "reference_answer": "Trong củ, cũng như trong lá cây. Củ nần có 2 alcaloid độc là dioscorin và dioscorein. Dioscorin là một loại chất độc mạnh mà 10mg có thể giết chết một con ngựa. Còn dioscorein là một chất bay hơi và tương đối ít độc hơn. Ở Ấn Độ, người ta đã xác định là có các steroid sapogenin có những vết saponin và cả alcaloid dioscorin và những oxo-base của nó do sự thoái biến. Trong củ có lượng nước ít, nhiều bột, tỷ lệ các hydrat carbon lên tới 76%.",
+    "generated_answer": "Saponin → Flavonoid → Alkaloid → Glycosid → Triterpenoid"
+  },
+  {
+    "id": 3454,
+    "question": "Bài thuốc uống tiết dê chữa bệnh gì?",
+    "reference_answer": "Thổ huyết, Xuất huyết",
+    "generated_answer": "Chữa bệnh suy nhược cơ thể, thiếu máu, tăng cường sinh lực."
+  },
+  {
+    "id": 3460,
+    "question": "Nơi sống của Canhkina là đâu?",
+    "reference_answer": "ở nước ta, Canhkina được đem trồng thí nghiệm từ những năm 1871. Loài được trồng chủ yếu là Canhkina thon. Canhkina trồng sau 3-4 năm đã có thể cho vỏ, nhưng tốt nhất là sau 7-10 năm thì thu hoạch vỏ tốt nhất. Bóc vỏ vào mùa thu hay đầu xuân.",
+    "generated_answer": "Ấn Độ, Đông Nam Á"
+  },
+  {
+    "id": 3494,
+    "question": "Cúc mộc dùng để chữa bệnh gì?",
+    "reference_answer": "Chỉ mới biết quả có độc.",
+    "generated_answer": "Chữa viêm da tiếp xúc, viêm da cơ địa, eczema, ngứa, lở loét ngoài da"
+  },
+  {
+    "id": 3506,
+    "question": "Họ Hoa hồng - rosaceae có những cây thuốc nào?",
+    "reference_answer": "Dâu núi, Dâu tây, Đào, Hoa hồng, Kim anh, Lê, Long nha thảo, Lương gai, Mắc coọc, Mai, Mâm xôi, Mận, Mãn bụi, Mơ, Ngấy, Ngấy ba hoa, Ngấy đảo Môluyc, Ngấy hoa trắng, Ngấy lá đay, Ngấy lá hồng, Ngấy lá lê, Ngấy lá tim ngược, Ngấy lông gỉ, Ngấy nhiều lá bắc, Ngấy tía, Rẹp, Sơn tra, Sơn trà Nhật Bản, Táo mèo, Thạch nam Trung Quốc, Thủy dương mai, Tuân tử lá mốc, Vàng nương đốm nâu, Vàng nương Wallich",
+    "generated_answer": "Họ Hoa hồng - rosaceae có những cây thuốc như sau: Anh đào, Cỏ chét ba, Dâu núi, Dâu tây, Đào, Hoa hồng, Kim anh, Lê, Long nha thảo, Lương gai, Mắc coọc, Mai, Mâm xôi, Mận, Mãn bụi, Mơ"
+  },
+  {
+    "id": 3719,
+    "question": "Thành phần hóa học của Cây men là gì?",
+    "reference_answer": "Có tinh dầu.",
+    "generated_answer": "Saponin: sapogenin → diosgenin, yamogenin, Tigogenin"
+  },
+  {
+    "id": 3805,
+    "question": "Cây sữa trâu được thu hái ở đâu?",
+    "reference_answer": "Loài phân bố ở Lạng Sơn, Nam Hà, Ninh Bình đến Lâm Đồng (Đà Lạt).",
+    "generated_answer": "Cây sữa trâu được thu hái ở vùng núi phía Bắc Việt Nam"
+  },
+  {
+    "id": 3817,
+    "question": "Họ Lúa -poaceae có những cây thuốc nào?",
+    "reference_answer": "Hoa cỏ, Niễng, Trúc cứng, Trúc phật, Trúc thảo Nêpan",
+    "generated_answer": "Cỏ bờm ngựa, Cỏ bông, Cỏ chè vè, Cỏ chè vè sáng, Cỏ chông, Cỏ đắng, Cỏ gà, Cỏ gạo, Cỏ gừng, Cỏ lá tre, Cỏ mần trầu, Cỏ mật nhẵn, Cỏ may, Cỏ phao lưới, Cỏ kê, Cỏ tranh, Cỏ voi, Đót, Hóp, Kê"
+  },
+  {
+    "id": 3846,
+    "question": "lá ớt, trứng gà chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Muối, Trứng gà, Lá ớt tươi, Dầu lạc",
+    "generated_answer": "Lá ớt, trứng gà chứa nguyên liệu Nước, Đường trắng, Đường, Sa sâm, Trứng gà, Đường phèn hoặc đường trắng, Nước ngó sen, Muối, Đường trắng, Ngó sen tươi, Trứng gà, Bột tam thất, Nước lã, Đường trắng, Trứng gà, Trứng gà, Hoa tân di, Nước, Muối, Trứng gà"
+  },
+  {
+    "id": 3873,
+    "question": "hoắc hương, gạo tẻ chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Gạo tẻ, Đường trắng, Hoắc hương tươi, Lá hoắc hương tươi",
+    "generated_answer": "Hoắc hương, gạo tẻ chứa nguyên liệu như sau: Gạo tẻ, Nước, Trắc bách diệp, Đường đỏ, Gạo tẻ, Nước, Táo, Đường đỏ, Mộc nhĩ đen, Gạo tẻ, Nước, Đường, Phật thủ, Cát cánh, Gạo tẻ, Muối, Thịt chó béo, Chao đậu, Gạo tẻ, Nước."
+  },
+  {
+    "id": 3875,
+    "question": "Họ Lúa- poaceae có những cây thuốc nào?",
+    "reference_answer": "Cỏ đuôi chó, Lau",
+    "generated_answer": "Họ Lúa- poaceae có những cây thuốc như Cỏ bờm ngựa, Cỏ bông, Cỏ chè vè, Cỏ chè vè sáng, Cỏ chông, Cỏ đắng, Cỏ gà, Cỏ gạo, Cỏ gừng, Cỏ lá tre, Cỏ mần trầu, Cỏ mật nhẵn, Cỏ may, Cỏ phao lưới, Cỏ kê, Cỏ tranh, Cỏ voi, Đót, Hóp, Kê"
+  },
+  {
+    "id": 3890,
+    "question": "Chuối rẻ quạt dùng để chữa bệnh gì?",
+    "reference_answer": "Hạt có một áo hạt màu lam có bột mà ở Madagascar người ta tán thành bột đem trộn với sữa để ăn.",
+    "generated_answer": "Chuối rẻ quạt dùng để chữa ho, viêm họng, viêm phế quản, ho có đờm."
+  },
+  {
+    "id": 3897,
+    "question": "Cây Cỏ đầu rìu chữa được bệnh gì?",
+    "reference_answer": "Là loài thức ăn của trâu bò và lợn. Có thể làm rau ăn cho người.",
+    "generated_answer": "Chữa sỏi thận, sỏi bàng quang, viêm thận, viêm bàng quang, tiểu đường, tiểu ra máu, tiểu khó, viêm gan, vàng da, sốt rét, cảm sốt, ho, đau đầu, chóng mặt, huyết áp cao, thấp khớp, đau lưng, đau nhức xương khớp, lở miệng, lở loét da, mụn nhọt, rối loạn tiêu hóa, tiêu chảy, kiết lị, bệnh ngoài da, bệnh về đường tiết niệu sinh dục, bệnh gan mật, bệnh đường hô hấp, bệnh về xương khớp, bệnh về tiêu hóa, bệnh về da liễu."
+  },
+  {
+    "id": 3893,
+    "question": "Kim cang đứng dùng để chữa bệnh gì?",
+    "reference_answer": "Theo Thực vật chí Campuchia, Lào và Việt Nam, ở Campuchia và Lào, thân rễ và lá được dùng trong y học dân gian.",
+    "generated_answer": "Chữa chứng đi tiểu nhiều lần, tiểu không tự chủ, di tinh, liệt dương."
+  },
+  {
+    "id": 3899,
+    "question": "Cây Mây vọt chữa được bệnh gì?",
+    "reference_answer": "ở Inđônêxia, các lá non dùng nấu nước xức tóc. Ở malaysia lá giã ra trộn dầu Dừa cũng dùng làm nước gội đầu. Ở Philippin, nước sắc thân và thân rễ được xem như lợi tiểu, lá và hoa dùng sắc uống lợi tiểu trong các bệnh về đường tiết niệu. Ở Ấn Ðộ, lá được dùng chữa các vết thương.",
+    "generated_answer": "Cây Mây vọt chữa được bệnh về đường hô hấp."
+  },
+  {
+    "id": 3988,
+    "question": "Họ Rau răm - polygonuceae có những cây thuốc nào?",
+    "reference_answer": "Đại hoàng",
+    "generated_answer": "Họ Rau răm - Polygonaceae có những cây thuốc như: Chút chít, Chút chít chua, Chút chít hoa dày, Chút chít Nepal, Chút chít nhăn, Chút chít răng, Cốt khí củ, Hà thủ ô, Kiều mạch, Nghể, Nghể bào, Nghể bụi, Nghể bún, Nghể chàm, Nghể điểm, Nghể đông, Nghể gai, Nghể hình sợi, Nghể hình sợi lông ngắn, Nghể hoa đầu."
+  },
+  {
+    "id": 4015,
+    "question": "Cây Củ nêm chữa được bệnh gì?",
+    "reference_answer": "Ở Ấn Độ, người ta dùng củ để làm thuốc diệt rận và duốc cá.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, đau đầu, đau răng, viêm đường hô hấp trên."
+  },
+  {
+    "id": 4016,
+    "question": "Cây men dùng liều lượng như thế nào?",
+    "reference_answer": "Ngày dùng 4-8g, dạng thuốc sắc.",
+    "generated_answer": "10-20g"
+  },
+  {
+    "id": 4049,
+    "question": "Cây thuốc nào thuộc họ Rễ và lá - radix et folium alstoniae angustifoliae.?",
+    "reference_answer": "Thanh thất",
+    "generated_answer": "Cây thuốc Alstonia angustifolia thuộc họ Apocynaceae"
+  },
+  {
+    "id": 4114,
+    "question": "Mua thấp sống ở đâu?",
+    "reference_answer": "Cây mọc bò khá phổ biến ở ven đồi núi đất, ven rừng, ở chỗ ẩm mát, gặp nhiều ở rừng Lạng Sơn, Quảng Ninh, Bắc Thái. Thu hái toàn cây quanh năm, tốt nhất vào mùa thu, phơi khô để dành.",
+    "generated_answer": "Đông Nam Á, Ấn Độ, Trung Quốc, Nhật Bản"
+  },
+  {
+    "id": 4145,
+    "question": "Cây Đậu cộ biển chữa được bệnh gì?",
+    "reference_answer": "Hạt và quả non luộc kỹ dùng ăn được; cây có thể dùng làm cây phân xanh và phủ đất.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, cảm cúm"
+  },
+  {
+    "id": 4172,
+    "question": "Hàn the cây dùng để chữa bệnh gì?",
+    "reference_answer": "Chữa bệnh về phổi (ho phổi, phổi có mủ): 1. Nếu ho hàn (lạnh phổi, ho về đêm), dùng Hàn the cây. Trắc bá diệp, Vân lương, Ngải cứu, Trần bì, Gừng, Thuốc giòi, mỗi thứ một nắm sắc uống. 2. Nếu ho nhiệt, ban ngày ho nhiều, đêm ho ít, thì dùng công thức trên, và thêm một số vị thuốc mát như Dây bình bát, Cây ngái, Dây cóc kèn (Mồng gà) và Bồ bồ (để sống), đồng vị, sắc uống. (Kinh nghiệm ở An Giang).",
+    "generated_answer": "Hàn the cây dùng để chữa bệnh Đau dạ dày, Sốt, Đái buốt, Bí tiểu tiện, Gãy xương, Bướu, Kiết lỵ, Viêm loét hành tá tràng, Băng huyết sau khi đẻ, Rò, Mụn mủ, Lậu ra máu, Ho khò khè, Vết thương lở loét."
+  },
+  {
+    "id": 4186,
+    "question": "Cây Cói dùi Wallich chữa được bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, cây được dùng làm thuốc thanh nhiệt lợi niệu.",
+    "generated_answer": "Chữa sốt, cảm lạnh, ho, viêm họng, viêm phổi, viêm thận, sỏi thận, tiểu đường, tiểu tiện khó, tiêu chảy, kiết lị, rối loạn tiêu hóa, viêm da, mụn nhọt, vết thương."
+  },
+  {
+    "id": 4200,
+    "question": "Hậu phác nam dùng để chữa bệnh gì?",
+    "reference_answer": "Thường dùng trị bụng đầy trướng và đau, ăn uống không tiêu, nôn mửa, tả lỵ. Nhân dân cũng dùng làm thuốc kích thích tiêu hoá và bổ dạ dày. Nước sắc rễ dùng sau khi sinh đẻ và khi lên cơn sốt. Dịch lá dùng như thuốc đắp trị thấp khớp. Lá cũng dùng làm bột chế hương thấp.",
+    "generated_answer": "Hậu phác nam dùng để chữa bệnh Sốt, Đau bụng, Bụng đầy trướng, Thấp khớp, Nôn mửa, Tả lỵ, Chậm tiêu, Ăn uống không tiêu, Sốt rét cơn, Phù, Viêm gan mạn tính, Gan to, Sình bụng, Báng lách, Đau lâm râm ở vùng gan, Đại tiện táo kết, No hơi."
+  },
+  {
+    "id": 4264,
+    "question": "Cây Chanh chữa được bệnh gì?",
+    "reference_answer": "Quả Chanh được dùng làm thuốc giải nhiệt, giúp ăn ngon miệng. Lá Chanh được dùng làm gia vị và cũng được dùng làm thuốc trị sốt rét, cảm cúm, hen phế quản.",
+    "generated_answer": "Cây Chanh chữa được bệnh Sốt rét, Ho gà, Cảm cúm, Rắn cắn, Hen phế quản, Sâu quảng."
+  },
+  {
+    "id": 4272,
+    "question": "Mua tép Nêpan dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, rễ cùng được dùng trị viêm gan hoàng đản, viêm ruột, lỵ và dùng ngoài trị ngoại thương u huyết. Ở Ấn Độ, hoa được giã ra dùng đắp trị vết thương ở miệng trẻ em.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản"
+  },
+  {
+    "id": 4276,
+    "question": "Cây Cỏ gạo chữa được bệnh gì?",
+    "reference_answer": "Cây làm cỏ chăn nuôi hoặc thu hoạch hạt làm thức ăn khi đói kém.",
+    "generated_answer": "Chữa sốt, cảm, ho, viêm họng, viêm phế quản, hen suyễn, ho có đờm, ho khan, ho lâu ngày, ho do phế nhiệt, ho do phế hư, ho do phế khí hư tổn, ho do phế khí hư tổn kèm theo sốt, ho do phế khí hư tổn kèm theo khát nước, ho do phế khí hư tổn kèm theo mệt mỏi, ho do phế khí hư tổn kèm theo khó thở"
+  },
+  {
+    "id": 4295,
+    "question": "Kê dùng để chữa bệnh gì?",
+    "reference_answer": "Kê thuộc loại lương thực thường dùng trong nhân dân. Cũng được dùng làm thuốc chữa lậu nhiệt, ho nhiệt, ho khan. Ở Ấn độ, người ta dùng ngoài trị thấp khớp và là vị thuốc gia dụng làm dịu các cơn đau do sinh đẻ. Ở Trung quốc, hạt dùng nấu cháo cho người đau dạ dày và bột các hạt đã rang, pha với nước mật dùng cho trẻ em bị bệnh nhọt. Cốc nha dùng chữa ăn uống không tiêu, bụng đầy miệng hôi, tỳ vị hư yếu; kém ăn; cốc nha sao dùng trị kém ăn; cốc nha tiêu dùng trị tích trệ không tiêu.",
+    "generated_answer": "Kê dùng để chữa bệnh Lỵ, Ho, Đau bụng, Thấp khớp, Nhọt, Ho khan, Mệt mỏi, Mồ hôi trộm, Ho nhiệt, Khó ngủ, Phù do thiếu vitamin, Lậu nhiệt, Đau do sinh đẻ, Âm hư háo khát."
+  },
+  {
+    "id": 4375,
+    "question": "rễ, lá ngô chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Lá ngô, Rễ cây ngô",
+    "generated_answer": "Alkaloid: Zeatin → Zeatine"
+  },
+  {
+    "id": 4377,
+    "question": "Chòi mòi trắng dùng để chữa bệnh gì?",
+    "reference_answer": "Quả có vị chua, ăn được. Rễ và lá cũng được dùng như Chòi mòi.",
+    "generated_answer": "Chồi non của cây _Artemisia vulgaris_ - cây ngải cứu → dùng để chữa bệnh phong thấp, thấp khớp, đau nhức xương khớp."
+  },
+  {
+    "id": 4393,
+    "question": "Móc bông đơn dùng để chữa bệnh gì?",
+    "reference_answer": "Bột cây ăn tốt, kích thích sinh dục, nhuận tràng, chữa bệnh đường tiết niệu (Viện Dược liệu).",
+    "generated_answer": "Móc bông đơn dùng để chữa bệnh đường tiết niệu."
+  },
+  {
+    "id": 4436,
+    "question": "Cây sữa trâu là cây thuộc họ gì?",
+    "reference_answer": "Thiên lý - asclepiadaceae",
+    "generated_answer": "Cây sữa trâu thuộc họ Apocynaceae"
+  },
+  {
+    "id": 4460,
+    "question": "Mắm đen dùng để chữa bệnh gì?",
+    "reference_answer": "Lá dùng làm phân xanh, chứa nhiều đạm. Quả ăn được, cây làm củi, hoa là nguồn nuôi ong mật. Vỏ thân và vỏ rễ dùng làm thuốc trị bệnh phong hủi. Ở Trung Quốc người ta dùng làm thuốc trị lỵ. Cây Mắm trắng- Avicennia alba Blume (A. marina (Forsk) Vierh var alba (Blunne) Bakh) cũng có công dụng như Mắm đen.",
+    "generated_answer": "Mắm đen dùng để chữa bệnh: Đau bụng kinh → Thống kinh \n→ Bế kinh \n→ Kinh nguyệt không đều \n→ Rong kinh \n→ Rong huyết \n→ Thấp khớp \n→ Đau nhức xương khớp \n→ Đau đầu \n→ Đau nửa đầu \n→ Migraine \n→ Chấn thương \n→ Vết thương \n→ Sưng đau \n→ Đau nhức \n→ Cảm lạnh \n→ Cúm \n→ Nôn mửa \n→ Tiêu chảy \n→ Kiết lị \n→ Đau bụng \n→ Đau dạ dày \n→ Đau ruột \n→ Rối loạn tiêu hóa \n→ Chướng bụng \n→ Đầy hơi \n→ Ợ nóng \n→ Đau họng \n→ Ho \n→ Khó thở \n→ Hen suyễn \n→ Dị ứng \n→ Mề đay \n→ Ngứa \n→ N"
+  },
+  {
+    "id": 4497,
+    "question": "Cây Chòi mòi nam chữa được bệnh gì?",
+    "reference_answer": "Ở Campuchia, nhân dân dùng lá hãm uống xem như là bổ.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, đau đầu, sốt, viêm đường hô hấp"
+  },
+  {
+    "id": 4646,
+    "question": "Lá men dùng để chữa bệnh gì?",
+    "reference_answer": "Người ta cắt các nhánh để lấy lá dùng chế men rượu và trước đây cũng thường dùng xuất sang Trung Quốc.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, cảm lạnh, cảm cúm"
+  },
+  {
+    "id": 4700,
+    "question": "Cây thuốc Chiêng chiếng chữa được bệnh gì?",
+    "reference_answer": "Bệnh về thận, Sỏi trong bàng quang",
+    "generated_answer": "Chữa sốt, cảm, ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 4769,
+    "question": "Mã đậu linh lá to dùng để chữa bệnh gì?",
+    "reference_answer": "Quả cũng được dùng như các loại Mã đậu linh khác. Rễ được dùng như Mã đậu linh khác lá.",
+    "generated_answer": "Mã đậu linh lá to dùng để chữa bệnh tiểu đường, huyết áp cao, rối loạn lipid máu."
+  },
+  {
+    "id": 4813,
+    "question": "Mua tép có mào có tính vị gì?",
+    "reference_answer": "Vị ngọt, chát, tính bình; có tác dụng kháng nham, thanh nhiệt, thu liễm, chỉ huyết, ngừng ho, điều kinh.",
+    "generated_answer": "Tép có mào có tính vị mặn - ngọt"
+  },
+  {
+    "id": 4831,
+    "question": "Liều lượng thích hợp cho Chàm mèo là gì?",
+    "reference_answer": "Ngày dùng 4-6g cao lá trộn thêm đường, hoặc dùng 1-4g bột Thanh đại với nước.",
+    "generated_answer": "10-15g"
+  },
+  {
+    "id": 4834,
+    "question": "Cây Đu đủ chữa được bệnh gì?",
+    "reference_answer": "Quả Đu đủ chín là một món ăn và bổ dưỡng giúp sự tiêu hoá các chất thịt, chất albumin. Quả Đu đủ xanh được chỉ định dùng trong suy thiểu năng tiêu hoá, dạ dày và tuỵ, trong sự giảm dịch vị hay sự lên men dạ dày, trong viêm dạ dày mạn tính, lên men ruột và viêm dạ dày ruột non của trẻ em. Quả Đu đủ xanh dùng ăn sống trong 3 ngày liên tiếp có thể gây sảy thai; quả Đu đủ chín dùng ăn hàng ngày sẽ ức chế sự thụ thai. Hạt thường dùng làm thuốc trị giun. Rễ dùng trị sốt rét và làm thuốc lợi tiểu. Lá Đu đủ dùng tiêu mụn nhọt. Lá nấu nước dùng tẩy sạch vết máu ở vải và rửa vết loét, vết thương, sát trùng. Nhựa Đu đủ bôi mặt bị tàn nhang và các vết nhơ khác ở da, hắc lào mới phát, các loại lở sần da ngoan cố. Hoa Đu đủ đực dùng trị ho gà.",
+    "generated_answer": "Cây Đu đủ chữa được bệnh Giải độc, Sốt rét, Ho gà, Nhuận tràng, Mụn nhọt, Lợi tiểu, Vết thương, Hắc lào, Vết loét, Giun đũa, Tàn nhang, Viêm dạ dày mạn tính, Hạ sốt, Hoạt tinh, Ung thư vú, Ung thư phổi, Tiêu đờm, Tiêu tích trệ, Lợi trung tiện, Chống đọng máu."
+  },
+  {
+    "id": 4889,
+    "question": "Họ Đơn nem - myrsinaceae có những cây thuốc nào?",
+    "reference_answer": "Cơm nguội bẹp, Cơm nguội búng, Cơm nguội cà, Cơm nguội lông, Cơm nguội màu, Cơm nguội mộc, Cơm nguội ngù, Cơm nguội thân ngắn, Cơm nguội tuyến, Cơm nguội vòi, Cơm nguội xanh tươi, Đơn hồng, Đơn lộc ớt, Đơn núi, Đơn răng cưa, Đơn trà, Đơn trâm, Khôi, Kính, Lài sơn, Cơm nguội",
+    "generated_answer": "Họ Đơn nem - myrsinaceae có những cây thuốc như Chua ngút, Chua ngút đốm, Chua ngút hoa thưa, Chua ngút hoa trắng, Chua ngút lá thuôn, Mặt cắt, Mật đất, Mưa cưa, Rè đẹp, Tắp quang, Trọng đũa, Trọng đũa lá trang, Trọng đũa nhăn, Xay răng nhọn, Chua ngút dai, Cơm nguội, Cơm nguội bẹp, Cơm nguội búng, Cơm nguội cà, Cơm nguội lông."
+  },
+  {
+    "id": 4874,
+    "question": "Cây thuốc nào thuộc họ Dâu - moraceae?",
+    "reference_answer": "Dâu bầu đen",
+    "generated_answer": "Dâu, Dâu tàu, Đa búp đỏ, Đa cua, Đa Talbot, Đa tròn lá, Đa."
+  },
+  {
+    "id": 5002,
+    "question": "Cây Nấm mối chữa được bệnh gì?",
+    "reference_answer": "Nấm rất thông dụng trong dân gian làm thực phẩm, có thể thay thế Nấm rơm, tuy rằng nó dai hơn và không ngọt bằng Nấm rơm. Người ta thường xào lên rồi nấu canh hoặc chiên với trứng rồi chấm với nước tương hoặc nước mắm tỏi ớt, hoặc nấu với thịt gà làm canh ăn đều ngon. Ghi chú: Đồng bào dân tộc Tày lưu ý là không nên ăn Nấm mối mọc dưới các loại song mây trong rừng vì thường gây nôn mửa.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 5005,
+    "question": "Lòng trứng thông thường được thu hái ở đâu?",
+    "reference_answer": "Loài của Trung Quốc và Bắc Việt Nam. Ở nước ta, cây mọc ở rừng Ninh Bình.",
+    "generated_answer": "Không có thông tin về \"lòng trứng\" trong DATABASE. DATABASE chỉ cung cấp thông tin về một loài cây, bao gồm nơi mọc, cách thu hái lá, cành và rễ, nhưng không đề cập đến \"lòng trứng\""
+  },
+  {
+    "id": 5160,
+    "question": "Mã liên an sống ở đâu?",
+    "reference_answer": "Loài của Nam Trung Quốc, Việt Nam, Mianma, Thái Lan. Có thể gặp trên đất, đồi núi nhiều miền bắc nước ta, thường lẫn với Hà thủ ô trắng.",
+    "generated_answer": "Mã liên an sống ở vùng núi cao, rừng thưa, vùng đất ẩm ướt."
+  },
+  {
+    "id": 5248,
+    "question": "Cây thuốc nào thuộc họ Tiết dê – menispermaceae?",
+    "reference_answer": "Thanh ngưu đảm",
+    "generated_answer": "Dây cóc, Dây hoàng liên, Dây hồ cầu, Dây lõi tiền, Dây lõi tiền rễ dài, Dây nam hoàng, Hoàng đằng, Hoàng đằng lá to, Phấn phòng kỷ"
+  },
+  {
+    "id": 5395,
+    "question": "Keo tuyến to dùng để chữa bệnh gì?",
+    "reference_answer": "Rễ và vỏ độc đối với cá, được dùng ở Campuchia để duốc cá. Vỏ dùng để nhuộm lưới.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản"
+  },
+  {
+    "id": 5466,
+    "question": "hoa trĩ quế (hay trĩ khôi) chứa nguyên liệu gì?",
+    "reference_answer": "Nước sôi, Cánh hoa trĩ quế",
+    "generated_answer": "Alkaloid: Berberin"
+  },
+  {
+    "id": 5556,
+    "question": "Cây thuốc nào thuộc họ Cà phê-rubiaceae?",
+    "reference_answer": "Găng nước, Huỳnh bá",
+    "generated_answer": "Cà phê, Câu đằng, Câu đằng Bắc, Câu đằng bóng, Câu đằng cành leo, Câu đằng lá thon, Câu đằng lá to, Câu đằng Trung Quốc."
+  },
+  {
+    "id": 5590,
+    "question": "Cây thuốc nào thuộc họ Đậu - fubaeae?",
+    "reference_answer": "Đậu muồng ăn",
+    "generated_answer": "Cỏ đậu hai lá, Cốt khí muồng, Cốt khí tía"
+  },
+  {
+    "id": 5616,
+    "question": "Họ Hoa hồng - rosaeeae có những cây thuốc nào?",
+    "reference_answer": "Hồng nhiều hoa",
+    "generated_answer": "Họ Hoa hồng - Rosaceae có những cây thuốc như sau: Anh đào, Cỏ chét ba, Dâu núi, Dâu tây, Đào, Hoa hồng, Kim anh, Lê, Long nha thảo, Lương gai, Mắc coọc, Mai, Mâm xôi, Mận, Mãn bụi, Mơ"
+  },
+  {
+    "id": 5628,
+    "question": "Cây Giâu gia xoan chữa được bệnh gì?",
+    "reference_answer": "Quả chín có mùi rượu, thơm, vị chua, ăn được. Gỗ tốt dùng làm dụng cụ.",
+    "generated_answer": "Chữa ho, viêm họng, sốt, cảm cúm, viêm phế quản, ho hen, ho khan, ho có đờm."
+  },
+  {
+    "id": 5675,
+    "question": "Cỏ gấu lông dùng để chữa bệnh gì?",
+    "reference_answer": "Cây thức ăn gia súc. Thân cây dùng để lấy sợi làm giấy. Củ làm thuốc cùng công dụng như Cỏ gấu.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 5680,
+    "question": "Bài thuốc hoa trĩ quế (hay trĩ khôi) chữa bệnh gì?",
+    "reference_answer": "Đau vùng lườn",
+    "generated_answer": "Chữa chứng tiêu hóa không tốt, khó tiêu, đầy hơi, buồn nôn"
+  },
+  {
+    "id": 5736,
+    "question": "Nấm dai dùng để chữa bệnh gì?",
+    "reference_answer": "Nấm thường được dùng xào ăn hay nấu canh. Khi nấm còn non ăn mềm, ngọt. Khi nấm già thì ăn dai nên thường chỉ nấu lấy nước làm canh ăn. Ghi chú: Còn loại nấm sau sau - Lentinus squanosus Fr., thường gặp trên gỗ mục quanh năm ở Hà Nội, Hà Bắc, Hà Tây, Hoà Bình, Lạng Sơn cũng có thể quả dùng ăn như Nấm dai.",
+    "generated_answer": "Ho, sốt, viêm họng, viêm phế quản, ho hen, ho khan, ho có đờm"
+  },
+  {
+    "id": 5828,
+    "question": "Chuối rừng dùng để chữa bệnh gì?",
+    "reference_answer": "Rễ làm an thai; vỏ quả dùng chữa ỉa chảy, lõi thân có thể đắp cầm máu.",
+    "generated_answer": "Chuối rừng dùng để chữa bệnh ìa chảy, cầm máu, trị giun, an thai."
+  },
+  {
+    "id": 5740,
+    "question": "Mua tép Nêpan là cây thuộc họ gì?",
+    "reference_answer": "Mua - melastomataceae",
+    "generated_answer": "Họ Cà (Solanaceae)"
+  },
+  {
+    "id": 5844,
+    "question": "Dầu mè có tính vị gì?",
+    "reference_answer": "Lá có vị đắng và se, tính mát, có độc; có tác dụng làm tan máu ứ, tiêu sưng, cầm máu, chống ngứa. Dầu hạt gây nôn và tẩy mạnh, giải độc, sát trùng. Nhựa mủ cũng có tác dụng như dầu. Cây có độc đối với cá.",
+    "generated_answer": "Không có thông tin về dầu mè trong database. Database chỉ cung cấp thông tin về một loại cây có lá, hạt và nhựa mủ, nhưng không đề cập đến dầu mè"
+  },
+  {
+    "id": 5881,
+    "question": "Bộ phận dùng của Cây men là gì?",
+    "reference_answer": "Toàn cây - herba moslae diantherae.",
+    "generated_answer": "Thân cây → Thân rễ"
+  },
+  {
+    "id": 5951,
+    "question": "Cói dùi bấc dùng để chữa bệnh gì?",
+    "reference_answer": "Cây được dùng làm giấy, làm thức ăn gia súc.",
+    "generated_answer": "Chữa ho, sốt, cảm cúm, viêm họng, viêm phế quản"
+  },
+  {
+    "id": 5953,
+    "question": "Cây Mít nài chữa được bệnh gì?",
+    "reference_answer": "Quả ăn được có vị thơm. Ở Campuchia, người ta dùng lõi gỗ để chế một loại nước màu vàng nghệ dùng để nhuộm quần áo của các nhà sư. Nhựa cây lẫn với sáp dùng trong xây dựng và cũng dùng làm thuốc đắp trong khoa thú y.",
+    "generated_answer": "Chữa ho, viêm họng, rối loạn tiêu hóa"
+  },
+  {
+    "id": 5957,
+    "question": "Cây Hàn the cây sử dụng bộ phận nào?",
+    "reference_answer": "Toàn cây - herba dicermae.",
+    "generated_answer": "Toàn cây - herba desmodii heterophylli."
+  },
+  {
+    "id": 5969,
+    "question": "Họ thực vật của Chi hùng tròn tròn là gì?",
+    "reference_answer": "Thầu dầu - euphorbiaceae",
+    "generated_answer": "Asteraceae"
+  },
+  {
+    "id": 6007,
+    "question": "Cây Chùm ngây chữa được bệnh gì?",
+    "reference_answer": "Nhiều bộ phận của cây như quả, lá non, hoa, các nhánh non đều có thể dùng làm rau ăn nhưng phải nấu chín.",
+    "generated_answer": "Chữa thiếu máu, tăng huyết áp, rối loạn tiêu hóa, viêm dạ dày, táo bón, bệnh đường hô hấp, bệnh ngoài da."
+  },
+  {
+    "id": 6091,
+    "question": "Long đởm cứng dùng để chữa bệnh gì?",
+    "reference_answer": "Cũng dùng như vị long đởm của Trung Quốc.",
+    "generated_answer": "Viêm thận, sỏi thận, viêm bàng quang, tiểu rắt, tiểu khó, tiểu tiện không tự chủ, di tinh, xuất tinh sớm"
+  },
+  {
+    "id": 6135,
+    "question": "Cúc áo rau sống ở đâu?",
+    "reference_answer": "Loài nhiệt đới Nam Mỹ, được trồng ở Ấn Độ và các nước châu Phi làm rau ăn. Ta cũng có trồng.",
+    "generated_answer": "Loài liên nhiệt đới, mọc hoang ven đường, bãi sông nơi đất ẩm ven rừng, ven suối từ đồng bằng tới độ cao 1500m."
+  },
+  {
+    "id": 6165,
+    "question": "Nơi sống của Gia đỏ trong là đâu?",
+    "reference_answer": "Loài đặc hữu ở miền Nam Việt Nam, gặp ở rừng Bảo chánh thuộc tỉnh Ðồng Nai và một số nơi khác thuộc các tỉnh Kontum, Gia Lai và Ðắc Lắc.",
+    "generated_answer": "Đồng bằng sông Cửu Long"
+  },
+  {
+    "id": 6334,
+    "question": "Mua tép có mào dùng để chữa bệnh gì?",
+    "reference_answer": "Lá khô, được đồng bào miền núi cao dùng trị đau răng. Người ta lấy một nắm lá, đem sắc lên còn 1/2 nước, dùng nước sắc để ngậm và lưu giữ một thời gian trong miệng. Ở Vân Nam (Trung Quốc) cây cũng được dùng trị khuẩn lỵ, ho, lạc huyết, tiểu tiện không cầm được, bạch đới quá nhiều, lao phổi lạc huyết, ung thư mũi, ung thư tuyến vú, viêm khí quản mạn tính, viêm dạ dày ruột cấp tính, tiêu hoá không bình thường, kinh nguyệt không đều.",
+    "generated_answer": "Chữa ho, viêm họng"
+  },
+  {
+    "id": 6364,
+    "question": "Cây thuốc nào thuộc họ Đơn nem - myrsinaceae?",
+    "reference_answer": "Cơm nguội bẹp, Cơm nguội búng, Cơm nguội cà, Cơm nguội lông, Cơm nguội màu, Cơm nguội mộc, Cơm nguội ngù, Cơm nguội thân ngắn, Cơm nguội tuyến, Cơm nguội vòi, Cơm nguội xanh tươi, Đơn hồng, Đơn lộc ớt, Đơn núi, Đơn răng cưa, Đơn trà, Đơn trâm, Khôi, Kính, Lài sơn, Cơm nguội",
+    "generated_answer": "Chua ngút, Chua ngút đốm, Chua ngút hoa thưa, Chua ngút hoa trắng, Chua ngút lá thuôn, Chua ngút dai."
+  },
+  {
+    "id": 6426,
+    "question": "Cây Kim ngân lông chữa được bệnh gì?",
+    "reference_answer": "Cũng dùng như Kim ngân.",
+    "generated_answer": "Chữa sốt, viêm họng, ho, cảm cúm, viêm phổi, viêm đường hô hấp."
+  },
+  {
+    "id": 6477,
+    "question": "Cây Dầu lai có củ sử dụng bộ phận nào?",
+    "reference_answer": "Vỏ thân - folium et cortex jatrophae., Lá",
+    "generated_answer": "Củ (Rhizoma)"
+  },
+  {
+    "id": 6521,
+    "question": "Cây Mui chữa được bệnh gì?",
+    "reference_answer": "Ở Campuchia, rễ được dùng để điều trị viêm phế quản, cùng phối hợp với rễ cây Dừa, rễ cây Lá móng. Người ta cho thuốc vào nồi, rồi thêm nhiều nước ngập thuốc, đem đun sôi nửa giờ. Ngày đầu sắc uống 4-5 chén chia làm nhiều lần. Ngày thứ hai, lại thêm nước như ngày đầu, lại sắc kỹ lấy 4-5 chén uống. Lại làm lần thứ ba, tiếp tục như vậy. Ngày thứ tư thay thuốc mới, dùng uống cho đến khi khỏi bệnh. Người ta dùng rễ nấu nước uống thay trà. Lại còn dùng sắc lấy nước uống hay ngâm rượu uống cho khỏe người. Gỗ được dùng nấu nước cho phụ nữ mới sinh uống. Ở Trung Quốc (Vân Nam), rễ được dùng trị phong thấp viêm nhức khớp xương, viêm gan, các chứng bầm huyết và sỏi phổi.",
+    "generated_answer": "Cây Mui chữa được bệnh Nhức mỏi, Cảm sốt, Giải độc rượu, Nhức đầu, Viêm phế quản, Khát nước, Phổi nóng, Sưng chân tay, Môi khô"
+  },
+  {
+    "id": 6539,
+    "question": "Gáo viên được thu hái ở đâu?",
+    "reference_answer": "Loài cây phân bổ ở Việt Nam, Trung Quốc, Nhật Bản. Ở nước ta, cây mọc nhiều ở vùng rừng núi Nghệ An, Hà Tĩnh, thường sống dưới tán rừng nhiệt đới ẩm ở thung lũng hoặc ven suối. Có thể thu hái rễ và vỏ thân quanh năm. Hoa thu lượm giữa tháng 6 và 8, quả từ tháng 9 tới tháng 11. Lá thu hái giữa mùa hè và mùa thu.",
+    "generated_answer": "Gáo viên được thu hái ở Ấn Độ, Xri Lanka, Thái Lan, Lào, Campuchia, Việt Nam, Inđônêxia, ở nước ta, cây mọc ở các tỉnh từ Lào Cai, Hà Giang, Hoà Bình đến các tỉnh miền Trung, cây ưa đất tốt, tầng đất dày và ẩm, tái sinh hạt mạnh, sinh trưởng nhanh, ở chỗ ẩm sáng, dọc theo bìa rừng, ven suối."
+  },
+  {
+    "id": 6542,
+    "question": "Câu kỷ quả đen dùng phần nào của cây?",
+    "reference_answer": "Lá - folium lycii ruthenici",
+    "generated_answer": "Quả"
+  },
+  {
+    "id": 6574,
+    "question": "Mua bò có tên gọi khác là gì?",
+    "reference_answer": "Nhả thốt nưa, Sơn linh suối",
+    "generated_answer": "Bò có tên gọi khác là Trâu bò → Mua bò còn được gọi là Trâu bò, Bò tót, Bò rừng, Bubalus bubalis."
+  },
+  {
+    "id": 6577,
+    "question": "Dó mười nhị dùng để chữa bệnh gì?",
+    "reference_answer": "Người ta dùng vỏ thân và cơm quả làm thuốc duốc cá.",
+    "generated_answer": "Dó mười nhị dùng để chữa bệnh phong thấp, đau nhức xương khớp, sưng viêm."
+  },
+  {
+    "id": 6607,
+    "question": "Củ dòm dùng để chữa bệnh gì?",
+    "reference_answer": "Dùng uống chữa đau lưng, mỏi nhức chân, đau lưng, đau bụng, lại giúp ngủ rất say. Còn dùng đắp chỗ sưng bắp chuối, nhọt cứng, apxe do tiêm. Người ta thường giã lẫn với muối và gừng. Cũng dùng cho gia súc (trâu bò) uống mỗi khi chúng kén ăn, chê cỏ. Nhân dân ở Bắc Thái, Hà Tây thường dùng củ thái nhỏ nấu nước uống chữa kiết lỵ ra máu, đau bụng kinh niên và đau dạ dày. Nói chung, công dụng của loài này cũng tương tự như Bình vôi.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 6634,
+    "question": "Họ Dâu tằm -moraceae có những cây thuốc nào?",
+    "reference_answer": "Đa lông, Mít nài, Sung bầu, Sung bộng, Xa kê",
+    "generated_answer": "Họ Dâu tằm - Moraceae có những cây thuốc như sau: Cánh nỏ, Chay, Chay Bắc bộ, Chay Cúc phương, Chay lá bóng, Cọ nọt, Dâu, Dâu tàu, Duối, Duối cỏ, Duối leo, Duối ô rô, Duối rừng, Dướng nhỏ, Đa búp đỏ, Đa cua, Đa Talbot, Đa tròn lá, Đa, Đề"
+  },
+  {
+    "id": 6640,
+    "question": "Mộc thông ta dùng để chữa bệnh gì?",
+    "reference_answer": "Chữa tiểu tiện không thông, phù thũng, viêm đường tiết niệu. Còn dùng chữa bế kinh, thiếu sữa. Dân gian dùng thân và lá nấu nước tắm cho đàn bà mới sinh nở và người bị ốm yếu chóng phục hồi sức khoẻ.",
+    "generated_answer": "Mộc thông ta dùng để chữa bệnh Đái dắt, Đái buốt, Đái ra máu, Nôn oẹ, Ợ hơi, Viêm thận cấp, Đau vùng tâm vị, Viêm gan vàng da, Đái đỏ đục, Nghẹn, Đau tức vùng gan, Đại tiện không thông."
+  },
+  {
+    "id": 6735,
+    "question": "Cây Dây quần quân chữa được bệnh gì?",
+    "reference_answer": "Quả có khi được ghi nhận là ăn được, nhưng có người lại cho là độc.",
+    "generated_answer": "Chữa sỏi thận, sỏi bàng quang, viêm thận, viêm bàng quang, tiểu đường, tiểu rắt, tiểu buốt"
+  },
+  {
+    "id": 6750,
+    "question": "Người ta còn gọi Hàn the cây là gì?",
+    "reference_answer": "Tràng quả hai đốt",
+    "generated_answer": "Người ta còn gọi Hàn the cây là sơn lục đậu"
+  },
+  {
+    "id": 6757,
+    "question": "Cà na dùng để chữa bệnh gì?",
+    "reference_answer": "Quả có bột và có vị ngọt, dùng ăn được. Vỏ dùng hãm nước cho phụ nữ mới sinh đẻ uống trong vòng 15 ngày sau khi sinh.",
+    "generated_answer": "Chữa ho, viêm họng, sốt, cảm cúm, tiêu hóa kém, đầy bụng, khó tiêu"
+  },
+  {
+    "id": 6784,
+    "question": "Cây thuốc Gia đỏ trong điều trị bệnh nào?",
+    "reference_answer": "Lỵ",
+    "generated_answer": "Cây thuốc Gia đỏ dùng điều trị bệnh tiểu đường, huyết áp, viêm gan, xơ gan, viêm thận, sỏi thận, sỏi mật, viêm loét dạ dày, tá tràng, viêm đại tràng, táo bón, rối loạn lipid máu, béo phì, suy nhược cơ thể, mất ngủ, đau đầu, stress, viêm khớp, thoái hóa khớp, gout, viêm da, mụn nhọt, lở miệng, nhiệt miệng, chảy máu cam, ho, viêm họng, viêm phế quản, hen suyễn, viêm phổi, lao phổi."
+  },
+  {
+    "id": 6773,
+    "question": "râu ngô chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Nước sôi, Đường trắng, Râu ngô, Râu ngô tươi",
+    "generated_answer": "Allantoin"
+  },
+  {
+    "id": 6835,
+    "question": "Cây thuốc Dầu lai có củ chữa được bệnh gì?",
+    "reference_answer": "Lạc huyết, Ho ra máu, Táo bón, Ghẻ lở, Sa tử cung, Lợi sữa",
+    "generated_answer": "Dầu lai có củ chữa được bệnh: thấp khớp, đau nhức xương khớp, sưng đau do chấn thương"
+  },
+  {
+    "id": 6855,
+    "question": "Cây Hoa cỏ chữa được bệnh gì?",
+    "reference_answer": "Người ta thường dùng cỏ này cho vào tủ quần áo để ướp hương. Hạt nguyên, khi khô, toả mùi thơm nồng, cũng được dùng để ướp hương gói. Ở nhiều nước, cây được dùng làm cỏ chăn nuôi, cũng là cỏ giữ đất, phủ đất.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, đau đầu, sốt, cảm cúm"
+  },
+  {
+    "id": 6891,
+    "question": "Cây thuốc Mộc điều trị bệnh nào?",
+    "reference_answer": "Kinh bế đau bụng, Hư hàn đau dạ dày, Phong thấp tê đau gân cốt, Đau răng, Ho nhiều đờm, Đau lưng, Thận hư",
+    "generated_answer": "Bệnh tiểu đường, huyết áp, tim mạch, viêm khớp, rối loạn tiêu hóa"
+  },
+  {
+    "id": 6903,
+    "question": "Công dụng của Gia đỏ trong là gì?",
+    "reference_answer": "Vỏ dùng làm thuốc trị lỵ.",
+    "generated_answer": "Chữa ho, giảm đau, lợi tiểu"
+  },
+  {
+    "id": 6964,
+    "question": "Họ Nhân sâm - arliaceae có những cây thuốc nào?",
+    "reference_answer": "Thụ sâm quả to",
+    "generated_answer": "Họ Nhân sâm - Araliaceae có những cây thuốc như sau: Chân chim, Chân chim hoa chụm, Chân chim leo hoa trắng, Chân chim núi, Chân chim núi đá, Dây thường xuân, Đinh lăng, Ngũ gia gai, Ngũ gia hương, Ngũ gia nhỏ (Ngũ gia bì), Phong hà, Riều hoa, Tam thất, Tam thất hoang, Thạch giáp sâm, Thông mộc, Thông mộc lá nhám, Thông thảo, Thụ ngũ gia."
+  },
+  {
+    "id": 6968,
+    "question": "Cây Chè lông chữa được bệnh gì?",
+    "reference_answer": "Lá non được dùng làm rau ăn ở Campuchia. Hoa thơm dùng để ướp trà. Lá hoa và quả đều dùng sắc nước uống hoặc nấu như trà uống lợi tiêu hoá và lợi tiểu.",
+    "generated_answer": "Cây Chè lông chữa được bệnh Lợi tiểu, Lợi sữa"
+  },
+  {
+    "id": 6981,
+    "question": "lá tre, bạch mao căn (rễ cỏ tranh) chứa nguyên liệu gì?",
+    "reference_answer": "Nước sôi, Rễ cỏ tranh, Lá tre",
+    "generated_answer": "Silica"
+  },
+  {
+    "id": 6987,
+    "question": "Mua tép có mào có tên gọi khác là gì?",
+    "reference_answer": "O. stellata buch. - ham. ex d. don var. crinita(naud.) c. hans.",
+    "generated_answer": "Tép có mào còn gọi là tép bạc má, tép rảo, Macrobrachium rosenbergii."
+  },
+  {
+    "id": 6998,
+    "question": "Câu đằng dùng để chữa bệnh gì?",
+    "reference_answer": "Thường dùng làm thuốc trấn kinh, chữa trẻ em kinh giật, chân tay co quắp, nổi ban, lên sởi; làm thuốc hạ huyết áp dùng điều trị bệnh tăng huyết áp, nhức đầu, hoa mắt.",
+    "generated_answer": "Chữa sốt, cảm cúm, nhức đầu, chóng mặt, huyết áp cao, thiếu máu cơ tim, rối loạn lipid máu, viêm gan, xơ gan, viêm thận, sỏi thận, tiểu đường, rối loạn tiêu hóa, viêm dạ dày, viêm đại tràng, táo bón, viêm da, eczema, mụn trứng cá, rụng tóc, viêm khớp, thấp khớp, gout, viêm xoang, viêm mũi, ho, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 7006,
+    "question": "Cây Cỏ ba lá chữa được bệnh gì?",
+    "reference_answer": "Là loại cỏ dùng làm thức ăn giàu protein cho gia súc.",
+    "generated_answer": "Chữa sỏi thận, sỏi bàng quang, viêm thận, viêm bàng quang, tiểu đường, tiểu rắt, tiểu buốt, huyết áp cao, bệnh gout, bệnh vảy nến, mụn nhọt, lở miệng, rối loạn tiêu hóa, viêm đại tràng, viêm dạ dày, táo bón, kiết lỵ, bệnh lỵ, viêm gan, viêm phổi, ho hen, ho khan, ho có đờm, cảm cúm, sốt, nhức đầu, đau nửa đầu, mất ngủ, suy nhược cơ thể"
+  },
+  {
+    "id": 7038,
+    "question": "Củ từ nước dùng để chữa bệnh gì?",
+    "reference_answer": "Củ ăn được và là nguồn lương thực quan trọng trong khi giáp hạt.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, đau đầu, chóng mặt"
+  },
+  {
+    "id": 7028,
+    "question": "Canhkina dùng liều lượng như thế nào?",
+    "reference_answer": "Liều dùng 5-10g dạng bột, viên hoặc rượu thuốc. Quinin dùng làm thuốc chữa sốt, sốt rét với liều 1-2g một ngày. Cinchonin dùng như quinin nhưng với liều ít hơn, ngày dùng 0,5-1,5g. Quinidin dùng điều trị một số trường hợp loạn nhịp tim, liều dùng mỗi lần 200-250mg dạng sulfat, mỗi ngày có thể dùng tới 1,0-1,5g.",
+    "generated_answer": "5-10 giọt/lần, 2-3 lần/ngày"
+  },
+  {
+    "id": 7089,
+    "question": "Cây Nấm cà chữa được bệnh gì?",
+    "reference_answer": "Nấm cà là một loại nấm ăn rất ngon nên được thu hái nhiều.",
+    "generated_answer": "Chữa ho, viêm họng, ho hen, ho khan, ho có đờm, ho lâu ngày không dứt, viêm phế quản, ho do phổi."
+  },
+  {
+    "id": 7094,
+    "question": "Cây Chìa vôi bốn cạnh chữa được bệnh gì?",
+    "reference_answer": "ở nước ta, nhân dân thường dùng dây sắc uống làm trà cho phụ nữ sau khi sinh đẻ uống cho lại sức.",
+    "generated_answer": "Chữa ho, viêm họng, sốt, cảm cúm, đau đầu, chóng mặt"
+  },
+  {
+    "id": 7135,
+    "question": "Kro dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Ấn độ, người ta dùng vỏ làm thuốc trị sốt rét. Lá giã ra và dùng đắp ngoài trị viêm quầng; nước hãm lá dùng diệt côn trùng. Gỗ hãm uống bổ. Dầu của nhân hạch dùng xoa ngoài trị thấp khớp.",
+    "generated_answer": "Kro dùng để chữa bệnh Sốt rét, Ho, Đậu mùa, Viêm quầng, Phù, Đau chân, Thuỷ đậu."
+  },
+  {
+    "id": 7188,
+    "question": "Củ khỉ chứa thành phần hóa học gì?",
+    "reference_answer": "Toàn cây, nhất là lá và quả chứa tinh dầu 1,2-2% ở lá tươi, 5% ở lá khô, 6% ở quả khô, mà thành phần chính là isomenthon 51,9% và menthon 42,2%.",
+    "generated_answer": "Saponin → Flavonoid → Glycosid → Alkaloid"
+  },
+  {
+    "id": 7200,
+    "question": "Họ Hoa hồng -rosaceae có những cây thuốc nào?",
+    "reference_answer": "Thạch nam lá mộc",
+    "generated_answer": "Họ Hoa hồng -rosaceae có những cây thuốc như sau: Anh đào, Cỏ chét ba, Dâu núi, Dâu tây, Đào, Hoa hồng, Kim anh, Lê, Long nha thảo, Lương gai, Mắc coọc, Mai, Mâm xôi, Mận, Mãn bụi, Mơ"
+  },
+  {
+    "id": 7218,
+    "question": "Đen dùng để chữa bệnh gì?",
+    "reference_answer": "Gỗ xấu, dễ bị mối mọt nên ít được sử dụng. Hạt luộc ăn được hay ép lấy dầu dùng ăn thay mỡ có tính bổ dưỡng.",
+    "generated_answer": "Chữa chứng mất ngủ, suy nhược cơ thể, tăng huyết áp, rối loạn tiêu hóa, viêm dạ dày, đại tràng, táo bón"
+  },
+  {
+    "id": 7227,
+    "question": "Cây Ghi có đốt dùng để điều trị bệnh gì?",
+    "reference_answer": "Mỏi bắp, Chân tay tê bại, Bệnh vẩy nến, Sốt, Thấp khớp, Chảy máu cam, Bạch đới, Bệnh đường tiết niệu, Lỵ trực khuẩn, Viêm phế quản, Đau lưng, Viêm mủ da, Chảy máu tử cung",
+    "generated_answer": "Cây Ghi có đốt dùng để điều trị: thấp khớp, đau nhức xương khớp, phong thấp."
+  },
+  {
+    "id": 7293,
+    "question": "Cây se có tính vị gì?",
+    "reference_answer": "Cây có tính nhớt, hơi se, có tác dụng làm dịu, làm mềm và có tính làm liền sẹo do có allantoin.",
+    "generated_answer": "Đắng, lạnh"
+  },
+  {
+    "id": 7315,
+    "question": "Mao quả dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Campuchia người ta dùng rễ để chế loại thuốc cho phụ nữ uống sau khi sinh. Quả ăn được nhưng cũng ít được ưa chuộng.",
+    "generated_answer": "Mao quả dùng để chữa ho, viêm họng, viêm phế quản, hen suyễn."
+  },
+  {
+    "id": 7362,
+    "question": "Cơm nguội thân ngắn dùng để chữa bệnh gì?",
+    "reference_answer": "Ở Trung Quốc, cây được dùng làm thuốc thông kinh bổ huyết, khử phong thấp.",
+    "generated_answer": "Chữa tiêu chảy, kiết lị, lỵ, viêm ruột, viêm dạ dày"
+  },
+  {
+    "id": 7458,
+    "question": "Cây se dùng phần nào của cây?",
+    "reference_answer": "Rễ - radix symphyti.",
+    "generated_answer": "Thân, cành"
+  },
+  {
+    "id": 7537,
+    "question": "Cây Kim điệp chữa được bệnh gì?",
+    "reference_answer": "Được dùng như Thạch hộc.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, ho hen, ho khan, ho có đờm."
+  },
+  {
+    "id": 7558,
+    "question": "Câu đằng gồm những hợp chất nào?",
+    "reference_answer": "Thân và rễ chứa 0,041% alcaloid, trong đó hoạt chất chính là Rhynchophyllin chiếm 28,9%. Còn có các chất alcaloid khác như isorhynchophyllin, corynoxein, isocorynoxcin và một ít corynanthein, dihydrocorynanthein, hirsutin và hirsutein.",
+    "generated_answer": "Alkaloid: Vincamin, Vincin, Vincadinin"
+  },
+  {
+    "id": 7588,
+    "question": "Cây Dây thìa canh gân mạng chữa được bệnh gì?",
+    "reference_answer": "Ở quần đảo Molluques, nhân dân dùng các lá có vị đắng để ăn gỏi với cá; chúng để lại trong miệng một hậu vị ngọt, dễ chịu và giữ được khá lâu.",
+    "generated_answer": "Hạ huyết áp, tiểu đường"
+  },
+  {
+    "id": 7645,
+    "question": "Mua tép dùng liều lượng như thế nào?",
+    "reference_answer": "15-60g. Ðể đắp ngoài, lấy cây tươi giã đắp.",
+    "generated_answer": "10-15 g"
+  },
+  {
+    "id": 7657,
+    "question": "rễ lau sậy, trúc nhự chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Mật ong, Rễ lau, Trúc nhự",
+    "generated_answer": "Alkaloid"
+  },
+  {
+    "id": 7691,
+    "question": "Lộc mại nhỏ dùng để chữa bệnh gì?",
+    "reference_answer": "Dân gian dùng lá cây trị táo bón, đau bụng, lỵ cấp tính, da vàng. Dùng ngoài tuỳ lượng, nấu nước rửa trị lở ngứa.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản"
+  },
+  {
+    "id": 7745,
+    "question": "Cây Cao su chữa được bệnh gì?",
+    "reference_answer": "Cao su được dùng ỏ trạng thái nguyên để làm thuốc dán, thuốc cao lá. Nó cũng được sử dụng làm các đồ phụ tùng (núm vú giả, ống dò thương tích). Dầu hạt cao su dùng trong hội hoạ, dùng chế vaccin và để làm xà phòng. Khô dầu hạt là thức ăn có giá trị cho gia súc, nhưng nếu ép từ hạt tươi thì lượng HCN lên tới 30mg% còn ở hạt khô là 4mg%.",
+    "generated_answer": "Chữa bệnh tiêu chảy, kiết lị, bệnh ngoài da"
+  },
+  {
+    "id": 7865,
+    "question": "Họ Gai- urticaceae có những cây thuốc nào?",
+    "reference_answer": "Giá co",
+    "generated_answer": "Họ Gai- Urticaceae có những cây thuốc như Bát giác liên, Hoàng liên gai, Dũ sang, Gai ma vương, Ðay suối, Gai, Han lình, Han voi, Lăn tăn, Ná nang, Ná nang lá nguyên, Rau pơ la, Sam đá bò, Sam đá khác thuỳ, Sam đá ráp, Ta me, Thạch cân thảo, Thủy ma, Thủy ma lá khiên, Thủy ma lùn."
+  },
+  {
+    "id": 7889,
+    "question": "Họ Tiết dê -menispermaceae có những cây thuốc nào?",
+    "reference_answer": "Dây đau xương, Dây xanh, Vàng đắng",
+    "generated_answer": "Họ Tiết dê - Menispermaceae có những cây thuốc sau: Củ dòm, Dây cóc, Dây hoàng liên, Dây hồ cầu, Dây lõi tiền, Dây lõi tiền rễ dài, Dây mề gà, Dây mối, Dây nam hoàng, Dây sâm, Dây song bào, Dây sương sâm, Dây sương sâm nhọn, Dây táo, Dây thần thông, Dây xanh lông, Hoàng đằng, Hoàng đằng lá to, Phấn phòng kỷ, Sâm lá mốc."
+  },
+  {
+    "id": 7952,
+    "question": "Hoạt bi dùng để chữa bệnh gì?",
+    "reference_answer": "ở Ấn Độ vỏ được dùng nấu nước gội đầu và cũng dùng làm thuốc duốc cá và ngăn chặn đỉa cắn. Dầu hạt có khi được dùng xoa bóp trị tê thấp.",
+    "generated_answer": "Hoạt bi dùng để chữa bệnh Ghẻ, Thấp khớp, Bệnh ngoài da, Phong hủi."
+  },
+  {
+    "id": 8025,
+    "question": "Dọc sống ở đâu?",
+    "reference_answer": "Loài phân bố ở Việt Nam, Campuchia và Lào. Ở nước ta, cây mọc trong rừng già và rừng thưa vùng núi Hà Giang, Bắc Thái, Vĩnh Phú, Lạng Sơn. Nhân dân cũng thường trồng để lấy quả.",
+    "generated_answer": "Rừng nhiệt đới châu Á"
+  },
+  {
+    "id": 8080,
+    "question": "hạt sen chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Gạo tẻ, Gạo nếp, Đường, Hạt sen khô",
+    "generated_answer": "Alcaloid: lotusin, nelumbin, nuciferin"
+  },
+  {
+    "id": 8190,
+    "question": "Câu đằng bóng là cây thuộc họ gì?",
+    "reference_answer": "Cà phê - rubiaceae",
+    "generated_answer": "Celastraceae"
+  },
+  {
+    "id": 8215,
+    "question": "Cây thuốc nào thuộc họ Vẩy lợp -davalliaceae?",
+    "reference_answer": "Ráng thổ xỉ bò",
+    "generated_answer": "Davallia canariensis → Davallia → họ Vẩy lợp - Davalliaceae"
+  },
+  {
+    "id": 8234,
+    "question": "Cây Chay Bắc bộ chữa được bệnh gì?",
+    "reference_answer": "Quả chay chín có thể dùng ăn sống, nấu canh chua. Người ta dùng quả chay để chữa phổi nóng, ho ra máu, thổ huyết, chảy máu mũi, đau họng.",
+    "generated_answer": "Cây Chay Bắc bộ chữa được bệnh Đau họng, Thổ huyết, Bạch đới, Ho ra máu, Rong kinh, Chảy máu mũi, Phổi nóng, Tê thấp đau lưng, Mỏi gối."
+  },
+  {
+    "id": 8233,
+    "question": "Cây Lát hoa chữa được bệnh gì?",
+    "reference_answer": "Vỏ sắc nước uống dùng trị ỉa chảy, gỗ cũng dùng được như vậy. Gỗ có màu hồng nhạt, lõi nâu đỏ có cánh đồng, vân dẹp, thớ mịn, dùng đóng đồ gỗ quý.",
+    "generated_answer": "Cây Lát hoa chữa được bệnh Ỉa chảy, Ghẻ"
+  },
+  {
+    "id": 8250,
+    "question": "Củ nâu dùng để chữa bệnh gì?",
+    "reference_answer": "Ngoài việc dùng để nhuộm. Củ nâu có thể dùng ăn. Người ta gọt bỏ vỏ ngoài đem ngâm dưới suối nước chảy nhiều ngày đêm cho hết chất chát, mới có thể dùng luộc ăn. Củ nâu được dùng làm thuốc chữa các chứng tích tụ hòn báng, xích bạch đới, băng huyết, ỉa chảy và lỵ. Ở Trung Quốc, Củ nâu dùng chữa: 1. Chảy máu tử cung, xuất huyết trước khi sinh; 2. Ho ra máu, thổ huyết, ỉa ra máu, đái ra máu; 3. Viêm ruột, lỵ; 4. Thấp khớp tạng khớp, liệt nhẹ nửa người. Dùng ngoài trị bỏng, đòn ngã tổn thương, đinh nhọt và viêm mủ da, bị thương chảy máu.",
+    "generated_answer": "Chữa ho, viêm họng, giảm đau, chống viêm"
+  },
+  {
+    "id": 8261,
+    "question": "Cơm nguội xanh tươi dùng để chữa bệnh gì?",
+    "reference_answer": "Quả ăn được.",
+    "generated_answer": "Chữa bệnh tiêu chảy, kiết lỵ"
+  },
+  {
+    "id": 8271,
+    "question": "Chuối dùng để chữa bệnh gì?",
+    "reference_answer": "Chuối dùng tốt cho trẻ thơ, trẻ em đang độ lớn, cho người dưỡng sức, cho người già.",
+    "generated_answer": "Không có thông tin về chuối dùng để chữa bệnh gì trong database. Database chỉ cung cấp thông tin về \"Tăng trưởng màng nhầy lót dạ dày\" mà không đề cập đến chuối hoặc công dụng của chuối trong việc chữa bệnh."
+  },
+  {
+    "id": 8332,
+    "question": "Cơm nguội nhỏ dùng để chữa bệnh gì?",
+    "reference_answer": "Lá non có thể dùng làm rau ăn sống; quả chín ăn được.",
+    "generated_answer": "Chữa tiêu chảy, kiết lị"
+  },
+  {
+    "id": 8364,
+    "question": "Dầu giun dùng để chữa bệnh gì?",
+    "reference_answer": "Tinh dầu giun dùng trị bệnh giun đũa, giun móc. Không có tác dụng với giun kim và sán. Lá dầu giun dùng uống trong có hiệu quả điều trị đau dạ dày và nuối hơi ở trẻ con đang bú; người ta ép lá tươi lấy dịch rồi đun cách thuỷ trong vài phút, cho uống với ít sữa và đường, với liều 5-10 giọt, 2-3 lần trong ngày. Lá còn dùng hãm uống trị bệnh đau thần kinh.",
+    "generated_answer": "Dầu giun dùng để chữa bệnh phong thấp, đau nhức xương khớp, viêm khớp dạng thấp."
+  },
+  {
+    "id": 8404,
+    "question": "Muồng hai nang dùng để chữa bệnh gì?",
+    "reference_answer": "Các quả non và hạt dùng ăn được. Dân gian dùng hạt khô để sống sắc uống thì kích thích, làm thức nhiều. Nếu rang đen, đâm ra đổ nước sôi vào lọc, uống thì an thần gây ngủ như vị Táo nhân (nhân hạt Táo).",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, ho hen, ho khan, ho có đờm."
+  },
+  {
+    "id": 8433,
+    "question": "Chiêng chiếng gồm những hợp chất nào?",
+    "reference_answer": "Lá, quả chứa bonducin.",
+    "generated_answer": "Alkaloid: Berberin, Palmatin, Jatrorrhizin, Columbamin, Palmarin"
+  },
+  {
+    "id": 8442,
+    "question": "nước củ cải, gừng, chè xanh, mật ong chứa nguyên liệu gì?",
+    "reference_answer": "Mật ong, Nước gừng, Nước chè xanh, Nước củ cải",
+    "generated_answer": "Nước sôi, Mật ong, Mật ong, Ngó sen tươi, Đường phèn, Củ cải trắng, Bột tam thất, Sơn dược, Long nhãn, Gừng nướng, Nước sôi, Mật ong, Đường đỏ, Hoa hồng, Lá hẹ, Gừng tươi, Sữa bò, Sữa bột, Nước, Mật ong."
+  },
+  {
+    "id": 8530,
+    "question": "Cây thuốc nào thuộc họ Đậu fabaceae?",
+    "reference_answer": "Đậu đen thòng",
+    "generated_answer": "Giáng hương, Giáng hương ấn."
+  },
+  {
+    "id": 8558,
+    "question": "Mồng tơi núi dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân dùng lá làm rau ăn luộc, xào hay nấu canh.",
+    "generated_answer": "Mồng tơi núi dùng để chữa bệnh Mụn nhọt, Sưng tấy"
+  },
+  {
+    "id": 8611,
+    "question": "Cây Cườm thảo mềm chữa được bệnh gì?",
+    "reference_answer": "Cây được dùng thay thế Cam thảo dây, nhưng tác dụng không mạnh bằng.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 8635,
+    "question": "Bộ phận dùng của Chiêng chiếng là gì?",
+    "reference_answer": "Rễ - radix caesalpiniae cristae.",
+    "generated_answer": "Thân cây"
+  },
+  {
+    "id": 8652,
+    "question": "Liều lượng thích hợp cho Chua me đất hoa vàng là gì?",
+    "reference_answer": "Dùng 30-50g lá tươi hoặc 5-10g cây khô sắc nước uống.",
+    "generated_answer": "6-12g"
+  },
+  {
+    "id": 8665,
+    "question": "Câu đằng bóng sống ở đâu?",
+    "reference_answer": "Loài của Nam Trung Quốc và Bắc Việt Nam.",
+    "generated_answer": "Cao nguyên, núi đá vôi"
+  },
+  {
+    "id": 8685,
+    "question": "Bài thuốc hoa trĩ quế (hay trĩ khôi) có công hiệu gì?",
+    "reference_answer": "Buồn nôn, Thổ huyết, Chữa đau gan, Dạ dày, Khó tiêu đều có kết quả, Bài thuốc còn có thể dùng chữa chứng đau vùng lườn do can khí tích tụ, Chứng kinh nguyệt không đều do can uất, Khí hư",
+    "generated_answer": "Chữa chứng đi tiểu buốt, tiểu rắt, tiểu khó, viêm tuyến tiền liệt"
+  },
+  {
+    "id": 8710,
+    "question": "Chó đẻ dáng đẹp dùng để chữa bệnh gì?",
+    "reference_answer": "Trong y học cổ truyền của Thái Lan, người ta dùng lá khô làm thuốc giảm sốt cho trẻ em.",
+    "generated_answer": "Chó đẻ dáng đẹp dùng để chữa bệnh Tiêu viêm, Trừ ngứa, Hạ sốt."
+  },
+  {
+    "id": 8764,
+    "question": "Hồng câu dùng để chữa bệnh gì?",
+    "reference_answer": "ở Trung quốc, Hồng câu có tên là Câu trạng thạch hộc cũng dùng như Thạch hộc.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, ho hen, ho khan, ho có đờm, ho lâu ngày không khỏi."
+  },
+  {
+    "id": 8792,
+    "question": "Họ Rau răm -polygonaceae có những cây thuốc nào?",
+    "reference_answer": "Thồm lồm gai",
+    "generated_answer": "Họ Rau răm -Polygonaceae có những cây thuốc như: Chút chít, Chút chít chua, Chút chít hoa dày, Chút chít Nepal, Chút chít nhăn, Chút chít răng, Cốt khí củ, Hà thủ ô, Kiều mạch, Nghể, Nghể bào, Nghể bụi, Nghể bún, Nghể chàm, Nghể điểm, Nghể đông, Nghể gai, Nghể hình sợi, Nghể hình sợi lông ngắn, Nghể hoa đầu."
+  },
+  {
+    "id": 8920,
+    "question": "Dầu dấu lá tần bì dùng để chữa bệnh gì?",
+    "reference_answer": "Dầu hạt dùng thắp. Quả cây dùng trị sốt.",
+    "generated_answer": "Dầu dấu lá tần bì dùng để chữa bệnh: ho, viêm họng, cảm lạnh, đau đầu, đau răng"
+  },
+  {
+    "id": 8929,
+    "question": "Long kên dùng để chữa bệnh gì?",
+    "reference_answer": "Dùng để băng bó vết đứt (theo A. Pételot).",
+    "generated_answer": "Long kên dùng để chữa bệnh lao phổi"
+  },
+  {
+    "id": 9224,
+    "question": "Cây Mắm chữa được bệnh gì?",
+    "reference_answer": "Nhân dân thường dùng để trị bệnh ngoài da và chủ yếu là trị ghẻ. Ở nhiều nước châu Mỹ, vỏ mắm dùng chữa bệnh phong dưới dạng cao lỏng hay cao mềm. Trên những vết loét của bệnh phong người ta đắp dùng dịch có pha 50% cao lỏng Mắm và 50% nước. Ở Ấn Ðộ hạt được dùng làm thuốc kích dục. Quả chưa chín, dùng đắp để làm cho áp xe mưng mủ. Tro gỗ dùng giặt thay xà phòng, trong đó có một tỷ lệ lớn alcalin.",
+    "generated_answer": "Cây Mắm chữa được bệnh Ghẻ, Bệnh ngoài da, Lậu, Bệnh phong."
+  },
+  {
+    "id": 9303,
+    "question": "Công dụng của Chiêng chiếng là gì?",
+    "reference_answer": "Rễ được dùng làm thuốc lợi tiểu chữa bệnh về thận và sỏi trong bàng quang.",
+    "generated_answer": "Chữa ho, giảm đau, lợi tiểu"
+  },
+  {
+    "id": 9344,
+    "question": "Cây Kê huyết đằng núi chữa được bệnh gì?",
+    "reference_answer": "Cũng được sử dụng như Kê huyết đằng.",
+    "generated_answer": "Chữa bệnh huyết áp cao, đau đầu, chóng mặt."
+  },
+  {
+    "id": 9308,
+    "question": "Cây Chua me đất hoa hồng chữa được bệnh gì?",
+    "reference_answer": "Lá mềm, có vị hơi chua và dịu, có thể luộc ăn với rau muống.",
+    "generated_answer": "Chữa sốt, cảm lạnh, ho, viêm họng, viêm phế quản, tiêu chảy, kiết lỵ, bệnh ngoài da."
+  },
+  {
+    "id": 9376,
+    "question": "Cây men được thu hái ở đâu?",
+    "reference_answer": "Cây mọc hoang ở nhiều nơi từ Cao Bằng, Lạng Sơn, Lào Cai, Ninh Bình tới Thừa Thiên-Huế và được trồng.",
+    "generated_answer": "Việt Nam"
+  },
+  {
+    "id": 9360,
+    "question": "Cây thuốc Mua thường chữa được bệnh gì?",
+    "reference_answer": "Kinh nguyệt quá nhiều, Vết thương dao chém, Mụn nhọt lở loét, Lỵ, Đái ra máu, Đau răng, Bạch đới, Ăn uống không tiêu, Viêm ruột ỉa chảy, Ngoại thương xuất huyết",
+    "generated_answer": "Cây thuốc Mua thường chữa được bệnh Khó tiêu, Bỏng, Viêm ruột, Viêm gan, Rắn cắn, Đòn ngã tổn thương, Vết thương chảy máu, Nôn ra máu, Tụ máu gây sưng tấy, Lỵ trực trùng, Ỉa ra phân đen, Mụn nhọt đinh râu."
+  },
+  {
+    "id": 9453,
+    "question": "hoàng kỳ, gạo tẻ chứa nguyên liệu gì?",
+    "reference_answer": "Hoàng kỳ tươi, Gạo, Đường, Bột trần bì",
+    "generated_answer": "Hoàng kỳ tươi, Gạo tẻ chứa các nguyên liệu như sau: Hoàng kỳ tươi, Gạo tẻ, Nước, Đẳng sâm, Cam thảo, Táo, Trắc bách diệp, Đường đỏ, Mộc nhĩ đen, Đường, Phật thủ, Cát cánh."
+  },
+  {
+    "id": 9438,
+    "question": "Cây Đa lông chữa được bệnh gì?",
+    "reference_answer": "Tua rễ (cả vỏ lẫn lõi) được dùng trị phù nề cổ trướng do xơ gan; nó làm tăng bài tiết nước tiểu, làm hết hoặc giảm phù nề cổ trướng. Liều cao có tác dụng mạnh; dạng bột có tác dụng hơn dạng nước sắc. Vỏ cây dùng trị đau bao tử, thường dùng sao vàng, sắc nước uống.",
+    "generated_answer": "Cây Đa lông chữa được bệnh Cảm sốt, Cảm cúm, Tiểu tiện không thông, Phù nề cổ trướng do xơ gan, Đau bao tử, Đái ra dưỡng trắp."
+  },
+  {
+    "id": 9495,
+    "question": "Cây Đậu biển chữa được bệnh gì?",
+    "reference_answer": "Cây có tác dụng cố định các đụn cát ven biển (nhờ bộ rễ phát triển mạnh). Hạt và quả non ăn được. Ở malaysia, các hoa thơm được dùng làm rau ăn. Quả non cũng dùng ăn như các loại đậu khác làm rau. Hạt non dùng nấu một loại cháo như cháo yến mạch ăn ngon. Ðậu dao biển có thể dùng làm thức ăn bột cho gia súc.",
+    "generated_answer": "Bệnh gout: giảm acid uric trong máu \nBệnh tăng huyết áp \nBệnh tiểu đường \nBệnh gan nhiễm mỡ \nBệnh xơ vữa động mạch \nBệnh béo phì \nBệnh suy nhược cơ thể \nBệnh rối loạn lipid máu"
+  },
+  {
+    "id": 9506,
+    "question": "Mao lương dùng để chữa bệnh gì?",
+    "reference_answer": "Chỉ dùng ngoài, giã cây tươi hoặc chế thành thuốc bôi dẻo đắp, nếu thấy chỗ đắp bị sưng thì tháo thuốc đắp ra. Ở Ấn Ðộ được dùng đắp vào da để làm phồng da. Hạt có thể dùng giã nhỏ đắp lên mụn nhọt chưa vỡ mủ hay những chỗ sưng tấy, áp xe. Còn được dùng làm thuốc dễ tiêu, làm dịu hơi thở và chữa bệnh về thận.",
+    "generated_answer": "Mao lương dùng để chữa bệnh Mụn nhọt, Rắn cắn, Sưng tấy, Viêm mủ da, Tiêu viêm, Điều kinh, Áp xe, Lợi sữa, Bệnh về thận, Tiêu phù, Trừ sốt rét, Lao hạch bạch huyết."
+  },
+  {
+    "id": 9567,
+    "question": "Họ Đậu – fabaceae có những cây thuốc nào?",
+    "reference_answer": "Hòe lông",
+    "generated_answer": "Họ Đậu – fabaceae có những cây thuốc như: Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 9557,
+    "question": "Gáo viên có tính vị gì?",
+    "reference_answer": "Vị đắng, tính mát, có tác dụng thanh nhiệt giải độc, tán ứ, giảm đau.",
+    "generated_answer": "Vỏ bổ, hạ nhiệt, làm se."
+  },
+  {
+    "id": 9618,
+    "question": "Cây Mã tiền hoa nách chữa được bệnh gì?",
+    "reference_answer": "Hạt cũng được dùng như Mã tiền. Ở Lào, người ta dùng dây này chế thuốc nhuộm và sử dụng rễ làm thuốc.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, ho hen, ho khan, ho có đờm, ho lâu ngày không dứt."
+  },
+  {
+    "id": 9674,
+    "question": "Mua tép là cây thuộc họ gì?",
+    "reference_answer": "Mua - melastomataceae",
+    "generated_answer": "Họ Cỏ roi ngựa (Polygonaceae)"
+  },
+  {
+    "id": 9656,
+    "question": "Mua thường có tính vị gì?",
+    "reference_answer": "Vị ngọt chua, chát, tính hơi ấm; có tác dụng giải độc thu liễm, khư ứ tiêu thũng, tiêu tích trệ, chống đau.",
+    "generated_answer": "Mua thường có tính vị đắng chát, tính bình, có tác dụng giải độc tiêu thũng, tán ứ tiêu tích trệ, lại có tính thu liễm, cầm máu."
+  },
+  {
+    "id": 9675,
+    "question": "Cần có tính vị gì?",
+    "reference_answer": "rau cần có vị ngọt, hơi cay, tính mát, có tác dụng thanh nhiệt, lương huyết, lợi tiểu, tiêu thũng, giảm đau, cầm máu. Quả có tác dụng chống đầy hơi, chống nôn.",
+    "generated_answer": "Vị ngọt, tính mát, vị chua, chát, tính bình, vị đắng hơi chát, vị ngọt, nhạt, tính hơi hàn, vị cay, tính mát, thơm, vị cay, mùi thơm tính ấm, vị đắng, mùi thơm, tính lạnh, vị cay thơm, tính ấm, vị đắng, tính mát, vị đắng, tính hơi ấm, hơi có độc, vị đắng, ngọt, chát, tính hơi hàn, vị cay, tính bình, vị hơi cay, hơi đắng, tính bình, vị the, tính ấm, mùi thơm, vị cay, mùi thơm, tính ấm."
+  },
+  {
+    "id": 9827,
+    "question": "quả hạnh đào chứa nguyên liệu gì?",
+    "reference_answer": "Dầu, Cùi hạnh đào, Quả hạnh đào",
+    "generated_answer": "Vitamin C, amygdalin"
+  },
+  {
+    "id": 9842,
+    "question": "Họ Lúa – poaceae có những cây thuốc nào?",
+    "reference_answer": "Hương bài",
+    "generated_answer": "Họ Lúa – poaceae có những cây thuốc như: Cỏ bờm ngựa, Cỏ bông, Cỏ chè vè, Cỏ chè vè sáng, Cỏ chông, Cỏ đắng, Cỏ gà, Cỏ gạo, Cỏ gừng, Cỏ lá tre, Cỏ mần trầu, Cỏ mật nhẵn, Cỏ may, Cỏ phao lưới, Cỏ kê, Cỏ tranh, Cỏ voi, Đót, Hóp, Kê"
+  },
+  {
+    "id": 9873,
+    "question": "Cây Dây dọi tên còn gọi là gì?",
+    "reference_answer": "Bạch đầu bầu dục",
+    "generated_answer": "Cây Dây dọi còn gọi là Dây dò, Dây dỗ, _Calotropis gigantea_"
+  },
+  {
+    "id": 9876,
+    "question": "Nơi sống của Chiêng chiếng là đâu?",
+    "reference_answer": "Loài phân bố rộng từ Ấn Độ tới Polynêdi.",
+    "generated_answer": "Nước, ao hồ, ruộng"
+  },
+  {
+    "id": 9922,
+    "question": "Cây thuốc nào thuộc họ Đậu- fabaceae?",
+    "reference_answer": "Me nước",
+    "generated_answer": "Giáng hương, Giáng hương ấn."
+  },
+  {
+    "id": 9929,
+    "question": "Củ nâu chứa thành phần hóa học gì?",
+    "reference_answer": "Củ chứa nhiều tanin catechic (đến 6,4%) và có tinh bột.",
+    "generated_answer": "Alkaloid: Solanin, Solasonin, Solamargine"
+  },
+  {
+    "id": 9948,
+    "question": "Na dùng để chữa bệnh gì?",
+    "reference_answer": "Quả Na dùng chữa đi lỵ, tiết tinh, đái tháo, bệnh tiêu khát. Quả xanh dùng chữa lỵ và ỉa chảy. Quả Na điếc dùng trị mụn nhọt, đắp lên vú bị sưng. Hạt thường được dùng diệt côn trùng, trừ chấy rận. Lá Na dùng trị sốt rét cơn lâu ngày, mụn nhọt sưng tấy, ghẻ. Rễ và vỏ cây dùng trị ỉa chảy và trục giun. Ở Vân Nam (Trung Quốc), lá dùng trị xích lỵ cấp tính; lá dùng trị trẻ em lòi dom; quả dùng trị phù thũng ác tính. Ở Thái Lan, lá tươi và rễ dùng trị chấy, mụn nhọt, nấm tóc và lang ben. Ở Ấn Độ, rễ được dùng gây xổ; hạt, quả và lá dùng diệt côn trùng, duốc cá, diệt chấy; hạt kích thích và gây sảy thai.",
+    "generated_answer": "Bệnh phù thũng, suy nhược cơ thể, rối loạn tiêu hóa."
+  },
+  {
+    "id": 9986,
+    "question": "Cây Canhkina có công dụng gì?",
+    "reference_answer": "Vỏ Canhkina dùng làm thuốc chữa thiếu máu, mệt mỏi toàn thân, dưỡng sức, chữa sốt, sốt rét vì nhiễm trùng, lao và đái đường. Dùng ngoài chữa mưng mủ hoại tử, vết thương không trương lực. Bột Canhkina dùng rắc các vết thương, vết loét. Người ta thường dùng vỏ làm nguyên liệu chiết các alcaloid, nhất là quinin.",
+    "generated_answer": "Chữa sốt, chữa viêm họng, viêm phế quản, ho có đờm."
+  },
+  {
+    "id": 10322,
+    "question": "Đậu cộ dùng để chữa bệnh gì?",
+    "reference_answer": "Hoa ăn được. Ở Sinhgapore, cây có khi được trồng làm rau ăn.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 10323,
+    "question": "Mã đậu linh dùng để chữa bệnh gì?",
+    "reference_answer": "Chữa viêm dạ dày, ruột, đau họng; dùng ngoài chữa vết thương và nhọt độc. Dùng ngoài, giã rễ tươi đắp hoặc dùng rễ khô tán bột rắc.",
+    "generated_answer": "Mã đậu linh dùng để chữa bệnh tiểu đường, bệnh thận, bệnh gan, bệnh về đường tiêu hóa."
+  },
+  {
+    "id": 10379,
+    "question": "Cây Dương cam cúc chữa được bệnh gì?",
+    "reference_answer": "Thường được dùng trong chữa các rối loạn của dạ dày, kèm theo đau, chữa trướng bụng, khó tiêu hoá, trị ỉa chảy và buồn nôn. Dương cam cúc cũng được dùng có kết quả chống các viêm nhiễm đường tiết niệu và trị chứng thống kinh. Dùng ngoài, hãm và rửa hoặc dùng bột để trị các vết thương lâu lành, trị các bệnh về da như zona, đinh nhọt, phát ban, trĩ, chống các viêm nhiễm ở miệng, họng và mắt. Người Đức và các nước Trung Âu dùng nhiều trong điều trị đầy hơi, đau bụng, khó tiêu hoá. Người ta dùng Dương cam cúc cùng với các chiết xuất và tinh dầu của nó để chế các pomat và các thuốc xúc rửa dùng tiêu viêm và làm lành sẹo. Trong mỹ phẩm, người ta dùng nó chế nước gội đầu, làm gel chống nắng; tinh dầu được dùng trong hương liệu và chế xà phòng thơm. Ở Tuynidi, có nơi dùng hoa làm thuốc lọc máu sau khi sinh đẻ và làm thuốc dịu đau trước khi sinh. Người ta còn dùng Dương cam cúc làm thuốc trị cơn đau sỏi thận.",
+    "generated_answer": "Cây Dương cam cúc chữa được bệnh Đòn ngã tổn thương"
+  },
+  {
+    "id": 10457,
+    "question": "Cây Mán đỉa trâu chữa được bệnh gì?",
+    "reference_answer": "Ở Trung Quốc quả được xem như là có độc, cành lá được dùng làm thuốc có tác dụng tiêu thũng, khư thấp.",
+    "generated_answer": "Chữa sưng, viêm, mụn nhọt, lở loét, rắn cắn, đỉa đốt"
+  },
+  {
+    "id": 10464,
+    "question": "Họ Phragmites karka (retz.) trin. ex stend. (p. vallatoria (l.) veldk., arundo karka retz.), thuộc họ lúa - poaceae. có những cây thuốc nào?",
+    "reference_answer": "Sậy lớn",
+    "generated_answer": "Cỏ bờm ngựa, Cỏ bông, Cỏ chè vè, Cỏ chè vè sáng, Cỏ chông, Cỏ đắng, Cỏ gà, Cỏ gạo, Cỏ gừng, Cỏ lá tre, Cỏ mần trầu, Cỏ mật nhẵn, Cỏ may, Cỏ phao lưới, Cỏ kê, Cỏ tranh, Cỏ voi, Đót, Hóp, Kê"
+  },
+  {
+    "id": 10468,
+    "question": "Cây thuốc nào thuộc họ Dâu - fabaceae?",
+    "reference_answer": "Đuôi chồn chân thỏ, Hồng mai, Lạc địa, Song quả, Trắc dây",
+    "generated_answer": "Tôi không tìm thấy thông tin về cây thuốc thuộc họ Dâu - fabaceae trong database. Tuy nhiên, dựa trên thông tin có sẵn, có thể đề cập đến một số cây thuốc như: Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 10480,
+    "question": "Hoa thảo dùng để chữa bệnh gì?",
+    "reference_answer": "Cũng được sử dụng như Thạch hộc.",
+    "generated_answer": "Chữa ho, viêm họng, cảm lạnh, sốt, nhức đầu"
+  },
+  {
+    "id": 10503,
+    "question": "Cây Chân danh Trung Quốc chữa được bệnh gì?",
+    "reference_answer": "Vỏ cũng thường được dùng thay vị Đỗ trọng dây hay Đỗ trọng nam.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, hen suyễn"
+  },
+  {
+    "id": 10538,
+    "question": "Họ Hoa hồng - rosceae có những cây thuốc nào?",
+    "reference_answer": "Tân hoa",
+    "generated_answer": "Họ Hoa hồng - rosaceae có những cây thuốc như sau: Anh đào, Cỏ chét ba, Dâu núi, Dâu tây, Đào, Hoa hồng, Kim anh, Lê, Long nha thảo, Lương gai, Mắc coọc, Mai, Mâm xôi, Mận, Mãn bụi, Mơ"
+  },
+  {
+    "id": 10560,
+    "question": "Người ta còn gọi Cây men là gì?",
+    "reference_answer": "Lá men, Kinh giới núi",
+    "generated_answer": "Cây men còn gọi là Cây bọ cạp vàng → _Rauvolfia verticillata_ → _Rauvolfia_"
+  },
+  {
+    "id": 10589,
+    "question": "Tính vị của Cây men là gì?",
+    "reference_answer": "Vị cay hơi đắng, tính hơi ấm, có tác dụng tán hàn giải biểu, thanh nhiệt giải thử, tán thấp chỉ dương, tiêu viêm chỉ huyết.",
+    "generated_answer": "Tính vị của Cây men (Solanum americanum) là hơi đắng, lạnh"
+  },
+  {
+    "id": 10600,
+    "question": "Cây thuốc nào thuộc họ Dâu tằm moraceae?",
+    "reference_answer": "Đầu nưa",
+    "generated_answer": "Dâu, Dâu tàu"
+  },
+  {
+    "id": 10627,
+    "question": "Cây thuốc nào thuộc họ Nhân sâm - araliacaeae?",
+    "reference_answer": "Thổ đương quy",
+    "generated_answer": "Cây thuốc thuộc họ Nhân sâm - araliacaeae là Ngũ gia gai, Ngũ gia hương, Ngũ gia nhỏ (Ngũ gia bì), Thụ ngũ gia, Tam thất, Tam thất hoang."
+  },
+  {
+    "id": 10721,
+    "question": "tai hồng, gừng tươi chứa nguyên liệu gì?",
+    "reference_answer": "Nước, Gừng tươi, Tai hồng",
+    "generated_answer": "Gừng tươi, sữa bò, sữa bột, nước sôi, gừng tươi, mạch nha, nước sôi, mật ong, nước gừng tươi, nước, táo, gừng tươi, gừng, bán hạ, gừng tươi, hoàng liên, nước chè xanh, muối, gừng."
+  },
+  {
+    "id": 10731,
+    "question": "Chuối con chông (cầy giông) dùng phần nào của cây?",
+    "reference_answer": "Quả - fructus uvariae.",
+    "generated_answer": "Thân, rễ, lá"
+  },
+  {
+    "id": 10796,
+    "question": "Cây Ghi có đốt còn gọi là gì?",
+    "reference_answer": "Tầm gửi dẹt",
+    "generated_answer": "Cây Ghi có đốt còn gọi là cây Gối, _Derris elliptica_"
+  },
+  {
+    "id": 10984,
+    "question": "Cói đầu hồng là cây thuộc họ gì?",
+    "reference_answer": "Cói - cyperaceae",
+    "generated_answer": "Cây cói đầu hồng thuộc họ _Asteraceae_"
+  },
+  {
+    "id": 10976,
+    "question": "Hàn the cây sống ở đâu?",
+    "reference_answer": "Loài phân bố ở Ấn Độ, Lào, Campuchia, Việt Nam, cho tới nước Úc. Ở nước ta, thường gặp trên các đồi cát dựa biển Bà Rịa và cũng gặp ở trong đất liền. Thu hái cây quanh năm, thường dùng tươi.",
+    "generated_answer": "Cây của vùng Ấn Độ - malaysia, mọc hoang ở các bãi cỏ ven đường."
+  },
+  {
+    "id": 11021,
+    "question": "Cây Cói sa biển chữa được bệnh gì?",
+    "reference_answer": "Cây cố định cát rất tốt. Nước hãm rễ được dùng ở Braxin và Guyan làm thuốc toát mồ hôi và lợi tiểu.",
+    "generated_answer": "Chữa ho, viêm họng, giảm đau, chống viêm"
+  },
+  {
+    "id": 11004,
+    "question": "Bộ phận dùng của Dây dọi tên là gì?",
+    "reference_answer": "Lá - radix, Flos et folium vernoniae ellipticae., Rễ, Hoa, Lignum, Gỗ",
+    "generated_answer": "Thân cây"
+  },
+  {
+    "id": 11222,
+    "question": "Dương xỉ thường sống ở đâu?",
+    "reference_answer": "Loài cây của Đông Dương, mọc hoang ở vùng núi.",
+    "generated_answer": "Nơi ẩm ướt, bóng râm"
+  },
+  {
+    "id": 11266,
+    "question": "Cây Cói dùi có đốt mọc ở vùng nào?",
+    "reference_answer": "Loài của Ấn Độ, Thái Lan, Inđônêxia, Philippin...",
+    "generated_answer": "Đất ẩm ướt, ven sông, ao, hồ, ruộng ngập nước."
+  },
+  {
+    "id": 11286,
+    "question": "Họ Ðào lộn hột -anacardiaceae có những cây thuốc nào?",
+    "reference_answer": "Cóc chua, Cóc chuột, Giâu gia xoan, Mèn văn",
+    "generated_answer": "Họ Ðào lộn hột -anacardiaceae có những cây thuốc như: Đào lộn hột, Sơn, Sơn huyết, Sơn vôi, Sưng mạng, Thanh hương, Tiêu giả, Mô ca, Muối, Muối hoa trắng, Muỗm, Muỗm leo, Sấu, Sấu xoài, Thanh trà, Xoài, Xoan nhừ, Cóc chua, Chây xiêm, Cóc."
+  },
+  {
+    "id": 11303,
+    "question": "rau dền, ngó sen chứa nguyên liệu gì?",
+    "reference_answer": "Đường trắng, Ngó sen tươi, Rau dền tươi",
+    "generated_answer": "Rau dền, ngó sen chứa nguyên liệu như Nước, Rễ cỏ tranh tươi, Ngó sen tươi, Bột sơn dược, Rễ cây đại kế, Nước ngó sen, Muối, Đường trắng, Ngó sen tươi, Trứng gà, Bột tam thất, Nước lã, Nước sôi, Ngó sen tươi, Trắc bách diệp, Nước, Đường trắng, Bột ngó sen, Bột gạo nếp, Mật ong."
+  },
+  {
+    "id": 11334,
+    "question": "Cây Mây mật chữa được bệnh gì?",
+    "reference_answer": "Thân dùng làm lạt hoặc để đan lát. Quả màu trắng nhạt nạc, vị chua, thường dùng để ăn trầu. Ở Trung Quốc, cây được dùng làm thuốc hút độc. Loài Mây gai dẹp - Calamus platyacanthoides Merr., ở Trung Quốc gọi là Tỉnh đằng, có thân dây cũng được sử dụng như Mây mật. Còn có nhiều loài Mây khác cũng có quả ăn được, như Mây sơn hay Mây song - Calamus rudentum Lour., Mây tàu - Calamus palustris Griff. var. cochinensis Griff., Mây Ðồng Nai - Calamus dongnaiensis Pierre.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, ho có đờm, ho khan, ho lâu ngày không khỏi."
+  },
+  {
+    "id": 11374,
+    "question": "Mua tép Nêpan dùng phần nào của cây?",
+    "reference_answer": "Rễ - radix osbeckiae nepalensis.",
+    "generated_answer": "Thân, cành"
+  },
+  {
+    "id": 11382,
+    "question": "Câu đằng cành leo có tên gọi khác là gì?",
+    "reference_answer": "Vuốt leo",
+    "generated_answer": "Cây đằng cành leo còn được gọi là _Ficus pumila_ → Mộc tặc liên, Địa đằng, Đằng leo, Liên đằng."
+  },
+  {
+    "id": 11398,
+    "question": "Khoai nước dùng để chữa bệnh gì?",
+    "reference_answer": "Ta thường dùng củ nấu ăn với xôi hay nấu chè, làm bánh. Cuống lá cũng thường dùng làm rau ăn nhưng phải xát hoặc ngâm với muối để khỏi ngứa. Cũng dùng muối dưa ăn. Củ tươi giã nhỏ dùng đắp trị mụn nhọt có mủ. Dùng ngoài giã nhỏ trộn với dầu dừa xoa đắp diệt ký sinh trùng và trị ghẻ. Lá giã đắp trị rắn cắn, ong đốt và mụn nhọt.",
+    "generated_answer": "Khoai nước dùng để chữa bệnh Phù thũng, Ghẻ, Lao phổi, Hen suyễn, Rắn cắn, Ong đốt, Mụn nhọt có mủ, Ký sinh trùng."
+  },
+  {
+    "id": 11415,
+    "question": "Dũ dẻ trâu dùng để chữa bệnh gì?",
+    "reference_answer": "Hoa rất thơm, có mùi như hoa Ngọn lan tây. Quả ăn được.",
+    "generated_answer": "Dũ dẻ trâu dùng để chữa bệnh tiêu khát, tiểu đường, suy nhược cơ thể"
+  },
+  {
+    "id": 11465,
+    "question": "Cây thuốc Hàn the cây điều trị bệnh nào?",
+    "reference_answer": "Ho hàn, Ho nhiệt, Bệnh về phổi",
+    "generated_answer": "Cây thuốc Hàn the cây điều trị bệnh Đau dạ dày, Sốt, Đái buốt, Bí tiểu tiện, Gãy xương, Bướu, Kiết lỵ, Viêm loét hành tá tràng, Băng huyết sau khi đẻ, Rò, Mụn mủ, Lậu ra máu, Ho khò khè, Vết thương lở loét."
+  },
+  {
+    "id": 11482,
+    "question": "Cây thuốc Canhkina chữa được bệnh gì?",
+    "reference_answer": "Loạn nhịp tim, Sốt rét, Sốt, Thiếu máu, Đái đường, Lao, Mệt mỏi toàn thân, Dưỡng sức, Mưng mủ hoại tử, Vết thương không trương lực",
+    "generated_answer": "Sốt rét, sốt, cảm cúm, viêm họng, ho, đau đầu, đau răng, đau bụng kinh."
+  },
+  {
+    "id": 11484,
+    "question": "Họ Lan- orchidaceae có những cây thuốc nào ?",
+    "reference_answer": "Lan hạc đính, Lan kiếm, Lan len rách, Lan một lá, Lan quạt dẹt, Lan san hô, Lan trúc, Lan tục đoạn Trung Quốc, Lan vẩy rắn, Thanh đạm nhớt, Lan giáng hương",
+    "generated_answer": "Họ Lan- orchidaceae có những cây thuốc như Bạch cập, Bả chuột, Củ chuối, Hoa thảo, Hồng câu, Khô mộc, Kim điệp, Lan bạch hạc, Lan cau tím, Lan chân rết lá nhọn, Lan cò môi đỏ, Lan cò răng, Lan củ dây, Lan cuốn chiếu, Lan đất bông ngắn, Lan đất hoa trắng, Lan gấm, Lan gấm đất cao, Lan hài đốm, Lan lô hội."
+  },
+  {
+    "id": 11520,
+    "question": "Câu đằng cành leo được thu hái ở đâu?",
+    "reference_answer": "Loài phân bổ ở Nam Trung Quốc và Việt Nam. Ở nước ta, chỉ mới biết cây mọc ở tỉnh Kontum.",
+    "generated_answer": "Cây đằng cành leo được thu hái ở vùng núi phía Bắc Việt Nam."
+  },
+  {
+    "id": 11587,
+    "question": "Cỏ sữa hồng dùng để chữa bệnh gì?",
+    "reference_answer": "Cũng dùng như Cỏ sữa lá nhỏ.",
+    "generated_answer": "Chữa viêm gan, viêm thận, sỏi thận, tiểu đường, huyết áp cao, rối loạn lipid máu"
+  },
+  {
+    "id": 11632,
+    "question": "Họ Đậu -fabaceae có những cây thuốc nào?",
+    "reference_answer": "Chiêng chiếng, Dây cổ rùa, Dây mấu, Đậu biển, Đậu chiều, Đậu đen, Đậu khác quả, Điên điển, Điền thanh bụi, Kê cốt thảo, Kim phượng, Lục lạc lá ổi tròn, Muồng ngủ, Thóc lép lá nhọn, Thóc lép lá Tilia, Trắc đen",
+    "generated_answer": "Họ Đậu -fabaceae có những cây thuốc như: Ba chẽ, Bàm bàm, Bàm bàm nam, Cóc kèn Balansa, Cóc kèn chùy dài, Cóc kèn leo, Cóc kèn mũi, Cóc kèn sét, Giáng hương, Giáng hương ấn, Giềng giềng đẹp, Mắc cỡ, Mán đỉa, Mán đỉa trâu, Mát, Mắt gà, Mát tơ, Me, Mí, Móc diều."
+  },
+  {
+    "id": 11642,
+    "question": "Móng bò vàng dùng để chữa bệnh gì?",
+    "reference_answer": "ở Ấn Ðộ, nước sắc vỏ rễ dùng trị viêm gan, trị giun; chồi và hoa non dùng trị bệnh lỵ. Quả dùng lợi tiểu. Cây dùng trị rắn cắn và bò cạp đốt.",
+    "generated_answer": "Móng bò vàng dùng để chữa bệnh ìa chảy, viêm gan, trị giun."
+  },
+  {
+    "id": 11695,
+    "question": "Chẹo dùng để chữa bệnh gì?",
+    "reference_answer": "Nhân dân dùng vỏ và lá cây này giã nát cho vào nước suối đã được chặn lại để duốc cá.",
+    "generated_answer": "Chữa ho, viêm họng, viêm phế quản, cảm lạnh, đau đầu, đau răng"
+  },
+  {
+    "id": 11896,
+    "question": "Câu đằng bóng dùng phần nào của cây?",
+    "reference_answer": "Cành với móc - ramulus cum uncus uncariae laevigatae.",
+    "generated_answer": "Thân, cành"
+  },
+  {
+    "id": 11839,
+    "question": "Cù đèn hộ sản dùng để chữa bệnh gì?",
+    "reference_answer": "Lá dùng nấu nước tắm, rửa cho đàn bà mới sinh đẻ.",
+    "generated_answer": "Rối loạn kinh nguyệt, khí hư, viêm nhiễm phụ khoa"
+  }
+]

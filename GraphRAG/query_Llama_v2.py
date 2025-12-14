@@ -171,7 +171,7 @@ A: MATCH (c:CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(bp:BỘ_PHẬN_DÙNG) WHE
         print(f"❌ Lỗi gọi API FPT: {e}")
         return ""
 
-def run_query(cypher, database="dongynotree"):
+def run_query(cypher, database="dongyi"):
     if not cypher: return []
     try:
         with driver.session(database=database) as session:
