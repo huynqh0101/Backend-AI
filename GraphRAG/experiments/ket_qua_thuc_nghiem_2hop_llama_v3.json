@@ -1,0 +1,282 @@
+[
+  {
+    "id": 0,
+    "question": "Cây [Ké khuyết] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Urena sinuata L.. Chữa bệnh: Đòn ngã ứ tích sưng đau, Ung thũng sang độc, Rắn độc cắn, Lưng gối đau mỏi",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Ké khuyết",
+    "retrieved_chunks": [
+      {
+        "content": "Urena sinuata L."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 18
+  },
+  {
+    "id": 1,
+    "question": "Cây [Ké lông] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.). Chữa bệnh: Cảm mạo do phong nhiệt, Mụn nhọt lớn, Đòn ngã dao chém, Lỵ",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Ké lông",
+    "retrieved_chunks": [
+      {
+        "content": "Triumfetta pseudocana Sprague ex Craib (T. tomentosa Boj.)"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 23
+  },
+  {
+    "id": 2,
+    "question": "Cây [Kẹn] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Aesculus chinensis Bunge. Chữa bệnh: Kích thích tiêu hoá, Ngực bụng oi bức, Bụng dạ đau đớn, Đau đầu",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Kẹn",
+    "retrieved_chunks": [
+      {
+        "content": "Aesculus chinensis Bunge"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 17
+  },
+  {
+    "id": 3,
+    "question": "Cây [Kê náp] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Hibiscus cannabinus L.. Chữa bệnh: Vết thương đau, Thiểu năng mật, Bầm giập",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Kê náp",
+    "retrieved_chunks": [
+      {
+        "content": "Hibiscus cannabinus L."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 18
+  },
+  {
+    "id": 4,
+    "question": "Cây [Keo Ả rập] có tên khoa học là gì và dùng để chữa bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.). Chữa bệnh: Lỵ, Ỉa chảy, Đái đường",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo Ả rập",
+    "retrieved_chunks": [
+      {
+        "content": "Acacia nilotica (L.) Willd. ex Del. (A. arabica (Lam.) Willd.)"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 26
+  },
+  {
+    "id": 5,
+    "question": "Tên khoa học của cây [Keo cao] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia catechu (L.f.) Willd. Chữa bệnh: Trẻ em trúng độc, Lỵ, Ỉa chảy, Mụn nhọt",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo cao",
+    "retrieved_chunks": [
+      {
+        "content": "Acacia catechu (L.f.) Willd"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 20
+  },
+  {
+    "id": 6,
+    "question": "Tên khoa học của cây [Keo cắt] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen. Chữa bệnh: Rối loạn",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo cắt",
+    "retrieved_chunks": [
+      {
+        "content": "Acacia caesia (L.) Willd. var. subnuda (Craib) L. Nielsen"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 25
+  },
+  {
+    "id": 7,
+    "question": "[Keo đẹp] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia concinna (Willd.) DC.. Chữa bệnh: Nhuận tràng, Long đờm, Gây nôn, Rối loạn mật",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo đẹp",
+    "retrieved_chunks": [
+      {
+        "content": "Acacia concinna (Willd.) DC."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 15
+  },
+  {
+    "id": 8,
+    "question": "Tên khoa học của cây [Keo giậu] là gì và cây này điều trị bệnh gì?",
+    "reference_answer": "Tên khoa học: Leucaena Leucocephala (Lam.) De Wil. Chữa bệnh: Bệnh đường tiêu hoá, Trị giun",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo giậu",
+    "retrieved_chunks": [
+      {
+        "content": "Leucaena Leucocephala (Lam.) De Wil"
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 21
+  },
+  {
+    "id": 9,
+    "question": "[Keo ta] có tên khoa học gì và chữa bệnh nào?",
+    "reference_answer": "Tên khoa học: Acacia farnesiana Willd.. Chữa bệnh: Tẩy giun đũa, Mụn nhọt, Gãy xương, Dao chém",
+    "question_type": "mixed_herb_scientific_disease",
+    "entity": "Keo ta",
+    "retrieved_chunks": [
+      {
+        "content": "Acacia farnesiana Willd."
+      }
+    ],
+    "rank": [
+      [
+        1,
+        0,
+        0.0,
+        0.0
+      ]
+    ],
+    "mrr_score": 0.0,
+    "evaluated_chunks": [
+      [
+        1,
+        0.0
+      ]
+    ],
+    "token_usage": 14
+  }
+]
