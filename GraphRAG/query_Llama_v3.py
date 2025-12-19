@@ -154,6 +154,7 @@ MATCH (c)-[:THÀNH_PHẦN_HÓA_HỌC]->(tp)  ← Dùng c.thành_phần_hóa_họ
 4. CÔNG_DỤNG.mô_tả (KHÔNG PHẢI .tên_công_dụng)
 5. CÔNG_HIỆU.tên_công_hiệu (KHÔNG PHẢI .mô_tả)
 6. NGUYÊN_LIỆU.tên_nguyên_liệu (lấy từ relationship)
+7. Hỏi về tên khoa học thì chỉ có thể là hỏi về CÂY_THUỐC
 """
 
 def extract_entity_from_brackets(question):
@@ -269,13 +270,13 @@ NẾU CÂU HỎI HỎI VỀ CÁC THÔNG TIN TRÊN → TUYỆT ĐỐI DÙNG PROPE
 
 ❌ bt.nguyên_liệu          CẤM! Dùng -[:CHỨA_NGUYÊN_LIỆU]->(nl:NGUYÊN_LIỆU)
 ❌ bt.liều_dùng            CẤM! Dùng bt.liều_lượng_cách_dùng
-❌ cd.tên_công_dụng        CẤM! Dùng cd.mô_tả
+❌ cd.tên_công_dụng       
 ❌ ch.mô_tả                CẤM! Dùng ch.tên_công_hiệu
 ❌ t.tên                   CẤM! Dùng t.mô_tả (TRIỆU_CHỨNG)
 
 📋 BẢNG TRA CỨU NHANH - HỌC THUỘC LÒNG:
 ┌─────────────────────────────┬─────────────────────────┬──────────────────────────┐
-│ Câu hỏi về                  │ ✅ CÁCH ĐÚNG            │ ❌ CÁCH SAI (CẤM!)       │
+│ Câu hỏi về                 
 ├─────────────────────────────┼─────────────────────────┼──────────────────────────┤
 │ Thành phần hóa học          │ c.thành_phần_hóa_học    │ -[:THÀNH_PHẦN_HÓA_HỌC]-> │
 │ Tên khoa học                │ c.tên_khoa_học          │ -[:TÊN_KHOA_HỌC]->       │
@@ -418,7 +419,14 @@ RETURN c.tên_chính as tên_thực_vật,
        c.thành_phần_hóa_học as thành_phần_hóa_học,
        collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
 ```
-
+9️⃣ QUAN TRỌNG - Khi hỏi về tên khoa học, dù entity giống tên bài thuốc, LUÔN truy vấn CÂY_THUỐC:
+Q: "[Bài cành] có tên khoa học gì và chữa bệnh nào?"
+✅ ĐÚNG:
+```cypher
+MATCH (c:CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(b:BỆNH)
+WHERE toLower(c.tên_chính) = toLower('bài cành')
+RETURN c.tên_khoa_học as tên_khoa_học, collect(DISTINCT b.tên_bệnh)[0..5] as bệnh
+```
 ❌ SAI - CẤM:
 ```cypher
 OPTIONAL MATCH (c)-[:THÀNH_PHẦN_HÓA_HỌC]->()  ← Relationship không tồn tại!

@@ -3,5 +3,6 @@
   "successful": 11912,
   "failed": 22,
   "total_tokens": 7596721,
-  "correct": 9985
+  "correct": 9985,
+  "percent": 83.67
 }
