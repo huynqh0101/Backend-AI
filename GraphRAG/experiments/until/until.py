@@ -1,7 +1,7 @@
 import json
 
-INPUT_FILE = "ket_qua_thuc_nghiem_rank2.json"
-OUTPUT_FILE = "ket_qua_thuc_nghiem_rank2.json"  # Ghi đè lên file gốc
+INPUT_FILE = "ket_qua_thuc_nghiem_2hop_llama_v3.json"
+OUTPUT_FILE = "ket_qua_thuc_nghiem_2hop_llama_v3.json"  # Ghi đè lên file gốc
 
 def fix_chunks(item):
     chunks = item.get("retrieved_chunks", [])

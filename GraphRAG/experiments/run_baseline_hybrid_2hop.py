@@ -16,92 +16,125 @@ CSV_CAY_THUOC = os.path.join(BASE_DIR, '../../data/cay_thuoc.csv')
 CSV_BAI_THUOC = os.path.join(BASE_DIR, '../../data/bai_thuoc.csv')
 OUTPUT_FILE = os.path.join(BASE_DIR, 'ket_qua_hybrid_rag_finalv3.json')
 
-#EMBEDDING_MODEL_NAME = "dangvantuan/vietnamese-embedding"
-EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+EMBEDDING_MODEL_NAME = "dangvantuan/vietnamese-embedding"
+#EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 # ==============================================================================
 # 1. HÀM XỬ LÝ DỮ LIỆU (CHUNKING)
 # ==============================================================================
 def create_smart_chunks(row, type="cay"):
-    """Tạo chunk dữ liệu sạch từ file CSV."""
+    """
+    Chunk hóa dữ liệu cây thuốc/bài thuốc tối ưu cho benchmark 2-hop/mixed.
+    Trả về tối đa 4 chunk giàu ngữ cảnh nhất, phù hợp với các template câu hỏi.
+    """
+    def safe_str(val):
+        if val is None:
+            return ""
+        if isinstance(val, float):
+            if pd.isna(val):
+                return ""
+            return str(val)
+        return str(val)
+
     chunks = []
     if type == "cay":
-        name = str(row.get('Tên chính', '')).strip()
-        if not name or name.lower() == 'nan': return []
+        name = safe_str(row.get('Tên chính', '')).strip()
+        if not name or name.lower() == 'nan':
+            return []
 
-        # Chunk nhận dạng
-        id_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Tên khác')): id_parts.append(f"Tên khác: {row.get('Tên khác')}")
-        if pd.notna(row.get('Tên khoa học')): id_parts.append(f"Tên khoa học: {row.get('Tên khoa học')}")
-        if pd.notna(row.get('Họ')): id_parts.append(f"Họ: {row.get('Họ')}")
-        chunks.append("\n".join(id_parts))
+        # 1. Chunk nhận diện + tên khoa học + họ + công dụng + bệnh
+        chunk1 = [
+            f"Dược liệu: {name}",
+            f"Tên khác: {safe_str(row.get('Tên khác', '')).strip()}",
+            f"Tên khoa học: {safe_str(row.get('Tên khoa học', '')).strip()}",
+            f"Họ: {safe_str(row.get('Họ', '')).strip()}",
+            f"Công dụng: {safe_str(row.get('Công dụng, chỉ định và phối hợp', '')).strip()}",
+            f"Bệnh: {safe_str(row.get('Bệnh', '')).strip()}",
+        ]
+        chunk1 = [x for x in chunk1 if x.split(":", 1)[-1].strip()]
+        if chunk1:
+            chunks.append("\n".join(chunk1))
 
-        # Chunk mô tả & bộ phận dùng
-        desc_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Mô tả')): desc_parts.append(f"Mô tả: {row.get('Mô tả')}")
-        if pd.notna(row.get('Bộ phận dùng')): desc_parts.append(f"Bộ phận dùng: {row.get('Bộ phận dùng')}")
-        if len(desc_parts) > 1: chunks.append("\n".join(desc_parts))
+        # 2. Chunk mô tả + bộ phận dùng + nơi sống + thành phần hóa học + tính vị
+        chunk2 = [
+            f"Mô tả: {safe_str(row.get('Mô tả', '')).strip()}",
+            f"Bộ phận dùng: {safe_str(row.get('Bộ phận dùng', '')).strip()}",
+            f"Nơi sống và thu hái: {safe_str(row.get('Nơi sống và thu hái', '')).strip()}",
+            f"Thành phần hoá học: {safe_str(row.get('Thành phần hoá học', '')).strip()}",
+            f"Tính vị, tác dụng: {safe_str(row.get('Tính vị, tác dụng', '')).strip()}",
+        ]
+        chunk2 = [x for x in chunk2 if x.split(":", 1)[-1].strip()]
+        if chunk2:
+            chunks.append(f"Dược liệu: {name}\n" + "\n".join(chunk2))
 
-        # Chunk nơi sống, thành phần hóa học
-        env_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Nơi sống và thu hái')): env_parts.append(f"Nơi sống và thu hái: {row.get('Nơi sống và thu hái')}")
-        if pd.notna(row.get('Thành phần hoá học')): env_parts.append(f"Thành phần hoá học: {row.get('Thành phần hoá học')}")
-        if len(env_parts) > 1: chunks.append("\n".join(env_parts))
+        # 3. Chunk liều dùng + đơn thuốc
+        chunk3 = [
+            f"Liều dùng: {safe_str(row.get('Liều dùng', '')).strip()}",
+            f"Đơn thuốc: {safe_str(row.get('Đơn thuốc', '')).strip()}",
+        ]
+        chunk3 = [x for x in chunk3 if x.split(":", 1)[-1].strip()]
+        if chunk3:
+            chunks.append(f"Dược liệu: {name}\n" + "\n".join(chunk3))
 
-        # Chunk tính vị, tác dụng
-        prop_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Tính vị, tác dụng')): prop_parts.append(f"Tính vị, tác dụng: {row.get('Tính vị, tác dụng')}")
-        if len(prop_parts) > 1: chunks.append("\n".join(prop_parts))
-
-        # Chunk công dụng, bệnh
-        med_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Công dụng, chỉ định và phối hợp')): 
-            med_parts.append(f"Công dụng: {row.get('Công dụng, chỉ định và phối hợp')}")
-        if pd.notna(row.get('Bệnh')): 
-            med_parts.append(f"Chữa bệnh: {row.get('Bệnh')}")
-        if len(med_parts) > 1: chunks.append("\n".join(med_parts))
-
-        # Chunk liều dùng, đơn thuốc
-        usage_parts = [f"Dược liệu: {name}"]
-        if pd.notna(row.get('Liều dùng')): usage_parts.append(f"Liều dùng: {row.get('Liều dùng')}")
-        if pd.notna(row.get('Đơn thuốc')): usage_parts.append(f"Đơn thuốc: {row.get('Đơn thuốc')}")
-        if len(usage_parts) > 1: chunks.append("\n".join(usage_parts))
+        # 4. Chunk tổng hợp cho các truy vấn về triệu chứng, bệnh, công dụng
+        chunk4 = []
+        if row.get('Bệnh', '') or row.get('Công dụng, chỉ định và phối hợp', '') or row.get('Tính vị, tác dụng', ''):
+            chunk4.append(f"Bệnh: {safe_str(row.get('Bệnh', '')).strip()}")
+            chunk4.append(f"Công dụng: {safe_str(row.get('Công dụng, chỉ định và phối hợp', '')).strip()}")
+            chunk4.append(f"Tính vị: {safe_str(row.get('Tính vị, tác dụng', '')).strip()}")
+            chunk4 = [x for x in chunk4 if x.split(":", 1)[-1].strip()]
+            if chunk4:
+                chunks.append(f"Dược liệu: {name}\n" + "\n".join(chunk4))
 
     elif type == "bai_thuoc":
-        name = str(row.get('ten_bai_thuoc', '')).strip()
-        if not name or name.lower() == 'nan': return []
+        name = safe_str(row.get('ten_bai_thuoc', '')).strip()
+        if not name or name.lower() == 'nan':
+            return []
 
-        # Chunk nhận dạng & mô tả
-        id_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('mo_ta_benh')): id_parts.append(f"Mô tả bệnh: {row.get('mo_ta_benh')}")
-        if pd.notna(row.get('ten_benh')): id_parts.append(f"Chủ trị: {row.get('ten_benh')}")
-        chunks.append("\n".join(id_parts))
+        # 1. Chunk nhận diện + chủ trị + triệu chứng + công hiệu + công dụng khác
+        chunk1 = [
+            f"Bài thuốc: {name}",
+            f"Chủ trị: {safe_str(row.get('ten_benh', '')).strip()}",
+            f"Triệu chứng: {safe_str(row.get('trieu_chung', '')).strip()}",
+            f"Công hiệu: {safe_str(row.get('cong_hieu', '')).strip()}",
+            f"Công dụng khác: {safe_str(row.get('cong_dung_khac', '')).strip()}",
+        ]
+        chunk1 = [x for x in chunk1 if x.split(":", 1)[-1].strip()]
+        if chunk1:
+            chunks.append("\n".join(chunk1))
 
-        # Chunk triệu chứng & đối tượng phù hợp
-        symptom_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('trieu_chung')): symptom_parts.append(f"Triệu chứng: {row.get('trieu_chung')}")
-        if pd.notna(row.get('doi_tuong_phu_hop')): symptom_parts.append(f"Đối tượng phù hợp: {row.get('doi_tuong_phu_hop')}")
-        if len(symptom_parts) > 1: chunks.append("\n".join(symptom_parts))
+        # 2. Chunk thành phần + liều lượng & cách dùng
+        chunk2 = [
+            f"Thành phần: {safe_str(row.get('nguyen_lieu', '')).strip()}",
+            f"Liều lượng & cách dùng: {safe_str(row.get('lieu_luong_cach_dung', '')).strip()}",
+        ]
+        chunk2 = [x for x in chunk2 if x.split(":", 1)[-1].strip()]
+        if chunk2:
+            chunks.append(f"Bài thuốc: {name}\n" + "\n".join(chunk2))
 
-        # Chunk thành phần & liều lượng
-        comp_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('nguyen_lieu')): comp_parts.append(f"Thành phần: {row.get('nguyen_lieu')}")
-        if pd.notna(row.get('lieu_luong_cach_dung')): comp_parts.append(f"Liều lượng & cách dùng: {row.get('lieu_luong_cach_dung')}")
-        if len(comp_parts) > 1: chunks.append("\n".join(comp_parts))
+        # 3. Chunk lưu ý, chú ý, ghi chú, đối tượng phù hợp, mô tả bệnh
+        chunk3 = [
+            f"Chú ý: {safe_str(row.get('chu_y', '')).strip()}",
+            f"Lưu ý: {safe_str(row.get('luu_y', '')).strip()}",
+            f"Ghi chú: {safe_str(row.get('ghi_chu', '')).strip()}",
+            f"Đối tượng phù hợp: {safe_str(row.get('doi_tuong_phu_hop', '')).strip()}",
+            f"Mô tả bệnh: {safe_str(row.get('mo_ta_benh', '')).strip()}",
+        ]
+        chunk3 = [x for x in chunk3 if x.split(":", 1)[-1].strip()]
+        if chunk3:
+            chunks.append(f"Bài thuốc: {name}\n" + "\n".join(chunk3))
 
-        # Chunk công hiệu & công dụng khác
-        effect_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('cong_hieu')): effect_parts.append(f"Công hiệu: {row.get('cong_hieu')}")
-        if pd.notna(row.get('cong_dung_khac')): effect_parts.append(f"Công dụng khác: {row.get('cong_dung_khac')}")
-        if len(effect_parts) > 1: chunks.append("\n".join(effect_parts))
+        # 4. Chunk tổng hợp cho các truy vấn về nguyên liệu, công hiệu, triệu chứng
+        chunk4 = []
+        if row.get('nguyen_lieu', '') or row.get('cong_hieu', '') or row.get('trieu_chung', ''):
+            chunk4.append(f"Nguyên liệu: {safe_str(row.get('nguyen_lieu', '')).strip()}")
+            chunk4.append(f"Công hiệu: {safe_str(row.get('cong_hieu', '')).strip()}")
+            chunk4.append(f"Triệu chứng: {safe_str(row.get('trieu_chung', '')).strip()}")
+            chunk4 = [x for x in chunk4 if x.split(":", 1)[-1].strip()]
+            if chunk4:
+                chunks.append(f"Bài thuốc: {name}\n" + "\n".join(chunk4))
 
-        # Chunk lưu ý, chú ý, ghi chú
-        note_parts = [f"Bài thuốc: {name}"]
-        if pd.notna(row.get('chu_y')): note_parts.append(f"Chú ý: {row.get('chu_y')}")
-        if pd.notna(row.get('luu_y')): note_parts.append(f"Lưu ý: {row.get('luu_y')}")
-        if pd.notna(row.get('ghi_chu')): note_parts.append(f"Ghi chú: {row.get('ghi_chu')}")
-        if len(note_parts) > 1: chunks.append("\n".join(note_parts))
-
-    return chunks
+    # Trả về tối đa 4 chunk quan trọng nhất, loại chunk rỗng/ngắn
+    return [c for c in chunks if len(c.strip()) > 15][:4]
 
 # ==============================================================================
 # 2. THUẬT TOÁN HYBRID FUSION (RRF) - Thay thế EnsembleRetriever

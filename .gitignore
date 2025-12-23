@@ -3,3 +3,7 @@ __pycache__/
 **/__pycache__/
 .env
 .env/
+GraphRAG/experiments/output_experiment1/
+GraphRAG/experiments/Result_1hop/
+GraphRAG/experiments/Result_2hop/
+GraphRAG/experiments/ablation_study/
