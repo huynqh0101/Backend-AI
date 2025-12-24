@@ -152,7 +152,7 @@ def process_bai_thuoc(row):
                 for disease_node in disease_nodes:
                     graph.create(Relationship(disease_node, "CÓ_TRIỆU_CHỨNG", symptom_node))
                 if remedy_node:
-                    graph.create(Relationship(remedy_node, "TRỊ_TRIỆU_CHỨNG", symptom_node))
+                    graph.create(Relationship(remedy_node, "CẢI_THIỆN_TRIỆU_CHỨNG", symptom_node))
 
         # 4. NGUYÊN LIỆU
         ingredients = parse_nguyen_lieu(nguyen_lieu)
