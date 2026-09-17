@@ -46,7 +46,7 @@ RELATIONSHIPS:
 - (CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG)
 - (NGUYÊN_LIỆU)-[:LÀ_DƯỢC_LIỆU_TỪ]->(CÂY_THUỐC)
 - (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-- (BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
+- (BÀI_THUỐC)-[:CẢI_THIỆN_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 - (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
 - (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU {liều_lượng}]->(NGUYÊN_LIỆU)
 - (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
