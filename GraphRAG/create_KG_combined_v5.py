@@ -1,7 +1,10 @@
+from pathlib import Path
 from py2neo import Graph, Node, Relationship
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
+
+from GraphRAG.config import get_settings
 
 def uppercase_first_letter(text):
     if isinstance(text, str) and text.strip():
@@ -258,11 +261,16 @@ def process_cay_thuoc(row):
 
 # ============= MAIN =============
 if __name__ == "__main__":
-    NEO4J_URI = "neo4j://localhost:7687"
-    NEO4J_USERNAME = "neo4j"
-    NEO4J_PASSWORD = "huy1552004"
-    
-    graph = Graph(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD), name="dongyi")
+    settings = get_settings()
+    if not settings.neo4j_pass:
+        raise SystemExit("Thiếu biến môi trường NEO4J_PASS. Hãy cấu hình file .env trước khi chạy.")
+
+    DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+    graph = Graph(
+        settings.neo4j_uri,
+        auth=(settings.neo4j_user, settings.neo4j_pass),
+        name=settings.neo4j_database,
+    )
     
     print("=" * 60)
     print("TẠO KNOWLEDGE GRAPH V5 - CẤU TRÚC MỚI")
@@ -275,7 +283,7 @@ if __name__ == "__main__":
     
     print("\nPHẦN 1: LOADING CÂY THUỐC...")
     df_cay_thuoc = pd.read_csv(
-        r'..\data\cay_thuoc.csv',
+        DATA_DIR / "cay_thuoc.csv",
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'
@@ -293,7 +301,7 @@ if __name__ == "__main__":
     
     print("\nPHẦN 2: LOADING BÀI THUỐC...")
     df_bai_thuoc = pd.read_csv(
-        r'..\data\bai_thuoc.csv',
+        DATA_DIR / "bai_thuoc.csv",
         encoding="utf-8",
         on_bad_lines='skip',
         engine='python'

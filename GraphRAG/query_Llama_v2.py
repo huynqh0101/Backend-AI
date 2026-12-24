@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-wWvOPiZuiG3tH-aLYlh-8g"
+API_KEY = os.getenv("FPT_API_KEY", "")
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -38,7 +38,7 @@ RELATIONSHIPS:
 - (CÂY_THUỐC)-[:SỬ_DỤNG_BỘ_PHẬN]->(BỘ_PHẬN_DÙNG)
 - (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
 - (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-- (BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
+- (BÀI_THUỐC)-[:CẢI_THIỆN_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 - (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
 - (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)
 - (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
@@ -292,5 +292,5 @@ def main():
 
 if __name__ == "__main__":
     main()  # Nếu muốn chạy chế độ nhập tay
-    # run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\1hopv2.json", num_questions=100)
+    # run_benchmark("data/benchmark/1hopv2.json", num_questions=100)
     # driver.close()

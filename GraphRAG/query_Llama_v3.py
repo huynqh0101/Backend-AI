@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://mkp-api.fptcloud.jp"
-API_KEY = "sk-83FNXHyBMxzX-_4MgdNoyg"
+API_KEY = os.getenv("FPT_API_KEY", "")
 MODEL_NAME = "Llama-3.3-70B-Instruct"
 
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -71,7 +71,7 @@ KG_SCHEMA = """
 (CÂY_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
 (CÂY_THUỐC)-[:CÓ_CÔNG_DỤNG]->(CÔNG_DỤNG)
 (BÀI_THUỐC)-[:ĐIỀU_TRỊ]->(BỆNH)
-(BÀI_THUỐC)-[:TRỊ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
+(BÀI_THUỐC)-[:CẢI_THIỆN_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
 (BÀI_THUỐC)-[:CÓ_CÔNG_HIỆU]->(CÔNG_HIỆU)
 (BÀI_THUỐC)-[:CHỨA_NGUYÊN_LIỆU]->(NGUYÊN_LIỆU)  ⚠️ Dùng nl.tên_nguyên_liệu
 (BỆNH)-[:CÓ_TRIỆU_CHỨNG]->(TRIỆU_CHỨNG)
@@ -789,5 +789,5 @@ def main():
 
 if __name__ == "__main__":
     main()
-    # run_benchmark(r"D:\Code\Khoaluan\Backend-AI\data\benchmark\dongyi_all_questions.json", num_questions=50)
+    # run_benchmark("data/benchmark/dongyi_all_questions.json", num_questions=50)
     # driver.close()
